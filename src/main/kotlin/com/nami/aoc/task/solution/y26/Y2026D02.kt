@@ -26,7 +26,7 @@ class Y2026D02 : Task<List<Y2026D02.Waypoint>>(2026, 2) {
         else -> throw AOCException(log, "Invalid character $character")
     } }
 
-    fun getDistance(instructions: List<Waypoint>): Int {
+    private fun getDistance(instructions: List<Waypoint>): Int {
         var position = Waypoint.RED
         var result = 0
 

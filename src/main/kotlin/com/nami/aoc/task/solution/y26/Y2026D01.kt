@@ -8,12 +8,12 @@ class Template : Task<List<Int>>(2026, 1) {
 
     override fun getProcessedInput(raw: String) = raw.lines().map { it.toInt() }
 
-    fun getSorted(numbers: List<Int>) = numbers.groupingBy { it }
+    private fun getSorted(numbers: List<Int>) = numbers.groupingBy { it }
         .eachCount().entries
-        .groupBy ( { it.value }, { it.key } )
-        .mapValues { it.value.sortedDescending() }
-        .toSortedMap(reverseOrder())
-        .values.flatten()
+        .sortedWith(
+            compareByDescending<Map.Entry<Int, Int>>{ it.value }
+                .thenByDescending{ it.key }
+        ).map{ it.key }
 
     override fun getPartA() = object : Part.A<List<Int>>(this) {
         override fun solve(input: List<Int>) : Int {
