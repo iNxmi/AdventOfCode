@@ -73,6 +73,6 @@ class Y2025D07 : Task<Y2025D07.Diagram>(2025, 7) {
 
 }
 
-fun main() = Y2025D07().getTestVerifications().print()
+//fun main() = Y2025D07().getTestVerifications().print()
 //fun main() = Y2025D07().getResults().print()
 //fun main() = Y2025D07().getVerifications().print()

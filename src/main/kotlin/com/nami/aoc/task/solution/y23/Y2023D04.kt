@@ -50,4 +50,4 @@ class Y2023D04 : Task<List<Y2023D04.Card>>(2023, 4) {
 
 }
 
-fun main() = Y2023D04().getVerifications().print()
+//fun main() = Y2023D04().getVerifications().print()

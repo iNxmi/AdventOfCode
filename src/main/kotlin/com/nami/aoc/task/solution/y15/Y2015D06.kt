@@ -92,4 +92,4 @@ class Y2015D06 : Task<List<Y2015D06.Operation>>(2015, 6) {
 
 }
 
-fun main() = Y2015D06().getTestVerifications().print()
+//fun main() = Y2015D06().getTestVerifications().print()

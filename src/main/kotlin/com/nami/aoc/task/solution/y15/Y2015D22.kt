@@ -66,5 +66,5 @@ class Y2015D22 : Task<Y2015D22.Entity>(2015, 22) {
 }
 
 //fun main() = Y2015D22().getTestVerifications().print()
-fun main() = Y2015D22().getResults().print()
+//fun main() = Y2015D22().getResults().print()
 //fun main() = Y2015D22().getVerifications().print()

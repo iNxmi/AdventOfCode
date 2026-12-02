@@ -45,5 +45,5 @@ class Y2015D01 : Task<String>(2015, 1) {
 }
 
 //fun main() = Y2015D01().getTestVerifications().print()
-fun main() = Y2015D01().getResults().print()
+//fun main() = Y2015D01().getResults().print()
 //fun main() = Y2015D01().getVerifications().print()

@@ -61,4 +61,4 @@ class Y2025D01 : Task<List<Y2025D01.Rotation>>(2025, 1) {
 
 //fun main() = Y2025D01().getTestVerifications().print()
 //fun main() = Y2025D01().getResults().print()
-fun main() = Y2025D01().getVerifications().print()
+//fun main() = Y2025D01().getVerifications().print()

@@ -77,4 +77,4 @@ class Y2025D04 : Task<Set<Vector2i>>(2025, 4) {
 
 //fun main() = Y2025D04().getTestVerifications().print()
 //fun main() = Y2025D04().getResults().print()
-fun main() = Y2025D04().getVerifications().print()
+//fun main() = Y2025D04().getVerifications().print()

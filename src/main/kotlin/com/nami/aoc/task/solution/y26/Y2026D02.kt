@@ -1,6 +1,5 @@
 package com.nami.aoc.task.solution.y26
 
-import com.nami.aoc.print
 import com.nami.aoc.task.Part
 import com.nami.aoc.task.Task
 import com.nami.aoc.task.solution.exception.AOCException

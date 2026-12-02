@@ -60,4 +60,4 @@ class Y2025D06 : Task<List<Problem>>(2025, 6) {
 
 //fun main() = Y2025D06().getTestVerifications().print()
 //fun main() = Y2025D06().getResults().print()
-fun main() = Y2025D06().getVerifications().print()
+//fun main() = Y2025D06().getVerifications().print()

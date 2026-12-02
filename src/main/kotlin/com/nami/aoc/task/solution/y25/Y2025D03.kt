@@ -61,4 +61,4 @@ class Y2025D03 : Task<Y2025D03.BankArray>(2025, 3) {
 
 //fun main() = Y2025D03().getTestVerifications().print()
 //fun main() = Y2025D03().getResults().print()
-fun main() = Y2025D03().getVerifications().print()
+//fun main() = Y2025D03().getVerifications().print()

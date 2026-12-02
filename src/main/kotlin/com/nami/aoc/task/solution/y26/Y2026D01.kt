@@ -4,7 +4,7 @@ import com.nami.aoc.print
 import com.nami.aoc.task.Part
 import com.nami.aoc.task.Task
 
-class Template : Task<List<Int>>(2026, 1) {
+class Y2026D01 : Task<List<Int>>(2026, 1) {
 
     override fun getProcessedInput(raw: String) = raw.lines().map { it.toInt() }
 
@@ -32,6 +32,6 @@ class Template : Task<List<Int>>(2026, 1) {
 
 }
 
-//fun main() = Template().getTestVerifications().print()
-//fun main() = Template().getResults().print()
-fun main() = Template().getVerifications().print()
+//fun main() = Y2026D01().getTestVerifications().print()
+//fun main() = Y2026D01().getResults().print()
+//fun main() = Y2026D01().getVerifications().print()

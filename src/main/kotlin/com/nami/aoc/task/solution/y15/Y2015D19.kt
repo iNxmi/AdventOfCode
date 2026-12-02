@@ -65,5 +65,5 @@ class Y2015D19 : Task<Y2015D19.Input>(2015, 19) {
 }
 
 //fun main() = Y2015D19().getTestVerifications().print()
-fun main() = Y2015D19().getResults().print()
+//fun main() = Y2015D19().getResults().print()
 //fun main() = Y2015D19().getVerifications().print()

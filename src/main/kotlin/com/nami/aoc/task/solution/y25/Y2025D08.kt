@@ -39,5 +39,5 @@ class Y2025D08 : Task<Set<Vector3i>>(2025, 8) {
 }
 
 //fun main() = Y2025D08().getTestVerifications().print()
-fun main() = Y2025D08().getResults().print()
+//fun main() = Y2025D08().getResults().print()
 //fun main() = Y2025D08().getVerifications().print()

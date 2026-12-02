@@ -39,4 +39,4 @@ class Y2015D17 : Task<List<Int>>(2015, 17) {
 
 //fun main() = Y2015D17().getTestVerifications().print()
 //fun main() = Y2015D17().getResults().print()
-fun main() = Y2015D17().getVerifications().print()
+//fun main() = Y2015D17().getVerifications().print()

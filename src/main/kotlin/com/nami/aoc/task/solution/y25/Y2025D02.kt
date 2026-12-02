@@ -28,4 +28,4 @@ class Y2025D02 : Task<Set<LongRange>>(2025, 2) {
 
 //fun main() = Y2025D02().getTestVerifications().print()
 //fun main() = Y2025D02().getResults().print()
-fun main() = Y2025D02().getVerifications().print()
+//fun main() = Y2025D02().getVerifications().print()

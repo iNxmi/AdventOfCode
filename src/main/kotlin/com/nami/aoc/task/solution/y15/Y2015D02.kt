@@ -52,4 +52,4 @@ class Y2015D02 : Task<List<Vector3i>>(2015, 2) {
 }
 
 //fun main() = Y2015D02().getTestVerifications().print()
-fun main() = Y2015D02().getVerifications().print()
+//fun main() = Y2015D02().getVerifications().print()

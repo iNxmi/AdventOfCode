@@ -124,4 +124,4 @@ class Y2015D21 : Task<Y2015D21.Entity>(2015, 21) {
 
 //fun main() = Y2015D21().getTestVerifications().print()
 //fun main() = Y2015D21().getResults().print()
-fun main() = Y2015D21().getVerifications().print()
+//fun main() = Y2015D21().getVerifications().print()
