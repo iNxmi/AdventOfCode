@@ -23,11 +23,11 @@ class Y2025D08 : Task<Set<Vector3i>>(2025, 8) {
     }.toSet()
 
     override fun getPartA() = object : Part.A<Set<Vector3i>>(this) {
-        override fun solve(input: Set<Vector3i>):Long {
+        override fun solve(input: Set<Vector3i>) : Long {
             input.forEach {
-                println(it.toString(NumberFormat.getNumberInstance()))
+                log.debug{it.toString(NumberFormat.getNumberInstance())}
             }
-            println(input.size)
+            log.debug { input.size }
             return  0
         }
     }
