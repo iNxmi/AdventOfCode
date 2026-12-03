@@ -55,7 +55,7 @@ fun Set<Verification>.print() {
         .withAlignment(Table.ALIGN_RIGHT)
         .addRow("#", "ID", "Status", "Expected", "Actual", "Time (s)")
 
-    this.withIndex().forEach { (index, verification) ->
+    this.forEachIndexed { index, verification ->
         val result = verification.result
         table.addRow(
             index,
@@ -76,7 +76,7 @@ fun Set<Result>.print() {
         .withAlignment(Table.ALIGN_RIGHT)
         .addRow("#", "ID", "Result", "Time (s)")
 
-    this.withIndex().forEach { (index, result) ->
+    this.forEachIndexed { index, result ->
         table.addRow(
             index,
             "${result.part.task.year}_${result.part.task.day}_${result.part.suffix}",
@@ -115,7 +115,7 @@ private fun getTableVerification(set: Set<Verification>) = Table.Builder().apply
     withAlignment(Table.ALIGN_RIGHT)
     addRow("#", "Year", "Day", "Part", "Expected", "Actual", "Time (s)", "Bonus (€)", "Comment")
 
-    set.withIndex().forEach { (index, verification) ->
+    set.forEachIndexed { index, verification ->
         addRow(
             index,
             verification.result.part.task.year,

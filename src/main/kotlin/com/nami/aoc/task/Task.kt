@@ -2,6 +2,7 @@ package com.nami.aoc.task
 
 import io.github.classgraph.ClassGraph
 import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlinx.html.InputType
 import kotlinx.serialization.json.Json
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -37,7 +38,7 @@ abstract class Task<InputClass : Any>(
     data class Test(val input: String, val value: String)
 
     fun getTestCases(suffix: Part.Suffix): Set<Test> {
-        val path = Paths.get("src/main/resources/tests/${year}_${("%02d").format(day)}_${suffix.string}.json")
+        val path = Paths.get(("src/main/resources/tests/%04d_%02d_%s.json").format(year, day, suffix.string))
         val json: Map<String, List<String>> = try {
             val string = Files.readString(path)
             Json.decodeFromString<Map<String, List<String>>>(string)
@@ -45,13 +46,11 @@ abstract class Task<InputClass : Any>(
             return emptySet()
         }
 
-        val result = mutableSetOf<Test>()
-        json.forEach { value, inputs ->
-            inputs.forEach { input ->
-                result.add(Test(input, value))
+        return buildSet {
+            json.forEach { (value, inputs) ->
+                inputs.forEach { add(Test(it, value)) }
             }
         }
-        return result
     }
 
     fun getTestVerifications() = getTestVerifications(Part.Suffix.A, Part.Suffix.B)
