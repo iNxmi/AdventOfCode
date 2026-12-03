@@ -20,9 +20,9 @@ abstract class Task<InputClass : Any>(
                 .getSubclasses(Task::class.java.name)
                 .filter { it.packageName.startsWith("$PATH.y") }
 
-            val tasks = classes.map { it.loadClass().getDeclaredConstructor().newInstance() as Task<*> }.toSet()
-
-
+            val tasks = classes.map {
+                it.loadClass().getDeclaredConstructor().newInstance() as Task<*>
+            }.toSet()
 
             return tasks
         }

@@ -26,7 +26,7 @@ class Y2015C01 : Task<String>(2015, 1) {
     ) {
         override fun solve(input: String): Any {
             var floor = 0
-            input.withIndex().forEach { (index, char) ->
+            input.forEachIndexed { index, char ->
                 floor += when (char) {
                     '(' -> 1
                     ')' -> -1

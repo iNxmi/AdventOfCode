@@ -48,7 +48,7 @@ class Y2015C03 : Task<List<Direction>>(2015, 3) {
             val houses = mutableSetOf<Vector2i>()
             houses.add(Vector2i())
 
-            input.withIndex().forEach { (index, direction) ->
+            input.forEachIndexed { index, direction ->
                 val position = if (index % 2 == 0) santa else robot
                 position.add(direction.vector)
                 houses.add(Vector2i(position))

@@ -26,7 +26,7 @@ class Y2015C16 : Task<Set<Y2015C16.Aunt>>(2015, 16) {
             .replace(" ", "")
 
         val set = mutableSetOf<Aunt>()
-        string.lines().withIndex().forEach { (index, line) ->
+        string.lines().forEachIndexed { index, line ->
             val split = line.split(",")
 
             var children: Int? = null
