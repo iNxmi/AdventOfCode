@@ -8,7 +8,7 @@ import java.nio.file.Paths
 
 abstract class Task<InputClass : Any>(
     val year: Int,
-    val day: Int
+    val challenge: Int
 ) {
 
     companion object {
@@ -25,10 +25,10 @@ abstract class Task<InputClass : Any>(
         }
     }
 
-    protected val log = KotlinLogging.logger("${year}_$day")
+    protected val log = KotlinLogging.logger("${year}_$challenge")
 
-    fun getRawInput(): String = Remote.getInput(year, day)
-    fun getSolutions(): Map<Part.Suffix, String?> = Remote.getSolutions(year, day)
+    fun getRawInput(): String = Remote.getInput(year, challenge)
+    fun getSolutions(): Map<Part.Suffix, String?> = Remote.getSolutions(year, challenge)
     abstract fun getProcessedInput(raw: String): InputClass
 
     abstract fun getPartA(): Part<InputClass>
@@ -37,7 +37,7 @@ abstract class Task<InputClass : Any>(
     data class Test(val input: String, val value: String)
 
     fun getTestCases(suffix: Part.Suffix): Set<Test> {
-        val path = Paths.get(("src/main/resources/tests/%04d_%02d_%s.json").format(year, day, suffix.string))
+        val path = Paths.get(("src/main/resources/tests/%04d_%02d_%s.json").format(year, challenge, suffix.string))
         val json: Map<String, List<String>> = try {
             val string = Files.readString(path)
             Json.decodeFromString<Map<String, List<String>>>(string)

@@ -59,7 +59,7 @@ fun Set<Verification>.print() {
         val result = verification.result
         table.addRow(
             index,
-            "${result.part.task.year}_${result.part.task.day}_${result.part.suffix}",
+            "${result.part.task.year}_${result.part.task.challenge}_${result.part.suffix}",
             verification.status,
             verification.expected,
             result.value,
@@ -79,7 +79,7 @@ fun Set<Result>.print() {
     this.forEachIndexed { index, result ->
         table.addRow(
             index,
-            "${result.part.task.year}_${result.part.task.day}_${result.part.suffix}",
+            "${result.part.task.year}_${result.part.task.challenge}_${result.part.suffix}",
             result.value,
             result.duration
         )
@@ -113,13 +113,13 @@ fun Set<Verification>.export(path: Path) {
 
 private fun getTableVerification(set: Set<Verification>) = Table.Builder().apply {
     withAlignment(Table.ALIGN_RIGHT)
-    addRow("#", "Year", "Day", "Part", "Expected", "Actual", "Time (s)", "Bonus (€)", "Comment")
+    addRow("#", "Year", "Challenge", "Part", "Expected", "Actual", "Time (s)", "Bonus (€)", "Comment")
 
     set.forEachIndexed { index, verification ->
         addRow(
             index,
             verification.result.part.task.year,
-            verification.result.part.task.day,
+            verification.result.part.task.challenge,
             verification.result.part.suffix,
             verification.expected,
             verification.result.value,

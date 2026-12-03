@@ -1,6 +1,6 @@
 package com.memphis.aoc.export
 
-import com.memphis.aoc.DAY_RANGE
+import com.memphis.aoc.CHALLENGE_RANGE
 import com.memphis.aoc.YEAR_RANGE
 import com.memphis.aoc.flatMapMultithreaded
 import com.memphis.aoc.length
@@ -25,7 +25,7 @@ private fun getVerifications(maxThreads: Int = 4, timeoutMs: Long = 25L): Set<Ve
     return verifications
 }
 
-private const val css = """
+private const val CSS = """
     html                            { font-family: \"Source Code Pro\", monospace; background: rgb(15, 15, 35); font-size: 24px; }
     a                               { color: #009900; text-decoration: none; }
     a:hover, a:focus                { color: #99ff99; }
@@ -35,8 +35,8 @@ private const val css = """
     .content                        { display: inline-flex; flex-direction: column; gap: 50px; justify-content: space-evenly; padding: 50px; }
     .ascii-art                      { display: flex; flex-direction: column; white-space: preserve-spaces;  color: #009900; text-align: center; user-select: none; }
     .year                           { display: flex; flex-direction: column; gap: 5px; }
-    .days                           { display: flex; gap: 5px; }
-    .day                            { flex-grow: 1; display: flex; flex-direction: column; width: 100px; height: 100px; justify-content: space-evenly; gap: 5px; }
+    .challenges                     { display: flex; gap: 5px; }
+    .challenge                      { flex-grow: 1; display: flex; flex-direction: column; width: 100px; height: 100px; justify-content: space-evenly; gap: 5px; }
     .part                           { display: flex; flex-direction: column; justify-content: space-evenly; background: #ffffff22; flex-grow: 1; color: transparent; text-align: center; user-select: none; }
     .part:hover, .part:focus        { background: #ffffff33; color: #009900; text-shadow: black 0 0 5px;  }
     .green                          { background: #0099007f; }
@@ -65,7 +65,7 @@ private fun getHTML(threads: Int): String {
 
     val status = mutableMapOf<Int, String>()
     for (verification in verifications) {
-        val day = verification.result.part.task.day
+        val challenge = verification.result.part.task.challenge
         val year = verification.result.part.task.year
         val suffix = if (verification.result.part.suffix == Part.Suffix.A) 0 else 1
 
@@ -77,11 +77,11 @@ private fun getHTML(threads: Int): String {
             "green"
         } else continue
 
-        status[year * 1000 + day * 10 + suffix] = string
+        status[year * 1000 + challenge * 10 + suffix] = string
     }
 
     return createHTML().html {
-        head { style { unsafe { +css } } }
+        head { style { unsafe { +CSS } } }
         body {
             div(classes = "content") {
                 a(classes = "ascii-art", href = "https://adventofcode.com/", target = "_blank") {
@@ -97,27 +97,27 @@ private fun getHTML(threads: Int): String {
 
                 val years = YEAR_RANGE.map { it }.reversed().toSet()
                 for (year in years) div(classes = "year") {
-                    val dayRange = DAY_RANGE[year]!!
-                    val days = dayRange.map { it }.toSet()
+                    val challengeRange = CHALLENGE_RANGE[year]!!
+                    val challenges = challengeRange.map { it }.toSet()
 
                     val currentStars = stars.getOrDefault(year, 0)
-                    val maxStars = dayRange.length() * 2
+                    val maxStars = challengeRange.length() * 2
                     a(classes = "title", href = "https://adventofcode.com/$year", target = "_blank") {
                         +"[$year] ($currentStars/$maxStars - ${currentStars * 2}%)"
                     }
 
-                    div(classes = "days") {
-                        for (day in days) div(classes = "day") {
+                    div(classes = "challenges") {
+                        for (challenge in challenges) div(classes = "challenge") {
                             a(
-                                classes = "part ${status.getOrDefault(year * 1000 + day * 10, "")}",
-                                href = "https://adventofcode.com/$year/day/$day",
+                                classes = "part ${status.getOrDefault(year * 1000 + challenge * 10, "")}",
+                                href = "https://adventofcode.com/$year/day/$challenge",
                                 target = "_blank"
-                            ) { +"[${day}A]" }
+                            ) { +"[${challenge}A]" }
                             a(
-                                classes = "part ${status.getOrDefault(year * 1000 + day * 10 + 1, "")}",
-                                href = "https://adventofcode.com/$year/day/$day#part2",
+                                classes = "part ${status.getOrDefault(year * 1000 + challenge * 10 + 1, "")}",
+                                href = "https://adventofcode.com/$year/day/$challenge#part2",
                                 target = "_blank"
-                            ) { +"[${day}B]" }
+                            ) { +"[${challenge}B]" }
                         }
                     }
 
@@ -138,7 +138,7 @@ private fun getHTML(threads: Int): String {
                     span { +"[${time}s - $threads Threads]" }
 
                     val sum = stars.values.sum()
-                    val limit = DAY_RANGE.map { it.value.length() }.sum() * 2
+                    val limit = CHALLENGE_RANGE.map { it.value.length() }.sum() * 2
                     val percent = sum.toDouble() / limit.toDouble() * 100.0
                     val percentFormatted = ("%.2f").format(percent).replace(",", ".")
                     span { +"[$sum/$limit - $percentFormatted%]" }

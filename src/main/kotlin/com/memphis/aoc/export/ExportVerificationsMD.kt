@@ -10,7 +10,7 @@ fun main() {
 
     tasks.withIndex()
         .flatMap { (index, task) ->
-            println("${task.year}_${task.day.format("%02d")} (${index + 1}/${tasks.size})")
+            println("${task.year}_${task.challenge.format("%02d")} (${index + 1}/${tasks.size})")
             task.getVerifications()
         }.toSet()
         .export(Paths.get("export/verifications.md"))

@@ -11,7 +11,7 @@ abstract class Part<InputClass>(
     val comment: String? = null
 ) {
 
-    protected val log = KotlinLogging.logger(("%04d_%02d_%s").format(task.year, task.day, suffix))
+    protected val log = KotlinLogging.logger(("%04d_%02d_%s").format(task.year, task.challenge, suffix))
 
     enum class Suffix(val string: String) { A("a"), B("b") }
 

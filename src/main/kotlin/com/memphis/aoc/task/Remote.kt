@@ -1,6 +1,6 @@
 package com.memphis.aoc.task
 
-import com.memphis.aoc.DAY_RANGE
+import com.memphis.aoc.CHALLENGE_RANGE
 import com.memphis.aoc.YEAR_RANGE
 import io.github.cdimascio.dotenv.dotenv
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -29,36 +29,36 @@ class Remote {
 
         private val log = KotlinLogging.logger(this.javaClass.name)
 
-        fun verify(year: Int, day: Int) {
+        fun verify(year: Int, challenge: Int) {
             require(YEAR_RANGE.contains(year)) { "Year must be in '$YEAR_RANGE'" }
 
-            val dayRange = DAY_RANGE[year]!!
-            require(dayRange.contains(day)) { "Day must be in '$dayRange'" }
+            val challengeRange = CHALLENGE_RANGE[year]!!
+            require(challengeRange.contains(challenge)) { "Challenge must be in '$challengeRange'" }
 
-            val request = LocalDateTime.of(year, Month.DECEMBER, day, 0, 0).atOffset(AOC_TIME_ZONE)
+            val request = LocalDateTime.of(year, Month.DECEMBER, challenge, 0, 0).atOffset(AOC_TIME_ZONE)
             val current = OffsetDateTime.now(AOC_TIME_ZONE)
             require(request.isBefore(current)) { "Cannot request the future. request=$request current=$current" }
         }
 
-        fun getInput(year: Int, day: Int): String {
-            verify(year, day)
+        fun getInput(year: Int, challenge: Int): String {
+            verify(year, challenge)
 
-            val id = year * 100 + day
+            val id = year * 100 + challenge
             if (!CACHE_INPUT.containsKey(id)) {
-                CACHE_INPUT[id] = fetchInput(year, day)
+                CACHE_INPUT[id] = fetchInput(year, challenge)
                 CACHE_INPUT.write()
             }
 
             return CACHE_INPUT[id]!!
         }
 
-        fun getSolutions(year: Int, day: Int): Map<Part.Suffix, String?> {
-            verify(year, day)
+        fun getSolutions(year: Int, challenge: Int): Map<Part.Suffix, String?> {
+            verify(year, challenge)
 
-            val id = year * 100 + day
+            val id = year * 100 + challenge
 
             if (!CACHE_SOLUTION_A.contains(id) || !CACHE_SOLUTION_B.contains(id)) {
-                val raw = fetchSolutions(year, day)
+                val raw = fetchSolutions(year, challenge)
 
                 if (!CACHE_SOLUTION_A.containsKey(id)) {
                     val solution = raw.first
@@ -83,9 +83,9 @@ class Remote {
             }
         }
 
-        private fun fetchInput(year: Int, day: Int): String {
-            val url = "https://adventofcode.com/$year/day/$day/input"
-            log.info { ("Fetching %04d_%02d Input -> %s").format(year, day, url) }
+        private fun fetchInput(year: Int, challenge: Int): String {
+            val url = "https://adventofcode.com/$year/day/$challenge/input"
+            log.info { ("Fetching %04d_%02d Input -> %s").format(year, challenge, url) }
 
             val doc = fetchDocument(url, TOKEN_ORIGINAL)
             val string = doc.connection().execute().body().trim()
@@ -93,9 +93,9 @@ class Remote {
             return string
         }
 
-        private fun fetchSolutions(year: Int, day: Int): Pair<String?, String?> {
-            val url = "https://adventofcode.com/$year/day/$day"
-            log.info { ("Fetching %04d_%02d Solutions -> %s").format(year, day, url) }
+        private fun fetchSolutions(year: Int, challenge: Int): Pair<String?, String?> {
+            val url = "https://adventofcode.com/$year/day/$challenge"
+            log.info { ("Fetching %04d_%02d Solutions -> %s").format(year, challenge, url) }
 
             val doc = fetchDocument(url, TOKEN_ORIGINAL)
             val string = doc.connection().execute().body().trim()

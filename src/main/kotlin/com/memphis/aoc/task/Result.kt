@@ -9,7 +9,7 @@ data class Result(
 ) {
 
     fun getVerification(): Verification? {
-        val solutions = Remote.getSolutions(part.task.year, part.task.day)
+        val solutions = Remote.getSolutions(part.task.year, part.task.challenge)
         val expected = solutions[part.suffix]
         return Verification(this, expected)
     }
