@@ -1,5 +1,6 @@
 package com.memphis.aoc.task.solution.y26
 
+import com.memphis.aoc.print
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector2i

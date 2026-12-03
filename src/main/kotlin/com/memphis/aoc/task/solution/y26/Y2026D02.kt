@@ -2,7 +2,7 @@ package com.memphis.aoc.task.solution.y26
 
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
-import com.memphis.aoc.task.solution.exception.AOCException
+import com.memphis.aoc.exception.AOCException
 
 class Y2026D02 : Task<List<Y2026D02.Waypoint>>(2026, 2) {
 

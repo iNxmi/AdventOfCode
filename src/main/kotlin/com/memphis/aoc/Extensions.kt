@@ -53,7 +53,7 @@ fun <T> Collection<T>.combinations(): List<List<T>> {
 fun Set<Verification>.print() {
     val table = Table.Builder()
         .withAlignment(Table.ALIGN_RIGHT)
-        .addRow("#", "ID", "Status", "Expected", "Actual", "Time (s)")
+        .addRow("#", "ID", "Status", "Expected", "Actual", "Time")
 
     this.forEachIndexed { index, verification ->
         val result = verification.result
@@ -74,7 +74,7 @@ fun Set<Verification>.print() {
 fun Set<Result>.print() {
     val table = Table.Builder()
         .withAlignment(Table.ALIGN_RIGHT)
-        .addRow("#", "ID", "Result", "Time (s)")
+        .addRow("#", "ID", "Result", "Time")
 
     this.forEachIndexed { index, result ->
         table.addRow(
@@ -95,7 +95,7 @@ fun Set<Verification>.export(path: Path) {
 
     val size = this.size
     val string = StringBuilder().apply {
-        val format = DateTimeFormatter.ofPattern("YYYY/MM/dd - HH:mm:ss")
+        val format = DateTimeFormatter.ofPattern("yyyy/MM/dd - HH:mm:ss")
         val timestamp = LocalDateTime.now().format(format)
         appendLine("# Timestamp: $timestamp")
 
@@ -113,7 +113,7 @@ fun Set<Verification>.export(path: Path) {
 
 private fun getTableVerification(set: Set<Verification>) = Table.Builder().apply {
     withAlignment(Table.ALIGN_RIGHT)
-    addRow("#", "Year", "Challenge", "Part", "Expected", "Actual", "Time (s)", "Bonus (€)", "Comment")
+    addRow("#", "Year", "Challenge", "Part", "Expected", "Actual", "Time", "Bonus (€)", "Comment")
 
     set.forEachIndexed { index, verification ->
         addRow(

@@ -2,8 +2,8 @@ package com.memphis.aoc.task.solution.y15
 
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
-import com.memphis.aoc.task.solution.exception.AOCException
-import com.memphis.aoc.task.solution.exception.AOCExceptionNoSolutionFound
+import com.memphis.aoc.exception.AOCException
+import com.memphis.aoc.exception.AOCExceptionNoSolutionFound
 
 class Y2015D01 : Task<String>(2015, 1) {
 

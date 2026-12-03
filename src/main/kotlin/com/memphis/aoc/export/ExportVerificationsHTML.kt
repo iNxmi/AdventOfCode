@@ -14,7 +14,9 @@ import java.nio.file.Files
 import java.nio.file.Paths
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import kotlin.math.round
+import java.util.Locale
+import kotlin.time.DurationUnit
+import kotlin.time.measureTimedValue
 
 private fun getVerifications(maxThreads: Int = 4, timeoutMs: Long = 25L): Set<Verification> {
     val tasks = Task.getAll()
@@ -26,7 +28,7 @@ private fun getVerifications(maxThreads: Int = 4, timeoutMs: Long = 25L): Set<Ve
 }
 
 private const val CSS = """
-    html                            { font-family: \"Source Code Pro\", monospace; background: rgb(15, 15, 35); font-size: 24px; }
+    html                            { font-family: "Source Code Pro", monospace; background: rgb(15, 15, 35); font-size: 24px; }
     a                               { color: #009900; text-decoration: none; }
     a:hover, a:focus                { color: #99ff99; }
     body                            { margin: 0; display: flex; justify-content: space-evenly; }
@@ -52,9 +54,9 @@ private const val CSS = """
 """
 
 private fun getHTML(threads: Int): String {
-    val timeStart = System.nanoTime()
-
-    val verifications = getVerifications(maxThreads = threads)
+    val (verifications, duration) = measureTimedValue {
+        getVerifications(maxThreads = threads)
+    }
 
     val stars = mutableMapOf<Int, Int>()
     verifications.forEach { verification ->
@@ -102,8 +104,9 @@ private fun getHTML(threads: Int): String {
 
                     val currentStars = stars.getOrDefault(year, 0)
                     val maxStars = challengeRange.length() * 2
+                    val completion = (currentStars.toFloat() / maxStars.toFloat()) * 100.0f
                     a(classes = "title", href = "https://adventofcode.com/$year", target = "_blank") {
-                        +"[$year] ($currentStars/$maxStars - ${currentStars * 2}%)"
+                        +"[$year] ($currentStars/$maxStars - ${("%.1f").format(locale = Locale.US, completion)}%)"
                     }
 
                     div(classes = "challenges") {
@@ -130,17 +133,16 @@ private fun getHTML(threads: Int): String {
                 div(classes = "footer") {
                     span { a(href = "https://github.com/iNxmi/AdventOfCode") { +"[Memphis Herghelegiu]" } }
 
-                    val formatter = DateTimeFormatter.ofPattern("YYYY/MM/dd")
+                    val formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd")
                     val date = LocalDate.now().format(formatter)
                     span { +"[$date]" }
 
-                    val time = round((System.nanoTime() - timeStart) * 1E-9 * 100.0) / 100.0
-                    span { +"[${time}s - $threads Threads]" }
+                    span { +"[${duration.toString(DurationUnit.SECONDS , 2)} - $threads Threads]" }
 
                     val sum = stars.values.sum()
                     val limit = CHALLENGE_RANGE.map { it.value.length() }.sum() * 2
                     val percent = sum.toDouble() / limit.toDouble() * 100.0
-                    val percentFormatted = ("%.2f").format(percent).replace(",", ".")
+                    val percentFormatted = ("%.2f").format(locale = Locale.US, percent)
                     span { +"[$sum/$limit - $percentFormatted%]" }
                 }
             }
@@ -149,8 +151,7 @@ private fun getHTML(threads: Int): String {
 }
 
 fun main() {
-    val threads = 4
-    val html = getHTML(threads)
+    val html = getHTML(threads = 4)
 
     val path = Paths.get("export/verifications.html")
     Files.writeString(path, html)

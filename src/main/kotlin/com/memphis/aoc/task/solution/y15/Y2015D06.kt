@@ -2,7 +2,7 @@ package com.memphis.aoc.task.solution.y15
 
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
-import com.memphis.aoc.task.solution.exception.AOCException
+import com.memphis.aoc.exception.AOCException
 import org.joml.Vector2i
 
 class Y2015D06 : Task<List<Y2015D06.Operation>>(2015, 6) {

@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y15
 import com.memphis.aoc.divisors
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
-import com.memphis.aoc.task.solution.exception.AOCExceptionNoSolutionFound
+import com.memphis.aoc.exception.AOCExceptionNoSolutionFound
 
 class Y2015D20 : Task<Int>(2015, 20) {
 

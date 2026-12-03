@@ -1,4 +1,4 @@
-package com.memphis.aoc.task.solution.exception
+package com.memphis.aoc.exception
 
 import io.github.oshai.kotlinlogging.KLogger
 

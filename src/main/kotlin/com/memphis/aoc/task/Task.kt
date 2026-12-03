@@ -21,11 +21,14 @@ abstract class Task<InputClass : Any>(
                 .filter { it.packageName.startsWith("$PATH.y") }
 
             val tasks = classes.map { it.loadClass().getDeclaredConstructor().newInstance() as Task<*> }.toSet()
+
+
+
             return tasks
         }
     }
 
-    protected val log = KotlinLogging.logger("${year}_$challenge")
+    protected val log = KotlinLogging.logger(("%04d_%02d").format(year, challenge))
 
     fun getRawInput(): String = Remote.getInput(year, challenge)
     fun getSolutions(): Map<Part.Suffix, String?> = Remote.getSolutions(year, challenge)
@@ -84,7 +87,7 @@ abstract class Task<InputClass : Any>(
 
     fun getVerifications(input: String = getRawInput()) = getVerifications(setOf(Part.Suffix.A, Part.Suffix.B), input)
     fun getVerifications(suffixes: Collection<Part.Suffix>, input: String = getRawInput()) =
-        suffixes.map { getVerification(it, input)!! }.toSet()
+        suffixes.map { getVerification(it, input) }.toSet()
 
     fun getVerification(suffix: Part.Suffix, input: String = getRawInput()) = getResult(suffix, input).getVerification()
 

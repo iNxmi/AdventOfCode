@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y15
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import com.memphis.aoc.task.solution.common.Direction
-import com.memphis.aoc.task.solution.exception.AOCException
+import com.memphis.aoc.exception.AOCException
 import org.joml.Vector2i
 
 class Y2015D03 : Task<List<Direction>>(2015, 3) {
