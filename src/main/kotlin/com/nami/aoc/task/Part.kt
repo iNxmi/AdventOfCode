@@ -1,6 +1,7 @@
 package com.nami.aoc.task
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlin.time.measureTimedValue
 
 abstract class Part<InputClass>(
     val task: Task<*>,
@@ -15,12 +16,11 @@ abstract class Part<InputClass>(
     enum class Suffix(val string: String) { A("a"), B("b") }
 
     fun getResult(input: InputClass, test: Boolean = false): Result {
-        val timeStartNs = System.nanoTime()
-        val value = if (test) test(input) else solve(input)
-        val timeEndNs = System.nanoTime()
+        val (value, duration) = measureTimedValue {
+            if (test) test(input) else solve(input)
+        }
 
-        val time = (timeEndNs - timeStartNs) * 1e-9
-        return Result(this, value, time)
+        return Result(this, value, duration)
     }
 
     abstract fun solve(input: InputClass): Any?

@@ -1,9 +1,11 @@
 package com.nami.aoc.task
 
+import kotlin.time.Duration
+
 data class Result(
     val part: Part<*>,
     val value: Any?,
-    val timeInSeconds: Double
+    val duration: Duration
 ) {
 
     fun getVerification(): Verification? {

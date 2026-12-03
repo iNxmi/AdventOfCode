@@ -3,6 +3,7 @@ package com.nami.aoc.task
 import com.nami.aoc.DAY_RANGE
 import com.nami.aoc.YEAR_RANGE
 import io.github.cdimascio.dotenv.dotenv
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.jsoup.HttpStatusException
 import org.jsoup.Jsoup
 import java.nio.file.Paths
@@ -19,7 +20,6 @@ class Remote {
         private val TOKEN_ORIGINAL = dotenv().get("SESSION")
         private val TOKEN_HASH = MessageDigest.getInstance("SHA-256").digest(TOKEN_ORIGINAL.toByteArray())
 
-        @OptIn(ExperimentalStdlibApi::class)
         private val TOKEN_STRING = TOKEN_HASH.toHexString()
 
         private val CACHE_INPUT = Cache(Paths.get("cache/$TOKEN_STRING/input.json"))
@@ -28,6 +28,8 @@ class Remote {
 
         //UTC-5
         private val AOC_TIME_ZONE = ZoneOffset.ofHours(-5)
+
+        private val log = KotlinLogging.logger(this.javaClass.name)
 
         fun verify(year: Int, day: Int) {
             require(YEAR_RANGE.contains(year)) { "Year must be in '$YEAR_RANGE'" }
@@ -85,7 +87,7 @@ class Remote {
 
         private fun fetchInput(year: Int, day: Int): String {
             val url = "https://adventofcode.com/$year/day/$day/input"
-            println("Fetching ${year}_${day} Input -> $url")
+            log.info { ("Fetching %04d_%02d Input -> %s").format(year, day, url) }
 
             val doc = fetchDocument(url, TOKEN_ORIGINAL)
             val string = doc.connection().execute().body().trim()
@@ -95,12 +97,12 @@ class Remote {
 
         private fun fetchSolutions(year: Int, day: Int): Pair<String?, String?> {
             val url = "https://adventofcode.com/$year/day/$day"
-            println("Fetching ${year}_${day} Solutions -> $url")
+            log.info { ("Fetching %04d_%02d Solutions -> %s").format(year, day, url) }
 
             val doc = fetchDocument(url, TOKEN_ORIGINAL)
             val string = doc.connection().execute().body().trim()
 
-            val results = Regex("<p>Your puzzle answer was <code>.*<\\/code>\\.<\\/p>").findAll(string).map {
+            val results = Regex("<p>Your puzzle answer was <code>.*</code>\\.</p>").findAll(string).map {
                 it.value
                     .replace("<p>Your puzzle answer was <code>", "")
                     .replace("</code>.</p>", "")

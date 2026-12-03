@@ -63,7 +63,7 @@ fun Set<Verification>.print() {
             verification.status,
             verification.expected,
             result.value,
-            result.timeInSeconds.format("%.2fs")
+            result.duration
         )
     }
 
@@ -81,7 +81,7 @@ fun Set<Result>.print() {
             index,
             "${result.part.task.year}_${result.part.task.day}_${result.part.suffix}",
             result.value,
-            result.timeInSeconds.format("%.2fs")
+            result.duration
         )
     }
 
@@ -123,7 +123,7 @@ private fun getTableVerification(set: Set<Verification>) = Table.Builder().apply
             verification.result.part.suffix,
             verification.expected,
             verification.result.value,
-            verification.result.timeInSeconds.format("%.2fs"),
+            verification.result.duration,
             verification.result.part.bonus?.format("%.2f€") ?: "",
             verification.result.part.comment
         )
