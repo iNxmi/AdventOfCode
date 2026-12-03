@@ -1,11 +1,11 @@
 # Introduction
 - Hello, this is my Kotlin project for the yearly [Advent of Code](https://adventofcode.com/) challenges.<br>
 - You can clone this repository yourself. To run the code, you have to follow the [.env](#env) tutorial.
-- Every solution can be run on its own, or you can run the exporters in [com.nami.aoc.export](src/main/kotlin/com/nami/aoc/export).
+- Every solution can be run on its own, or you can run the exporters in [com.memphis.aoc.export](src/main/kotlin/com/memphis/aoc/export).
 
 # Locations
-- Solutions ([com.nami.aoc.task.solution](src/main/kotlin/com/nami/aoc/task/solution))
-- Export ([com.nami.aoc.export](src/main/kotlin/com/nami/aoc/export))
+- Solutions ([com.memphis.aoc.task.solution](src/main/kotlin/com/memphis/aoc/task/solution))
+- Export ([com.memphis.aoc.export](src/main/kotlin/com/memphis/aoc/export))
 - Results / Verification ([export](export))
 
 # .env
