@@ -4,6 +4,9 @@ import com.nami.aoc.print
 import com.nami.aoc.task.Part
 import com.nami.aoc.task.Task
 import org.joml.Vector2i
+import org.joml.minus
+import java.text.NumberFormat
+import javax.swing.text.NumberFormatter
 
 class Y2026D03 : Task<Y2026D03.Map>(2026, 3) {
 
@@ -65,7 +68,29 @@ class Y2026D03 : Task<Y2026D03.Map>(2026, 3) {
     }
 
     override fun getPartB() = object : Part.B<Map>(this) {
-        override fun solve(input: Map) = null
+        override fun solve(input: Map) : Int  {
+            var result = 0
+            for(positionA in input.positions) {
+                for(positionB in input.positions) {
+                    if(positionA == positionB)
+                        continue
+
+                    val delta = positionB - positionA
+
+                    val positionC = Vector2i(positionB.x - delta.y, positionB.y + delta.x)
+                    if(!input.positions.contains(positionC))
+                        continue
+
+                    val positionD = Vector2i(positionC.x - delta.x, positionC.y - delta.y)
+                    if(!input.positions.contains(positionD))
+                        continue
+
+                    result++
+                }
+            }
+
+            return result / 4
+        }
     }
 
 }
