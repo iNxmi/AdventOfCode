@@ -85,7 +85,7 @@ class Remote {
 
         private fun fetchInput(year: Int, challenge: Int): String {
             val url = "https://adventofcode.com/$year/day/$challenge/input"
-            log.info { ("Fetching %04d_%02d Input -> %s").format(year, challenge, url) }
+            log.info { ("Fetching %04d_%02d Input (%s)").format(year, challenge, url) }
 
             val doc = fetchDocument(url, TOKEN_ORIGINAL)
             val string = doc.connection().execute().body().trim()
@@ -95,7 +95,7 @@ class Remote {
 
         private fun fetchSolutions(year: Int, challenge: Int): Pair<String?, String?> {
             val url = "https://adventofcode.com/$year/day/$challenge"
-            log.info { ("Fetching %04d_%02d Solutions -> %s").format(year, challenge, url) }
+            log.info { ("Fetching %04d_%02d Solutions (%s)").format(year, challenge, url) }
 
             val doc = fetchDocument(url, TOKEN_ORIGINAL)
             val string = doc.connection().execute().body().trim()
