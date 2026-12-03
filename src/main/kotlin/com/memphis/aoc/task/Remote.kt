@@ -18,7 +18,6 @@ class Remote {
     companion object {
         private val TOKEN_ORIGINAL = dotenv().get("SESSION")
         private val TOKEN_HASH = MessageDigest.getInstance("SHA-256").digest(TOKEN_ORIGINAL.toByteArray())
-
         private val TOKEN_STRING = TOKEN_HASH.toHexString()
 
         private val CACHE_INPUT = Cache(Paths.get("cache/$TOKEN_STRING/input.json"))

@@ -4,7 +4,6 @@ import ch.qos.logback.classic.Level
 import ch.qos.logback.classic.spi.ILoggingEvent
 import ch.qos.logback.core.pattern.color.ANSIConstants
 import ch.qos.logback.core.pattern.color.ForegroundCompositeConverterBase
-import com.memphis.aoc.task.Task.Companion.getAll
 
 class HighlightCompositeConverter : ForegroundCompositeConverterBase<ILoggingEvent>() {
 
