@@ -1,8 +1,7 @@
 package com.nami.aoc
 
 val YEAR_RANGE = 2015..2026
-val DAY_RANGE = mutableMapOf<Int, IntRange>().apply {
-
+val DAY_RANGE = buildMap {
     //2015 to 2024 each 25 days
     for(year in 2015..2024)
         put(year, 1..25)
@@ -11,5 +10,4 @@ val DAY_RANGE = mutableMapOf<Int, IntRange>().apply {
     //https://adventofcode.com/2025/about#faq_num_days
     for(year in 2025..2026)
         put(year, 1..12)
-
 }

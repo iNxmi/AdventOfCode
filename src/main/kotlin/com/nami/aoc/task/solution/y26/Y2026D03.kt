@@ -5,8 +5,6 @@ import com.nami.aoc.task.Part
 import com.nami.aoc.task.Task
 import org.joml.Vector2i
 import org.joml.minus
-import java.text.NumberFormat
-import javax.swing.text.NumberFormatter
 
 class Y2026D03 : Task<Y2026D03.Map>(2026, 3) {
 
@@ -96,5 +94,5 @@ class Y2026D03 : Task<Y2026D03.Map>(2026, 3) {
 }
 
 //fun main() = Y2026D03().getTestVerifications().print()
-fun main() = Y2026D03().getResults().print()
+//fun main() = Y2026D03().getResults().print()
 //fun main() = Y2026D03().getVerifications().print()
