@@ -13,7 +13,7 @@ class Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
     )
 
     override fun getProcessedInput(raw: String): Map {
-        val lines = raw.lines()
+        val lines = raw.trim().lines()
 
         val height = lines.size
         val width = lines.first().length
