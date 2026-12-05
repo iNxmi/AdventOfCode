@@ -83,12 +83,31 @@ class Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
 
     override fun getPartB() = object : Part.B<Set<Instruction>>(this) {
         override fun solve(input: Set<Instruction>): Int {
-            return 0
+            val stack = ArrayDeque<Int>()
+            stack.add(0)
+
+            val results = mutableSetOf<Int>()
+            while(stack.isNotEmpty()) {
+                val value = stack.removeLast()
+                for(instruction in input) {
+                    val result = instruction.convert(value)
+                    if(result >= 10000)
+                        continue
+
+                    if(results.contains(result))
+                        continue
+
+                    stack.add(result)
+                    results.add(result)
+                }
+            }
+
+            return results.sum()
         }
     }
 
 }
 
-fun main() = Y2026C05().getTestVerifications().print()
-//fun main() = Y2026C05().getResults().print()
+//fun main() = Y2026C05().getTestVerifications().print()
+fun main() = Y2026C05().getResults().print()
 //fun main() = Y2026C05().getVerifications().print()
