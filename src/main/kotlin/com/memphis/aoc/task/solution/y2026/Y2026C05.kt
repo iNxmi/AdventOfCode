@@ -8,43 +8,59 @@ import com.memphis.aoc.task.Task
 class Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
 
     sealed class Instruction(val convert: (Int) -> Int) {
-        data class Set(val number: Int) : Instruction({ it * 10 + number })
+        data class Set(val number: Int) : Instruction({
+            it * 10 + number
+        })
 
-        data class Multiply(val number: Int) : Instruction({ it * number })
+        data class Multiply(val number: Int) : Instruction({
+            it * number
+        })
 
-        data class Divide(val number: Int) : Instruction({ it / number })
+        data class Divide(val number: Int) : Instruction({
+            it / number
+        })
 
         data class Replace(val old: Int, val new: Int) : Instruction({
             it.toString().replace(old.toString(), new.toString()).toInt()
         })
 
-        data object Octal : Instruction({ it.toString(8).toInt() })
+        data object Octal : Instruction({
+            it.toString(8).toInt()
+        })
 
-        data object Backspace : Instruction({ it / 10 })
+        data object Backspace : Instruction({
+            it / 10
+        })
+
+        companion object {
+            private val PARSER: List<Pair<Regex, (MatchResult) -> Instruction>> = listOf(
+                Regex("""\d+""") to {
+                    Set(it.value.toInt())
+                },
+                Regex("""\*(\d+)""") to {
+                    Multiply(it.groupValues[1].toInt())
+                },
+                Regex("""/(\d+)""") to {
+                    Divide(it.groupValues[1].toInt())
+                },
+                Regex("""(\d+)->(\d+)""") to {
+                    Replace(it.groupValues[1].toInt(), it.groupValues[2].toInt())
+                },
+                Regex("oct") to { Octal },
+                Regex("bksp") to { Backspace }
+            )
+
+            fun parse(raw: String): Instruction? = PARSER.firstNotNullOfOrNull{ (regex, factory) ->
+                regex.matchEntire(raw.trim())?.let(factory)
+            }
+        }
     }
 
-    override fun getProcessedInput(raw: String) = raw.trim().replace("[", "").replace("]", "").split(" ").map { value ->
-        if (value.startsWith("*")) {
-            val number = value.drop(1).toInt()
-            Instruction.Multiply(number)
-        } else if (value.startsWith("/")) {
-            val number = value.drop(1).toInt()
-            Instruction.Divide(number)
-        } else if (value.contains("->")) {
-            val split = value.split("->")
-            val numberA = split.first().toInt()
-            val numberB = split.last().toInt()
-            Instruction.Replace(numberA, numberB)
-        } else if (value == "oct") {
-            Instruction.Octal
-        } else if (value == "bksp") {
-            Instruction.Backspace
-        } else if (value.toIntOrNull() != null) {
-            val number = value.toInt()
-            Instruction.Set(number)
-        } else {
-            throw AOCException(log, "Invalid instruction string '$value'.")
-        }
+    private val regex = Regex("\\[([^\\[\\]]*)\\]")
+    override fun getProcessedInput(raw: String) = regex.findAll(raw.trim()).map { match ->
+        val rawInstruction = match.groupValues[1]
+        Instruction.parse(rawInstruction) ?:
+            throw AOCException(log, "Invalid instruction '$rawInstruction'.")
     }.toSet()
 
     override fun getPartA() = object : Part.A<Set<Instruction>>(this) {
