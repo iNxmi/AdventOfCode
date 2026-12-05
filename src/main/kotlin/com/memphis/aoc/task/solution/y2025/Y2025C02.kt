@@ -24,7 +24,3 @@ object Y2025C02 : Task<Set<LongRange>>(2025, 2) {
     }
 
 }
-
-//fun main() = Y2025C02().getTestVerifications().print()
-//fun main() = Y2025C02().getResults().print()
-//fun main() = Y2025C02().getVerifications().print()

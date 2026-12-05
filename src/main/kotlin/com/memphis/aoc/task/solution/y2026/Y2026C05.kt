@@ -1,7 +1,6 @@
 package com.memphis.aoc.task.solution.y2026
 
 import com.memphis.aoc.exception.AOCException
-import com.memphis.aoc.print
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
@@ -106,7 +105,3 @@ object Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
     }
 
 }
-
-//fun main() = Y2026C05().getTestVerifications().print()
-fun main(): Unit = Y2026C05.getResults().print()
-//fun main() = Y2026C05().getVerifications().print()

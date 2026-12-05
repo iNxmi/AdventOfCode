@@ -49,6 +49,3 @@ object Y2015C02 : Task<List<Vector3i>>(2015, 2) {
     }
 
 }
-
-//fun main() = Y2015C02().getTestVerifications().print()
-//fun main() = Y2015C02().getVerifications().print()

@@ -57,7 +57,3 @@ object Y2026C02 : Task<List<Y2026C02.Waypoint>>(2026, 2) {
     }
 
 }
-
-//fun main() = Y2026C02().getTestVerifications().print()
-//fun main() = Y2026C02().getResults().print()
-//fun main() = Y2026C02().getVerifications().print()

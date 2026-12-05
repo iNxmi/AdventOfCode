@@ -120,7 +120,3 @@ object Y2015C21 : Task<Y2015C21.Entity>(2015, 21) {
     }
 
 }
-
-//fun main() = Y2015C21().getTestVerifications().print()
-//fun main() = Y2015C21().getResults().print()
-//fun main() = Y2015C21().getVerifications().print()

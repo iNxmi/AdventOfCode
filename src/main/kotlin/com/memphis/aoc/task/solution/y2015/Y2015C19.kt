@@ -62,7 +62,3 @@ object Y2015C19 : Task<Y2015C19.Input>(2015, 19) {
     }
 
 }
-
-//fun main() = Y2015C19().getTestVerifications().print()
-//fun main() = Y2015C19().getResults().print()
-//fun main() = Y2015C19().getVerifications().print()

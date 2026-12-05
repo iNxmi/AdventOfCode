@@ -71,7 +71,3 @@ object Y2025C04 : Task<Set<Vector2i>>(2025, 4) {
     }
 
 }
-
-//fun main() = Y2025C04().getTestVerifications().print()
-//fun main() = Y2025C04().getResults().print()
-//fun main() = Y2025C04().getVerifications().print()

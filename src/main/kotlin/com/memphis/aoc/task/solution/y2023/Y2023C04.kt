@@ -48,5 +48,3 @@ object Y2023C04 : Task<List<Y2023C04.Card>>(2023, 4) {
     }
 
 }
-
-//fun main() = Y2023C04().getVerifications().print()

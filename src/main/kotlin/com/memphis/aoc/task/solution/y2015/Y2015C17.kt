@@ -35,7 +35,3 @@ object Y2015C17 : Task<List<Int>>(2015, 17) {
     }
 
 }
-
-//fun main() = Y2015C17().getTestVerifications().print()
-//fun main() = Y2015C17().getResults().print()
-//fun main() = Y2015C17().getVerifications().print()

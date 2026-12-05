@@ -30,7 +30,3 @@ object Y2026C01 : Task<List<Int>>(2026, 1) {
     }
 
 }
-
-//fun main() = Y2026C01().getTestVerifications().print()
-//fun main() = Y2026C01().getResults().print()
-//fun main() = Y2026C01().getVerifications().print()

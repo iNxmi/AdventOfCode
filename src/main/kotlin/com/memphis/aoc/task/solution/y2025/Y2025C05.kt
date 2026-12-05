@@ -54,7 +54,3 @@ object Y2025C05 : Task<Y2025C05.Database>(2025, 5) {
     }
 
 }
-
-//fun main() = Y2025C05().getTestVerifications().print()
-//fun main() = Y2025C05().getResults().print()
-//fun main() = Y2025C05().getVerifications().print()

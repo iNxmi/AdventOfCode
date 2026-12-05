@@ -42,7 +42,3 @@ object Y2015C01 : Task<String>(2015, 1) {
     }
 
 }
-
-//fun main() = Y2015C01().getTestVerifications().print()
-//fun main() = Y2015C01().getResults().print()
-//fun main() = Y2015C01().getVerifications().print()

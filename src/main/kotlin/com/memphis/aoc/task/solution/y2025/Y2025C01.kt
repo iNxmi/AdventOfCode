@@ -55,7 +55,3 @@ object Y2025C01 : Task<List<Y2025C01.Rotation>>(2025, 1) {
     }
 
 }
-
-//fun main() = Y2025C01().getTestVerifications().print()
-//fun main() = Y2025C01().getResults().print()
-//fun main() = Y2025C01().getVerifications().print()

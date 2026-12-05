@@ -56,7 +56,3 @@ object Y2025C06 : Task<List<Problem>>(2025, 6) {
     }
 
 }
-
-//fun main() = Y2025C06().getTestVerifications().print()
-//fun main() = Y2025C06().getResults().print()
-//fun main() = Y2025C06().getVerifications().print()

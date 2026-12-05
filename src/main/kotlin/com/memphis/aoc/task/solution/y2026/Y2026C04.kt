@@ -1,7 +1,6 @@
 package com.memphis.aoc.task.solution.y2026
 
 import com.memphis.aoc.exception.AOCException
-import com.memphis.aoc.print
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import kotlin.math.max
@@ -89,7 +88,3 @@ object Y2026C04 : Task<List<List<Y2026C04.Color>>>(2026, 4) {
     }
 
 }
-
-//fun main() = Y2026C04().getTestVerifications().print()
-fun main(): Unit = Y2026C04.getResults().print()
-//fun main() = Y2026C04().getVerifications().print()

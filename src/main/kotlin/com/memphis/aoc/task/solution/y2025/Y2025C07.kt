@@ -69,7 +69,3 @@ object Y2025C07 : Task<Y2025C07.Diagram>(2025, 7) {
     }
 
 }
-
-//fun main() = Y2025C07().getTestVerifications().print()
-//fun main() = Y2025C07().getResults().print()
-//fun main() = Y2025C07().getVerifications().print()

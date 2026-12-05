@@ -57,7 +57,3 @@ object Y2025C03 : Task<Y2025C03.BankArray>(2025, 3) {
     }
 
 }
-
-//fun main() = Y2025C03().getTestVerifications().print()
-//fun main() = Y2025C03().getResults().print()
-//fun main() = Y2025C03().getVerifications().print()

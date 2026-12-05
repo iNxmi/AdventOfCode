@@ -42,7 +42,3 @@ object Y2015C20 : Task<Int>(2015, 20) {
     }
 
 }
-
-//fun main() = Y2015C20().getTestVerifications().print()
-//fun main() = Y2015C20().getResults().print()
-//fun main() = Y2015C20().getVerifications().print()

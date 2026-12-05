@@ -1,6 +1,5 @@
 package com.memphis.aoc.task.solution.y2025
 
-import com.memphis.aoc.print
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector3i
@@ -33,7 +32,3 @@ object Y2025C08 : Task<Set<Vector3i>>(2025, 8) {
     }
 
 }
-
-fun main() = Y2025C08.getTestVerifications().print()
-//fun main() = Y2025C08().getResults().print()
-//fun main() = Y2025C08().getVerifications().print()

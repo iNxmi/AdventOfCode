@@ -90,5 +90,3 @@ object Y2015C06 : Task<List<Y2015C06.Operation>>(2015, 6) {
     }
 
 }
-
-//fun main() = Y2015C06().getTestVerifications().print()
