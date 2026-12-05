@@ -35,7 +35,7 @@ fun <T> List<T>.permutations(level: Int = 0): Set<List<T>> {
 }
 
 fun <T> Collection<T>.combinations(): List<List<T>> {
-    val bits = this.size
+    val bits: Int = this.size
     val limit = (2.0).pow(bits).roundToInt()
 
     return (0 until limit).mapNotNull { index ->
