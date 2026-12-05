@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector2i
 
-class Y2024C06 : Task<Y2024C06.Input>(2024, 6) {
+object Y2024C06 : Task<Y2024C06.Input>(2024, 6) {
 
     data class Input(
         val worldSize: Vector2i,
@@ -32,7 +32,7 @@ class Y2024C06 : Task<Y2024C06.Input>(2024, 6) {
     }
 
     override fun getPartA() = object : Part<Input>(
-        this,Suffix.A,
+        this, Suffix.A,
         bonus = 5.0
     ) {
         override fun solve(input: Input): Any {
@@ -74,7 +74,7 @@ class Y2024C06 : Task<Y2024C06.Input>(2024, 6) {
     }
 
     override fun getPartB() = object : Part<Input>(
-        this,Suffix.B
+        this, Suffix.B
     ) {
         override fun solve(input: Input) = null
     }

@@ -4,7 +4,7 @@ import com.memphis.aoc.permutations
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C13 : Task<Y2015C13.Input>(2015, 13) {
+object Y2015C13 : Task<Y2015C13.Input>(2015, 13) {
 
     data class Input(
         val people: Set<String>,

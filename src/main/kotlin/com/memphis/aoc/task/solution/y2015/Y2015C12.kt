@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import kotlinx.serialization.json.*
 
-class Y2015C12 : Task<Y2015C12.Input>(2015, 12) {
+object Y2015C12 : Task<Y2015C12.Input>(2015, 12) {
 
     data class Input(val raw: String, val json: JsonObject)
 

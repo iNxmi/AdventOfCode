@@ -8,7 +8,7 @@ import com.memphis.aoc.task.Task
     TODO i am not very satisfied with the current solution so i want to rewrite it more universally
  */
 
-class Y2015C15 : Task<Set<Y2015C15.Ingredient>>(2015, 15) {
+object Y2015C15 : Task<Set<Y2015C15.Ingredient>>(2015, 15) {
 
     data class Recipe(val ingredients: Map<Ingredient, Int>) {
         fun score(): Int {

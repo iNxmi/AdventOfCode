@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import kotlin.math.max
 
-class Y2025C05 : Task<Y2025C05.Database>(2025, 5) {
+object Y2025C05 : Task<Y2025C05.Database>(2025, 5) {
 
     data class Database(
         val ranges: Set<LongRange>,

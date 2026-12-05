@@ -14,7 +14,7 @@ import java.nio.file.Files
 import java.nio.file.Paths
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import java.util.*
 import kotlin.time.DurationUnit
 import kotlin.time.measureTimedValue
 
@@ -137,7 +137,7 @@ private fun getHTML(threads: Int): String {
                     val date = LocalDate.now().format(formatter)
                     span { +"[$date]" }
 
-                    span { +"[${duration.toString(DurationUnit.SECONDS , 2)} - $threads Threads]" }
+                    span { +"[${duration.toString(DurationUnit.SECONDS, 2)} - $threads Threads]" }
 
                     val sum = stars.values.sum()
                     val limit = CHALLENGE_RANGE.map { it.value.length() }.sum() * 2

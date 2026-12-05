@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import kotlin.math.abs
 
-class Y2024C02 : Task<List<String>>(2024, 2) {
+object Y2024C02 : Task<List<String>>(2024, 2) {
 
     override fun getProcessedInput(raw: String) = raw.lines()
 

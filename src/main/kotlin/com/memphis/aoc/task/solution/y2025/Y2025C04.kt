@@ -4,11 +4,9 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector2i
 
-class Y2025C04 : Task<Set<Vector2i>>(2025, 4) {
+object Y2025C04 : Task<Set<Vector2i>>(2025, 4) {
 
-    companion object {
-        const val MAX_ADJACENT_ROLLS = 4
-    }
+    private const val MAX_ADJACENT_ROLLS = 4
 
     override fun getProcessedInput(raw: String): Set<Vector2i> {
         val result = mutableSetOf<Vector2i>()
@@ -21,7 +19,7 @@ class Y2025C04 : Task<Set<Vector2i>>(2025, 4) {
                     result.add(Vector2i(x, y))
         }
 
-        return  result
+        return result
     }
 
     private val offsets = getOffsets()

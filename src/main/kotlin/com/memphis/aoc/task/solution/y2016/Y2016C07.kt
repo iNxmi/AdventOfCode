@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2016
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2016C07 : Task<List<Y2016C07.IPv7>>(2016, 7) {
+object Y2016C07 : Task<List<Y2016C07.IPv7>>(2016, 7) {
 
     data class IPv7(val supernet: List<String>, val hypernet: List<String>) {
 

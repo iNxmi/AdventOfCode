@@ -6,7 +6,7 @@ import com.memphis.aoc.task.solution.common.Direction
 import org.joml.Vector2i
 import kotlin.math.absoluteValue
 
-class Y2016C01 : Task<List<Y2016C01.Move>>(2016, 1) {
+object Y2016C01 : Task<List<Y2016C01.Move>>(2016, 1) {
 
     data class Move(
         val direction: Direction,
@@ -50,10 +50,10 @@ class Y2016C01 : Task<List<Y2016C01.Move>>(2016, 1) {
     }
 
     override fun getPartA() = object : Part<List<Move>>(
-        this,Suffix.A,
+        this, Suffix.A,
         bonus = 5.0
     ) {
-        override fun solve(input: List<Move>): Any? {
+        override fun solve(input: List<Move>): Any {
             val position = Vector2i()
             var direction = Vector2i(0, 1)
             input.forEach { move ->
@@ -69,7 +69,7 @@ class Y2016C01 : Task<List<Y2016C01.Move>>(2016, 1) {
     }
 
     override fun getPartB() = object : Part<List<Move>>(
-        this,Suffix.B,
+        this, Suffix.B,
         bonus = 10.0
     ) {
         override fun solve(input: List<Move>): Any {
@@ -82,7 +82,7 @@ class Y2016C01 : Task<List<Y2016C01.Move>>(2016, 1) {
                 else if (move.direction == Direction.RIGHT)
                     direction = rotateRight(direction)
 
-                for(i in 0..<move.distance) {
+                for (i in 0..<move.distance) {
                     position.add(Vector2i(direction))
                     if (visited.contains(position))
                         return position.x.absoluteValue + position.y.absoluteValue

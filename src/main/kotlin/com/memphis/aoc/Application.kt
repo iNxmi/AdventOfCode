@@ -7,19 +7,19 @@ import com.github.ajalt.clikt.core.subcommands
 
 class Application : NoOpCliktCommand()
 
-class Test: CliktCommand() {
+class Test : CliktCommand() {
     override fun run() {}
 }
 
-class Run: CliktCommand() {
+class Run : CliktCommand() {
     override fun run() {}
 }
 
-class Benchmark: CliktCommand() {
+class Benchmark : CliktCommand() {
     override fun run() {}
 }
 
-class Verify: CliktCommand() {
+class Verify : CliktCommand() {
     override fun run() {}
 }
 

@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2016
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2016C06 : Task<List<String>>(2016, 6) {
+object Y2016C06 : Task<List<String>>(2016, 6) {
 
     override fun getProcessedInput(raw: String) = raw.lines()
 
@@ -32,7 +32,7 @@ class Y2016C06 : Task<List<String>>(2016, 6) {
     }
 
     override fun getPartB() = object : Part<List<String>>(
-        this,Suffix.B,
+        this, Suffix.B,
         bonus = 10.0
     ) {
         override fun solve(input: List<String>): Any {

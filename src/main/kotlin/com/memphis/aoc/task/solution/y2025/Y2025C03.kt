@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2025
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2025C03 : Task<Y2025C03.BankArray>(2025, 3) {
+object Y2025C03 : Task<Y2025C03.BankArray>(2025, 3) {
 
     data class BankArray(
         val banks: List<Bank>

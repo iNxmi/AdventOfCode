@@ -5,7 +5,7 @@ import com.memphis.aoc.task.Task
 import org.joml.Vector2i
 import kotlin.math.pow
 
-class Y2025C07 : Task<Y2025C07.Diagram>(2025, 7) {
+object Y2025C07 : Task<Y2025C07.Diagram>(2025, 7) {
 
     data class Diagram(
         val start: Vector2i,

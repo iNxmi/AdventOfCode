@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import java.util.*
 
-class Y2023C01 : Task<List<String>>(2023, 1) {
+object Y2023C01 : Task<List<String>>(2023, 1) {
 
     override fun getProcessedInput(raw: String) = raw.lines()
 

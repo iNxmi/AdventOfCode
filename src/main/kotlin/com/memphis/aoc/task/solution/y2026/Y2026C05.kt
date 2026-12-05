@@ -5,7 +5,7 @@ import com.memphis.aoc.print
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
+object Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
 
     sealed class Instruction(val convert: (Int) -> Int) {
         data class Set(val number: Int) : Instruction({
@@ -50,7 +50,7 @@ class Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
                 Regex("bksp") to { Backspace }
             )
 
-            fun parse(raw: String): Instruction? = PARSER.firstNotNullOfOrNull{ (regex, factory) ->
+            fun parse(raw: String): Instruction? = PARSER.firstNotNullOfOrNull { (regex, factory) ->
                 regex.matchEntire(raw.trim())?.let(factory)
             }
         }
@@ -59,8 +59,7 @@ class Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
     private val regex = Regex("\\[([^\\[\\]]*)\\]")
     override fun getProcessedInput(raw: String) = regex.findAll(raw.trim()).map { match ->
         val rawInstruction = match.groupValues[1]
-        Instruction.parse(rawInstruction) ?:
-            throw AOCException(log, "Invalid instruction '$rawInstruction'.")
+        Instruction.parse(rawInstruction) ?: throw AOCException(log, "Invalid instruction '$rawInstruction'.")
     }.toSet()
 
     override fun getPartA() = object : Part.A<Set<Instruction>>(this) {
@@ -87,14 +86,14 @@ class Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
             stack.add(0)
 
             val results = mutableSetOf<Int>()
-            while(stack.isNotEmpty()) {
+            while (stack.isNotEmpty()) {
                 val value = stack.removeLast()
-                for(instruction in input) {
+                for (instruction in input) {
                     val result = instruction.convert(value)
-                    if(result >= 10000)
+                    if (result >= 10000)
                         continue
 
-                    if(results.contains(result))
+                    if (results.contains(result))
                         continue
 
                     stack.add(result)
@@ -109,5 +108,5 @@ class Y2026C05 : Task<Set<Y2026C05.Instruction>>(2026, 5) {
 }
 
 //fun main() = Y2026C05().getTestVerifications().print()
-fun main() = Y2026C05().getResults().print()
+fun main(): Unit = Y2026C05.getResults().print()
 //fun main() = Y2026C05().getVerifications().print()

@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2015
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C22 : Task<Y2015C22.Entity>(2015, 22) {
+object Y2015C22 : Task<Y2015C22.Entity>(2015, 22) {
 
     data class Entity(var health: Int, val damage: Int) {
         constructor(entity: Entity) : this(entity.health, entity.damage)

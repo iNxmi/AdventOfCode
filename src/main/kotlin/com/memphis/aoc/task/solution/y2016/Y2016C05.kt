@@ -4,11 +4,10 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import java.security.MessageDigest
 
-class Y2016C05 : Task<String>(2016, 5) {
+object Y2016C05 : Task<String>(2016, 5) {
 
     override fun getProcessedInput(raw: String) = raw
 
-    @OptIn(ExperimentalStdlibApi::class)
     override fun getPartA() = object : Part<String>(
         this, Suffix.A,
         bonus = 5.0
@@ -30,9 +29,8 @@ class Y2016C05 : Task<String>(2016, 5) {
         }
     }
 
-    @OptIn(ExperimentalStdlibApi::class)
     override fun getPartB() = object : Part<String>(
-        this,Suffix.B,
+        this, Suffix.B,
         bonus = 10.0
     ) {
         override fun solve(input: String): Any {

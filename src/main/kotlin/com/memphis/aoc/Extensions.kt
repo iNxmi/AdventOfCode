@@ -179,7 +179,11 @@ fun <T, R> Iterable<T>.mapMultithreaded(maxThreads: Int, timeoutMs: Long = 100, 
     return concurrentDeque.map { it }
 }
 
-fun <T, R> Iterable<T>.flatMapMultithreaded(maxThreads: Int, timeoutMs: Long = 100, transform: (T) -> Iterable<R>): List<R> {
+fun <T, R> Iterable<T>.flatMapMultithreaded(
+    maxThreads: Int,
+    timeoutMs: Long = 100,
+    transform: (T) -> Iterable<R>
+): List<R> {
     val queue = this.mapTo(LinkedList()) { it }
 
     val concurrentDeque = ConcurrentLinkedDeque<R>()

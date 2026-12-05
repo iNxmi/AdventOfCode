@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2016
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2016C09 : Task<String>(2016, 9) {
+object Y2016C09 : Task<String>(2016, 9) {
 
     override fun getProcessedInput(raw: String) = raw.replace(Regex("\\s"), "")
 

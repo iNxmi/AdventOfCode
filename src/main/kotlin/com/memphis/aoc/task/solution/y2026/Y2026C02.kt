@@ -1,10 +1,10 @@
 package com.memphis.aoc.task.solution.y2026
 
+import com.memphis.aoc.exception.AOCException
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
-import com.memphis.aoc.exception.AOCException
 
-class Y2026C02 : Task<List<Y2026C02.Waypoint>>(2026, 2) {
+object Y2026C02 : Task<List<Y2026C02.Waypoint>>(2026, 2) {
 
     enum class Waypoint(val value: Int) {
         RED(0),
@@ -15,15 +15,17 @@ class Y2026C02 : Task<List<Y2026C02.Waypoint>>(2026, 2) {
         VIOLET(5)
     }
 
-    override fun getProcessedInput(raw: String) = raw.map { character -> when(character) {
-        'r' -> Waypoint.RED
-        'o' -> Waypoint.ORANGE
-        'y' -> Waypoint.YELLOW
-        'g' -> Waypoint.GREEN
-        'b' -> Waypoint.BLUE
-        'v' -> Waypoint.VIOLET
-        else -> throw AOCException(log, "Invalid character $character")
-    } }
+    override fun getProcessedInput(raw: String) = raw.map { character ->
+        when (character) {
+            'r' -> Waypoint.RED
+            'o' -> Waypoint.ORANGE
+            'y' -> Waypoint.YELLOW
+            'g' -> Waypoint.GREEN
+            'b' -> Waypoint.BLUE
+            'v' -> Waypoint.VIOLET
+            else -> throw AOCException(log, "Invalid character $character")
+        }
+    }
 
     private fun getDistance(instructions: List<Waypoint>): Int {
         var position = Waypoint.RED
@@ -31,7 +33,7 @@ class Y2026C02 : Task<List<Y2026C02.Waypoint>>(2026, 2) {
 
         for (color in instructions) {
             var distance = color.value - position.value
-            if(distance <= 0)
+            if (distance <= 0)
                 distance += 6
 
             result += distance
@@ -47,8 +49,9 @@ class Y2026C02 : Task<List<Y2026C02.Waypoint>>(2026, 2) {
     }
 
     override fun getPartB() = object : Part.B<List<Waypoint>>(task = this) {
-        override fun solve(input: List<Waypoint>) : Int {
-            val sorted = input.sortedWith (compareByDescending<Waypoint> {it == Waypoint.RED}.thenByDescending{it.value})
+        override fun solve(input: List<Waypoint>): Int {
+            val sorted =
+                input.sortedWith(compareByDescending<Waypoint> { it == Waypoint.RED }.thenByDescending { it.value })
             return getDistance(sorted)
         }
     }

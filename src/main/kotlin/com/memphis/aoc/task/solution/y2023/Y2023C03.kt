@@ -5,8 +5,7 @@ import com.memphis.aoc.task.Task
 import com.memphis.aoc.task.solution.y2023.Y2023C03.Input
 import org.joml.Vector2i
 
-
-class Y2023C03 : Task<Input>(2023, 3) {
+object Y2023C03 : Task<Input>(2023, 3) {
 
     data class Input(
         val numbers: Map<MultiPosition, Int>,

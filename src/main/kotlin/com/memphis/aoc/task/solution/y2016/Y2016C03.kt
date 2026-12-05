@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2016
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2016C03 : Task<List<Int>>(2016, 3) {
+object Y2016C03 : Task<List<Int>>(2016, 3) {
 
     override fun getProcessedInput(raw: String) = raw.lines().flatMap { line ->
         val regex = ("\\d+").toRegex()

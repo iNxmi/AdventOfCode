@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector2i
 
-class Y2024C04 : Task<List<CharArray>>(2024, 4) {
+object Y2024C04 : Task<List<CharArray>>(2024, 4) {
 
     override fun getProcessedInput(raw: String) = raw.lines().map { it.toCharArray() }.toList()
 
@@ -51,7 +51,7 @@ class Y2024C04 : Task<List<CharArray>>(2024, 4) {
         this, Suffix.A,
         bonus = 3.0
     ) {
-        override fun solve(input: List<CharArray>): Any? {
+        override fun solve(input: List<CharArray>): Any {
             var count = 0
             for (y in input.indices)
                 for (x in input[y].indices)
@@ -72,7 +72,7 @@ class Y2024C04 : Task<List<CharArray>>(2024, 4) {
         this, Suffix.B,
         bonus = 7.0
     ) {
-        override fun solve(input: List<CharArray>): Any? {
+        override fun solve(input: List<CharArray>): Any {
             var count = 0
             for (y in input.indices)
                 for (x in input[y].indices)

@@ -1,11 +1,11 @@
 package com.memphis.aoc.task.solution.y2015
 
 import com.memphis.aoc.divisors
+import com.memphis.aoc.exception.AOCExceptionNoSolutionFound
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
-import com.memphis.aoc.exception.AOCExceptionNoSolutionFound
 
-class Y2015C20 : Task<Int>(2015, 20) {
+object Y2015C20 : Task<Int>(2015, 20) {
 
     override fun getProcessedInput(raw: String) = raw.toInt()
 

@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2015
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C10 : Task<String>(2015, 10) {
+object Y2015C10 : Task<String>(2015, 10) {
 
     override fun getProcessedInput(raw: String): String = raw
 

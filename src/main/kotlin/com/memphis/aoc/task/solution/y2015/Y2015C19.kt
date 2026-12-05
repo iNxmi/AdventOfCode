@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2015
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C19 : Task<Y2015C19.Input>(2015, 19) {
+object Y2015C19 : Task<Y2015C19.Input>(2015, 19) {
 
     data class Rule(val pattern: String, val replacement: String) {
         val regex = Regex(pattern)

@@ -4,7 +4,7 @@ import com.memphis.aoc.combinations
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C17 : Task<List<Int>>(2015, 17) {
+object Y2015C17 : Task<List<Int>>(2015, 17) {
 
     override fun getProcessedInput(raw: String) = raw.lines().map { it.toInt() }
 

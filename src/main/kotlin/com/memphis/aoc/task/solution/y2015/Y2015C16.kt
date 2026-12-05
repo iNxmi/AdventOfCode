@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2015
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C16 : Task<Set<Y2015C16.Aunt>>(2015, 16) {
+object Y2015C16 : Task<Set<Y2015C16.Aunt>>(2015, 16) {
 
     data class Aunt(
         val id: Int,

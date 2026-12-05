@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import kotlin.math.abs
 
-class Y2024C01 : Task<Y2024C01.Input>(2024, 1) {
+object Y2024C01 : Task<Y2024C01.Input>(2024, 1) {
 
     data class Input(
         val left: List<Int>,

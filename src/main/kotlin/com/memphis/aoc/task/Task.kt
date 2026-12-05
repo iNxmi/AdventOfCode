@@ -21,7 +21,7 @@ abstract class Task<InputClass : Any>(
                 .filter { it.packageName.startsWith("$PATH.y") }
 
             val tasks = classes.map {
-                it.loadClass().getDeclaredConstructor().newInstance() as Task<*>
+                it.loadClass().getField("INSTANCE").get(null) as Task<*>
             }.toSet()
 
             return tasks

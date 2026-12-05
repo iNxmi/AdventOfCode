@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2024
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2024C11 : Task<Map<Long, Long>>(2024, 11) {
+object Y2024C11 : Task<Map<Long, Long>>(2024, 11) {
 
     override fun getProcessedInput(raw: String): Map<Long, Long> {
         val map = mutableMapOf<Long, Long>()

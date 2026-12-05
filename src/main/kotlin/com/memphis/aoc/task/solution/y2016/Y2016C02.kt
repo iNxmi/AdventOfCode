@@ -6,7 +6,7 @@ import com.memphis.aoc.task.solution.common.Direction
 import org.joml.Vector2i
 import kotlin.math.absoluteValue
 
-class Y2016C02 : Task<List<List<Direction>>>(2016, 2) {
+object Y2016C02 : Task<List<List<Direction>>>(2016, 2) {
 
     override fun getProcessedInput(raw: String) = raw.lines().map { line ->
         line.toCharArray().map { char ->

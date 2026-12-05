@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2015
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C14 : Task<Set<Y2015C14.Racer>>(2015, 14) {
+object Y2015C14 : Task<Set<Y2015C14.Racer>>(2015, 14) {
 
     data class Racer(
         val name: String,

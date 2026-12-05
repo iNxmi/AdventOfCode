@@ -1,11 +1,11 @@
 package com.memphis.aoc.task.solution.y2015
 
+import com.memphis.aoc.exception.AOCException
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
-import com.memphis.aoc.exception.AOCException
 import org.joml.Vector2i
 
-class Y2015C06 : Task<List<Y2015C06.Operation>>(2015, 6) {
+object Y2015C06 : Task<List<Y2015C06.Operation>>(2015, 6) {
 
     enum class Type { ON, TOGGLE, OFF }
     data class Operation(val type: Type, val start: Vector2i, val end: Vector2i)

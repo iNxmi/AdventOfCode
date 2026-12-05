@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import kotlin.math.pow
 
-class Y2023C04 : Task<List<Y2023C04.Card>>(2023, 4) {
+object Y2023C04 : Task<List<Y2023C04.Card>>(2023, 4) {
 
     data class Card(val id: Int, val winning: Set<Int>, val actual: Set<Int>) {
         fun getMatchingCount() = actual.count { it in winning }

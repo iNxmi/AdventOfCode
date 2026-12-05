@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2023
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2023C02 : Task<Map<Int, List<Y2023C02.Draw>>>(2023, 2) {
+object Y2023C02 : Task<Map<Int, List<Y2023C02.Draw>>>(2023, 2) {
 
     data class Draw(
         val red: Int,

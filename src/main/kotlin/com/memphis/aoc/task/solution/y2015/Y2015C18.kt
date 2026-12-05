@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector2i
 
-class Y2015C18 : Task<Y2015C18.World>(2015, 18) {
+object Y2015C18 : Task<Y2015C18.World>(2015, 18) {
 
     data class World(
         val size: Vector2i,

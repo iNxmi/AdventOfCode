@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2025
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2025C02 : Task<Set<LongRange>>(2025, 2) {
+object Y2025C02 : Task<Set<LongRange>>(2025, 2) {
 
     override fun getProcessedInput(raw: String) = raw.split(",").map { range ->
         val split = range.split("-")

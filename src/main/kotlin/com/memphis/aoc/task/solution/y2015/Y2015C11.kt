@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2015
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C11 : Task<String>(2015, 11) {
+object Y2015C11 : Task<String>(2015, 11) {
 
     private val segments = mutableSetOf<String>()
     private val alphabet = "abcdefghijklmnopqrstuvwxyz"

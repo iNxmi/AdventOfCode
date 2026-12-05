@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector2i
 
-class Y2024C08 : Task<Y2024C08.Input>(2024, 8) {
+object Y2024C08 : Task<Y2024C08.Input>(2024, 8) {
 
     data class Input(
         val size: Vector2i,
@@ -101,7 +101,7 @@ class Y2024C08 : Task<Y2024C08.Input>(2024, 8) {
     override fun getPartB() = object : Part<Input>(
         this, Suffix.B
     ) {
-        override fun solve(input: Input): Any? {
+        override fun solve(input: Input): Any {
             val antinodes = mutableSetOf<Vector2i>()
 
             for (key in input.nodes.keys)

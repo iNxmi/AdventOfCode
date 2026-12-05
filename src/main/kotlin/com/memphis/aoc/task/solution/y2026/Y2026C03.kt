@@ -6,9 +6,9 @@ import com.memphis.aoc.task.Task
 import org.joml.Vector2i
 import org.joml.minus
 
-class Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
+object Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
 
-    data class Map (
+    data class Map(
         val size: Vector2i,
         val positions: Set<Vector2i>
     )
@@ -23,7 +23,7 @@ class Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
         val positions = buildSet {
             lines.forEachIndexed { y, line ->
                 line.forEachIndexed { x, character ->
-                    if(character == '#')
+                    if (character == '#')
                         add(Vector2i(x, y))
                 }
             }
@@ -37,12 +37,12 @@ class Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
             val horizontal = mutableMapOf<Int, MutableSet<Int>>()
             val vertical = mutableMapOf<Int, MutableSet<Int>>()
             input.positions.forEach { position ->
-                if(!horizontal.containsKey(position.y))
+                if (!horizontal.containsKey(position.y))
                     horizontal[position.y] = mutableSetOf()
 
                 horizontal[position.y]!!.add(position.x)
 
-                if(!vertical.containsKey(position.x))
+                if (!vertical.containsKey(position.x))
                     vertical[position.x] = mutableSetOf()
 
                 vertical[position.x]!!.add(position.y)
@@ -52,7 +52,7 @@ class Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
             input.positions.forEach { position ->
                 horizontal[position.y]!!.filter { it > position.x }.forEach { x ->
                     vertical[position.x]!!.filter { it > position.y }.forEach { y ->
-                        if(x - position.x == y - position.y) {
+                        if (x - position.x == y - position.y) {
                             val corner = Vector2i(x, y)
                             if (input.positions.contains(corner))
                                 result++
@@ -66,21 +66,21 @@ class Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
     }
 
     override fun getPartB() = object : Part.B<Map>(this) {
-        override fun solve(input: Map) : Int  {
+        override fun solve(input: Map): Int {
             var result = 0
-            for(positionA in input.positions) {
-                for(positionB in input.positions) {
-                    if(positionA == positionB)
+            for (positionA in input.positions) {
+                for (positionB in input.positions) {
+                    if (positionA == positionB)
                         continue
 
                     val delta = positionB - positionA
 
                     val positionC = Vector2i(positionB.x - delta.y, positionB.y + delta.x)
-                    if(!input.positions.contains(positionC))
+                    if (!input.positions.contains(positionC))
                         continue
 
                     val positionD = Vector2i(positionC.x - delta.x, positionC.y - delta.y)
-                    if(!input.positions.contains(positionD))
+                    if (!input.positions.contains(positionD))
                         continue
 
                     result++
@@ -95,4 +95,4 @@ class Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
 
 //fun main() = Y2026C03().getTestVerifications().print()
 //fun main() = Y2026C03().getResults().print()
-fun main() = Y2026C03().getVerifications().print()
+fun main(): Unit = Y2026C03.getVerifications().print()

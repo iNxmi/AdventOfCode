@@ -6,11 +6,9 @@ import com.memphis.aoc.task.solution.common.ASCIILetter
 import org.joml.Vector2i
 
 
-class Y2016C08 : Task<List<Y2016C08.Instruction>>(2016, 8) {
+object Y2016C08 : Task<List<Y2016C08.Instruction>>(2016, 8) {
 
-    companion object {
-        val DISPLAY_SIZE = Vector2i(50, 6)
-    }
+    private val DISPLAY_SIZE = Vector2i(50, 6)
 
     interface Instruction {
         fun execute(display: MutableSet<Vector2i>)

@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import com.memphis.aoc.task.solution.y2025.Y2025C06.Problem
 
-class Y2025C06 : Task<List<Problem>>(2025, 6) {
+object Y2025C06 : Task<List<Problem>>(2025, 6) {
 
     enum class Operation {
         MULTIPLICATION, ADDITION
@@ -21,10 +21,10 @@ class Y2025C06 : Task<List<Problem>>(2025, 6) {
         val lines = normalized.lines().map { line -> line.trim() }
 
         val problems = mutableListOf<Problem>()
-        for(i in 0 until lines[0].split(" ").size) {
+        for (i in 0 until lines[0].split(" ").size) {
 
             val numbers = mutableListOf<Long>()
-            for(lineIndex in 0 until lines.size - 1)
+            for (lineIndex in 0 until lines.size - 1)
                 numbers.add(lines[lineIndex].split(" ")[i].toLong())
 
             val problem = Problem(
@@ -40,9 +40,9 @@ class Y2025C06 : Task<List<Problem>>(2025, 6) {
 
     override fun getPartA() = object : Part.A<List<Problem>>(this) {
         override fun solve(input: List<Problem>) = input.sumOf {
-            if(it.operation == Operation.MULTIPLICATION) {
+            if (it.operation == Operation.MULTIPLICATION) {
                 var result = it.numbers[0]
-                for(i in 1 until it.numbers.size)
+                for (i in 1 until it.numbers.size)
                     result *= it.numbers[i]
                 result
             } else {

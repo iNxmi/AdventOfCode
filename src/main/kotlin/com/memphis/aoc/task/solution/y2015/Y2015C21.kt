@@ -6,15 +6,15 @@ import com.memphis.aoc.task.Task
 import kotlin.math.max
 
 
-class Y2015C21 : Task<Y2015C21.Entity>(2015, 21) {
+object Y2015C21 : Task<Y2015C21.Entity>(2015, 21) {
 
     data class Entity(var health: Int, val damage: Int, val armor: Int) {
         constructor(entity: Entity) : this(entity.health, entity.damage, entity.armor)
     }
 
     private interface Item {
-        val cost: Int;
-        val damage: Int;
+        val cost: Int
+        val damage: Int
         val armor: Int
     }
 
@@ -82,7 +82,7 @@ class Y2015C21 : Task<Y2015C21.Entity>(2015, 21) {
         this, Suffix.A,
         bonus = 5.0
     ) {
-        override fun solve(input: Entity): Any? {
+        override fun solve(input: Entity): Any {
             val combinations = getCombinations()
 
             val simulations = combinations.filter { combination ->
@@ -103,7 +103,7 @@ class Y2015C21 : Task<Y2015C21.Entity>(2015, 21) {
         this, Suffix.B,
         bonus = 10.0
     ) {
-        override fun solve(input: Entity): Any? {
+        override fun solve(input: Entity): Any {
             val combinations = getCombinations()
             val simulations = combinations.filter { combination ->
                 val damage = combination.sumOf { item -> item.damage }

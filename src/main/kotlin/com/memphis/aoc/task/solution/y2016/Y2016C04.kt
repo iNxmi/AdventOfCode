@@ -3,7 +3,7 @@ package com.memphis.aoc.task.solution.y2016
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2016C04 : Task<List<Y2016C04.Room>>(2016, 4) {
+object Y2016C04 : Task<List<Y2016C04.Room>>(2016, 4) {
 
     data class Room(val name: String, val id: Int, val checksum: String) {
 

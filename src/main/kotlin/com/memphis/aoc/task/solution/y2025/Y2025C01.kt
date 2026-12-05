@@ -3,12 +3,10 @@ package com.memphis.aoc.task.solution.y2025
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2025C01 : Task<List<Y2025C01.Rotation>>(2025, 1) {
+object Y2025C01 : Task<List<Y2025C01.Rotation>>(2025, 1) {
 
-    companion object {
-        private const val DIAL_START = 50
-        private const val DIAL_SIZE = 100
-    }
+    private const val DIAL_START = 50
+    private const val DIAL_SIZE = 100
 
     enum class Direction(val sign: Int) {
         LEFT(-1),
@@ -23,7 +21,7 @@ class Y2025C01 : Task<List<Y2025C01.Rotation>>(2025, 1) {
     }
 
     override fun getProcessedInput(raw: String) = raw.lines().map { line ->
-        val direction = when(val char = line[0]) {
+        val direction = when (val char = line[0]) {
             'R' -> Direction.RIGHT
             'L' -> Direction.LEFT
             else -> throw IllegalArgumentException("Unexpected direction '$char'.")

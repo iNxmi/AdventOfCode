@@ -3,11 +3,10 @@ package com.memphis.aoc.task.solution.y2015
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 
-class Y2015C08 : Task<List<String>>(2015, 8) {
+object Y2015C08 : Task<List<String>>(2015, 8) {
 
     override fun getProcessedInput(raw: String): List<String> = raw.lines()
 
-    @OptIn(ExperimentalStdlibApi::class)
     private fun escape(string: String): String {
         var result = string
             .subSequence(1..<string.length - 1).toString()

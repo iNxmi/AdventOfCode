@@ -26,7 +26,10 @@ abstract class Part<InputClass>(
     abstract fun solve(input: InputClass): Any?
     open fun test(input: InputClass): Any? = solve(input)
 
-    abstract class A<InputClass>(task: Task<*>, bonus: Double? = null, comment: String? = null) : Part<InputClass>(task, Suffix.A, bonus, comment)
-    abstract class B<InputClass>(task: Task<*>, bonus: Double? = null, comment: String? = null) : Part<InputClass>(task, Suffix.B, bonus, comment)
+    abstract class A<InputClass>(task: Task<*>, bonus: Double? = null, comment: String? = null) :
+        Part<InputClass>(task, Suffix.A, bonus, comment)
+
+    abstract class B<InputClass>(task: Task<*>, bonus: Double? = null, comment: String? = null) :
+        Part<InputClass>(task, Suffix.B, bonus, comment)
 
 }

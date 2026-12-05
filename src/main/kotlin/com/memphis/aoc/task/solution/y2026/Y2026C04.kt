@@ -4,12 +4,9 @@ import com.memphis.aoc.exception.AOCException
 import com.memphis.aoc.print
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
-import java.nio.file.Files
-import java.nio.file.Paths
-import kotlin.io.path.Path
 import kotlin.math.max
 
-class Y2026C04 : Task<List<List<Y2026C04.Color>>>(2026, 4) {
+object Y2026C04 : Task<List<List<Y2026C04.Color>>>(2026, 4) {
 
     enum class Color {
         RED,
@@ -38,31 +35,31 @@ class Y2026C04 : Task<List<List<Y2026C04.Color>>>(2026, 4) {
 
     private fun getSmallestPattern(barcode: List<Color>): List<Color> {
         val numberOfColors = barcode.toSet().filter { it != Color.UNKNOWN }.size
-        for(length in numberOfColors until barcode.size) {
+        for (length in numberOfColors until barcode.size) {
             val pattern = barcode.subList(0, length).toMutableList()
 
             var success = true
             for (index in length until barcode.size) {
                 val color = barcode[index]
-                if(color == Color.UNKNOWN)
+                if (color == Color.UNKNOWN)
                     continue
 
                 val patternIndex = index % length
                 val patternColor = pattern[patternIndex]
 
-                if(patternColor == Color.UNKNOWN) {
+                if (patternColor == Color.UNKNOWN) {
                     pattern[patternIndex] = color
                     continue
                 }
 
-                if(color == patternColor)
+                if (color == patternColor)
                     continue
 
                 success = false
                 break
             }
 
-            if(success)
+            if (success)
                 return pattern
         }
 
@@ -94,5 +91,5 @@ class Y2026C04 : Task<List<List<Y2026C04.Color>>>(2026, 4) {
 }
 
 //fun main() = Y2026C04().getTestVerifications().print()
-fun main() = Y2026C04().getResults().print()
+fun main(): Unit = Y2026C04.getResults().print()
 //fun main() = Y2026C04().getVerifications().print()

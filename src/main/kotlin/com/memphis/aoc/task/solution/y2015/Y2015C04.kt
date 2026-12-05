@@ -4,11 +4,10 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import java.security.MessageDigest
 
-class Y2015C04 : Task<String>(2015, 4) {
+object Y2015C04 : Task<String>(2015, 4) {
 
     override fun getProcessedInput(raw: String) = raw
 
-    @OptIn(ExperimentalStdlibApi::class)
     private fun md5(input: String): String {
         val md = MessageDigest.getInstance("MD5")
         val digest = md.digest(input.toByteArray())

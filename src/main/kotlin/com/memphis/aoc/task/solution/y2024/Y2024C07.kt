@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import kotlin.math.pow
 
-class Y2024C07 : Task<List<Y2024C07.Equation>>(2024, 7) {
+object Y2024C07 : Task<List<Y2024C07.Equation>>(2024, 7) {
 
     data class Equation(
         val solution: Long,
@@ -40,7 +40,7 @@ class Y2024C07 : Task<List<Y2024C07.Equation>>(2024, 7) {
         this, Suffix.A,
         bonus = 3.0
     ) {
-        override fun solve(input: List<Equation>): Any? {
+        override fun solve(input: List<Equation>): Any {
             //0 = +
             //1 = *
 
@@ -83,7 +83,7 @@ class Y2024C07 : Task<List<Y2024C07.Equation>>(2024, 7) {
         this, Suffix.B,
         bonus = 7.0
     ) {
-        override fun solve(input: List<Equation>): Any? {
+        override fun solve(input: List<Equation>): Any {
             //0 = +
             //1 = *
             //1 = || -> concat

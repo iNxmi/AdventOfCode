@@ -4,7 +4,7 @@ import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector3i
 
-class Y2015C02 : Task<List<Vector3i>>(2015, 2) {
+object Y2015C02 : Task<List<Vector3i>>(2015, 2) {
 
     override fun getProcessedInput(raw: String) = raw.lines().map { line ->
         val array = line.split("x")
