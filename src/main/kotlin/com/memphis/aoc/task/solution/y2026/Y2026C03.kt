@@ -1,5 +1,6 @@
 package com.memphis.aoc.task.solution.y2026
 
+import com.memphis.aoc.print
 import com.memphis.aoc.task.Part
 import com.memphis.aoc.task.Task
 import org.joml.Vector2i
@@ -94,4 +95,4 @@ class Y2026C03 : Task<Y2026C03.Map>(2026, 3) {
 
 //fun main() = Y2026C03().getTestVerifications().print()
 //fun main() = Y2026C03().getResults().print()
-//fun main() = Y2026C03().getVerifications().print()
+fun main() = Y2026C03().getVerifications().print()
