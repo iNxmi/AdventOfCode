@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2023
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import kotlin.math.pow
 
 object Y2023C04 : Challenge<List<Y2023C04.Card>>(2023, 4) {
@@ -19,31 +20,21 @@ object Y2023C04 : Challenge<List<Y2023C04.Card>>(2023, 4) {
         Card(index + 1, winning.toSet(), actual.toSet())
     }
 
-    override fun getPartA() = object : Part<List<Card>>(
-        this, Suffix.A,
-        bonus = 2.0
-    ) {
-        override fun solve(input: List<Card>) = input.sumOf { card ->
-            val count = card.getMatchingCount()
-            if (count > 0) (2.0).pow(count - 1) else 0.0
-        }.toInt()
-    }
+    override fun getSolutionA(log: KLogger, input: List<Card>) = input.sumOf { card ->
+        val count = card.getMatchingCount()
+        if (count > 0) (2.0).pow(count - 1) else 0.0
+    }.toInt()
 
-    override fun getPartB() = object : Part<List<Card>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<Card>): Any {
-            val cards = input.associate { it.id to 1 }.toMutableMap()
-            input.forEach { card ->
-                val countWinning = card.getMatchingCount()
-                val countCards = cards.getOrDefault(card.id, 0)
-                for (i in 1..countWinning)
-                    cards[card.id + i] = cards.getOrDefault(card.id + i, 0) + countCards
-            }
-
-            return cards.map { it.value }.sum()
+    override fun getSolutionB(log: KLogger, input: List<Card>): Any {
+        val cards = input.associate { it.id to 1 }.toMutableMap()
+        input.forEach { card ->
+            val countWinning = card.getMatchingCount()
+            val countCards = cards.getOrDefault(card.id, 0)
+            for (i in 1..countWinning)
+                cards[card.id + i] = cards.getOrDefault(card.id + i, 0) + countCards
         }
+
+        return cards.map { it.value }.sum()
     }
 
 }

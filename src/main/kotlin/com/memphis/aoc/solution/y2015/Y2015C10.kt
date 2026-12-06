@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C10 : Challenge<String>(2015, 10) {
 
@@ -36,20 +37,8 @@ object Y2015C10 : Challenge<String>(2015, 10) {
         return result
     }
 
-    override fun getPartA() = object : Part<String>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: String): Any = iterate(input, 40).length
-        override fun test(input: String): Any = iterate(input, 1).length
-    }
+    override fun getSolutionA(log: KLogger, input: String): Any = iterate(input, 40).length
 
-    override fun getPartB() = object : Part<String>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: String): Any = iterate(input, 50).length
-        override fun test(input: String) = null
-    }
+    override fun getSolutionB(log: KLogger, input: String): Any = iterate(input, 50).length
 
 }

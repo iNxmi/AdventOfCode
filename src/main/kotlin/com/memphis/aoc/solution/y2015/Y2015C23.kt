@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import kotlin.math.absoluteValue
 
 object Y2015C23 : Challenge<List<String>>(2015, 23) {
@@ -79,34 +80,18 @@ object Y2015C23 : Challenge<List<String>>(2015, 23) {
         }
     }
 
-    override fun getPartA() = object : Part<List<String>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<String>): Any {
-            val registers = mutableMapOf<String, UInt>()
-            simulate(registers, input)
-            return registers["b"]!!
-        }
-
-        override fun test(input: List<String>): Any {
-            val registers = mutableMapOf<String, UInt>()
-            simulate(registers, input)
-            return registers["a"]!!
-        }
+    override fun getSolutionA(log: KLogger, input: List<String>): Any {
+        val registers = mutableMapOf<String, UInt>()
+        simulate(registers, input)
+        return registers["b"]!!
     }
 
-    override fun getPartB() = object : Part<List<String>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<String>): Any {
-            val registers = mutableMapOf<String, UInt>()
-            registers["a"] = 1u
+    override fun getSolutionB(log: KLogger, input: List<String>): Any {
+        val registers = mutableMapOf<String, UInt>()
+        registers["a"] = 1u
 
-            simulate(registers, input)
-            return registers["b"]!!
-        }
+        simulate(registers, input)
+        return registers["b"]!!
     }
 
 }

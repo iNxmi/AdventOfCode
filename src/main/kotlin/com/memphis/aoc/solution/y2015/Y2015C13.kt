@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.permutations
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C13 : Challenge<Y2015C13.Input>(2015, 13) {
 
@@ -36,67 +37,57 @@ object Y2015C13 : Challenge<Y2015C13.Input>(2015, 13) {
         return Input(people, rules)
     }
 
-    override fun getPartA() = object : Part<Input>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Input): Any {
-            val permutations = input.people.toList().permutations()
+    override fun getSolutionA(log: KLogger, input: Input): Any {
+        val permutations = input.people.toList().permutations()
 
-            val sums = mutableSetOf<Int>()
-            for (list in permutations) {
+        val sums = mutableSetOf<Int>()
+        for (list in permutations) {
+            var sum = 0
+            for (i in list.indices) {
+                val personA = list[i]
+                val personB = list[(i + 1) % list.size]
+
+                val ruleA = Pair(personA, personB)
+                val happinessA = input.rules[ruleA] ?: throw IllegalStateException("no  rule '$ruleA'")
+
+                val ruleB = Pair(personB, personA)
+                val happinessB = input.rules[ruleB] ?: throw IllegalStateException("no  rule '$ruleB'")
+
+                sum += happinessA + happinessB
+            }
+            sums.add(sum)
+        }
+
+        return sums.max()
+    }
+
+    override fun getSolutionB(log: KLogger, input: Input): Any {
+        val permutations = input.people.toList().permutations()
+
+        val sums = mutableSetOf<Int>()
+        for (list in permutations) {
+            for (i in list.indices) {
                 var sum = 0
-                for (i in list.indices) {
-                    val personA = list[i]
-                    val personB = list[(i + 1) % list.size]
+                for (j in list.indices) {
+                    if (i == j)
+                        continue
+
+                    val personA = list[j]
+                    val personB = list[(j + 1) % list.size]
 
                     val ruleA = Pair(personA, personB)
-                    val happinessA = input.rules[ruleA] ?: throw IllegalStateException("no  rule '$ruleA'")
+                    val happinessA = input.rules[ruleA] ?: 0
 
                     val ruleB = Pair(personB, personA)
-                    val happinessB = input.rules[ruleB] ?: throw IllegalStateException("no  rule '$ruleB'")
+                    val happinessB = input.rules[ruleB] ?: 0
 
                     sum += happinessA + happinessB
                 }
                 sums.add(sum)
             }
-
-            return sums.max()
         }
-    }
 
-    override fun getPartB() = object : Part<Input>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: Input): Any {
-            val permutations = input.people.toList().permutations()
-
-            val sums = mutableSetOf<Int>()
-            for (list in permutations) {
-                for (i in list.indices) {
-                    var sum = 0
-                    for (j in list.indices) {
-                        if (i == j)
-                            continue
-
-                        val personA = list[j]
-                        val personB = list[(j + 1) % list.size]
-
-                        val ruleA = Pair(personA, personB)
-                        val happinessA = input.rules[ruleA] ?: 0
-
-                        val ruleB = Pair(personB, personA)
-                        val happinessB = input.rules[ruleB] ?: 0
-
-                        sum += happinessA + happinessB
-                    }
-                    sums.add(sum)
-                }
-            }
-
-            return sums.max()
-        }
+        return sums.max()
     }
 
 }

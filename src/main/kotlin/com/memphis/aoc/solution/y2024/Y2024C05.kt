@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2024
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2024C05 : Challenge<Y2024C05.Input>(2024, 5) {
 
@@ -104,57 +105,48 @@ object Y2024C05 : Challenge<Y2024C05.Input>(2024, 5) {
 
     private fun getSolution(updates: Set<List<Int>>) = updates.sumOf { it[(it.size - 1) / 2] }
 
-    override fun getPartA() = object : Part<Input>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Input): Any {
-            val validUpdates = getValidUpdatesOld(input)
-            return getSolution(validUpdates)
-        }
+    override fun getSolutionA(log: KLogger, input: Input): Any {
+        val validUpdates = getValidUpdatesOld(input)
+        return getSolution(validUpdates)
     }
 
-    override fun getPartB() = object : Part<Input>(
-        this, Suffix.B
-    ) {
-        override fun solve(input: Input): Any? {
-            //        val invalidUpdates = getInvalidUpdates(input)
-            //
-            //        val reverseRules = mutableMapOf<Int, MutableSet<Int>>()
-            //        for (rule in input.rules) {
-            //            val key = rule.key
-            //            val set = rule.value
-            //
-            //            for (number in set) {
-            //                if (reverseRules[number] == null)
-            //                    reverseRules[number] = mutableSetOf()
-            //
-            //                reverseRules[number]!!.add(key)
-            //            }
-            //        }
-            //
-            //        val updates = mutableListOf<List<Int>>()
-            //        for (update in invalidUpdates) {
-            //            for (m in update) {
-            //                val newUpdate = mutableListOf(m)
-            //                for (n in update) {
-            //                    if (m == n)
-            //                        continue
-            //
-            //                    if (!reverseRules[m]!!.contains(n))
-            //                        break
-            //
-            //                    newUpdate.add(n)
-            //                }
-            //
-            //                if (newUpdate.size == update.size)
-            //                    updates.add(newUpdate)
-            //            }
-            //        }
-            //
-            //        return getSolution(updates.map { it.toIntArray() })
-            return null
-        }
+    override fun getSolutionB(log: KLogger, input: Input): Any? {
+        //        val invalidUpdates = getInvalidUpdates(input)
+        //
+        //        val reverseRules = mutableMapOf<Int, MutableSet<Int>>()
+        //        for (rule in input.rules) {
+        //            val key = rule.key
+        //            val set = rule.value
+        //
+        //            for (number in set) {
+        //                if (reverseRules[number] == null)
+        //                    reverseRules[number] = mutableSetOf()
+        //
+        //                reverseRules[number]!!.add(key)
+        //            }
+        //        }
+        //
+        //        val updates = mutableListOf<List<Int>>()
+        //        for (update in invalidUpdates) {
+        //            for (m in update) {
+        //                val newUpdate = mutableListOf(m)
+        //                for (n in update) {
+        //                    if (m == n)
+        //                        continue
+        //
+        //                    if (!reverseRules[m]!!.contains(n))
+        //                        break
+        //
+        //                    newUpdate.add(n)
+        //                }
+        //
+        //                if (newUpdate.size == update.size)
+        //                    updates.add(newUpdate)
+        //            }
+        //        }
+        //
+        //        return getSolution(updates.map { it.toIntArray() })
+        return null
     }
 
 }

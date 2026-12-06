@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2023
 
 import com.memphis.aoc.challenge.Challenge
 import com.memphis.aoc.solution.y2023.Y2023C03.Input
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 
 object Y2023C03 : Challenge<Input>(2023, 3) {
@@ -49,36 +50,26 @@ object Y2023C03 : Challenge<Input>(2023, 3) {
         return Input(numbers, points)
     }
 
-    override fun getPartA() = object : Part<Input>(
-        this, Suffix.A,
-        bonus = 2.0
-    ) {
-        override fun solve(input: Input) = input.numbers.filter { (position, _) ->
-            position.getAllDirections().any { input.points.contains(it) }
-        }.map { (_, value) -> value }.sum()
-    }
+    override fun getSolutionA(log: KLogger, input: Input) = input.numbers.filter { (position, _) ->
+        position.getAllDirections().any { input.points.contains(it) }
+    }.map { (_, value) -> value }.sum()
 
-    override fun getPartB() = object : Part<Input>(
-        this, Suffix.B,
-        bonus = 3.0
-    ) {
-        override fun solve(input: Input): Any {
-            val map = mutableMapOf<Vector2i, MutableList<Int>>()
-            input.numbers.forEach { (position, value) ->
-                position.getAllDirections().forEach { p ->
-                    if (input.points.contains(p)) {
-                        if (!map.containsKey(p))
-                            map[p] = mutableListOf()
+    override fun getSolutionB(log: KLogger, input: Input): Any {
+        val map = mutableMapOf<Vector2i, MutableList<Int>>()
+        input.numbers.forEach { (position, value) ->
+            position.getAllDirections().forEach { p ->
+                if (input.points.contains(p)) {
+                    if (!map.containsKey(p))
+                        map[p] = mutableListOf()
 
-                        map[p]!!.add(value)
-                    }
+                    map[p]!!.add(value)
                 }
             }
-
-            return map.filter { (_, list) -> list.size == 2 }
-                .map { (_, list) -> list[0] * list[1] }
-                .sum()
         }
+
+        return map.filter { (_, list) -> list.size == 2 }
+            .map { (_, list) -> list[0] * list[1] }
+            .sum()
     }
 
 }

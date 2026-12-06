@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2026
 
 import com.memphis.aoc.exception.AOCException
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2026C05 : Challenge<Set<Y2026C05.Instruction>>(2026, 5) {
 
@@ -60,47 +61,43 @@ object Y2026C05 : Challenge<Set<Y2026C05.Instruction>>(2026, 5) {
         Instruction.parse(rawInstruction) ?: throw AOCException(log, "Invalid instruction '$rawInstruction'.")
     }.toSet()
 
-    override fun getPartA() = object : Part.A<Set<Instruction>>(this) {
-        override fun solve(input: Set<Instruction>): Int {
-            val results = mutableSetOf<Int>()
+    override fun getSolutionA(log: KLogger, input: Set<Instruction>): Int {
+        val results = mutableSetOf<Int>()
 
-            for (instructionA in input)
-                for (instructionB in input)
-                    for (instructionC in input) {
-                        var value = 0
-                        value = instructionA.convert(value)
-                        value = instructionB.convert(value)
-                        value = instructionC.convert(value)
-                        results.add(value)
-                    }
+        for (instructionA in input)
+            for (instructionB in input)
+                for (instructionC in input) {
+                    var value = 0
+                    value = instructionA.convert(value)
+                    value = instructionB.convert(value)
+                    value = instructionC.convert(value)
+                    results.add(value)
+                }
 
-            return results.sum()
-        }
+        return results.sum()
     }
 
-    override fun getPartB() = object : Part.B<Set<Instruction>>(this) {
-        override fun solve(input: Set<Instruction>): Int {
-            val stack = ArrayDeque<Int>()
-            stack.add(0)
+    override fun getSolutionB(log: KLogger, input: Set<Instruction>): Int {
+        val stack = ArrayDeque<Int>()
+        stack.add(0)
 
-            val results = mutableSetOf<Int>()
-            while (stack.isNotEmpty()) {
-                val value = stack.removeLast()
-                for (instruction in input) {
-                    val result = instruction.convert(value)
-                    if (result >= 10000)
-                        continue
+        val results = mutableSetOf<Int>()
+        while (stack.isNotEmpty()) {
+            val value = stack.removeLast()
+            for (instruction in input) {
+                val result = instruction.convert(value)
+                if (result >= 10000)
+                    continue
 
-                    if (results.contains(result))
-                        continue
+                if (results.contains(result))
+                    continue
 
-                    stack.add(result)
-                    results.add(result)
-                }
+                stack.add(result)
+                results.add(result)
             }
-
-            return results.sum()
         }
+
+        return results.sum()
     }
 
 }

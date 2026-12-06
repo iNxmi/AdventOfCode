@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2024
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 
 object Y2024C06 : Challenge<Y2024C06.Input>(2024, 6) {
@@ -30,52 +31,43 @@ object Y2024C06 : Challenge<Y2024C06.Input>(2024, 6) {
         return Input(worldSize, position, obstacles)
     }
 
-    override fun getPartA() = object : Part<Input>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Input): Any {
-            var direction = Pair(0, -1)
-            var positionX = input.position.x
-            var positionY = input.position.y
-            val visitedObstacles = mutableSetOf<Pair<Int, Int>>()
+    override fun getSolutionA(log: KLogger, input: Input): Any {
+        var direction = Pair(0, -1)
+        var positionX = input.position.x
+        var positionY = input.position.y
+        val visitedObstacles = mutableSetOf<Pair<Int, Int>>()
 
-            val positionsVisited = mutableSetOf<Pair<Int, Int>>()
-            positionsVisited.add(Pair(positionX, positionY))
-            while (positionX in 0..<input.worldSize.x && positionY in 0..<input.worldSize.y) {
-                val newPositionX = positionX + direction.first
-                val newPositionY = positionY + direction.second
+        val positionsVisited = mutableSetOf<Pair<Int, Int>>()
+        positionsVisited.add(Pair(positionX, positionY))
+        while (positionX in 0..<input.worldSize.x && positionY in 0..<input.worldSize.y) {
+            val newPositionX = positionX + direction.first
+            val newPositionY = positionY + direction.second
 
-                if (newPositionX !in 0..<input.worldSize.x || newPositionY !in 0..<input.worldSize.y)
-                    break
+            if (newPositionX !in 0..<input.worldSize.x || newPositionY !in 0..<input.worldSize.y)
+                break
 
-                if (input.obstacles.contains(Vector2i(newPositionX, newPositionY))) {
-                    val newDirection = when (direction) {
-                        Pair(0, -1) -> Pair(1, 0)
-                        Pair(1, 0) -> Pair(0, 1)
-                        Pair(0, 1) -> Pair(-1, 0)
-                        Pair(-1, 0) -> Pair(0, -1)
-                        else -> throw IllegalArgumentException("Unknown direction")
-                    }
-                    direction = newDirection
-                    visitedObstacles.add(Pair(newPositionX, newPositionY))
-                    continue
+            if (input.obstacles.contains(Vector2i(newPositionX, newPositionY))) {
+                val newDirection = when (direction) {
+                    Pair(0, -1) -> Pair(1, 0)
+                    Pair(1, 0) -> Pair(0, 1)
+                    Pair(0, 1) -> Pair(-1, 0)
+                    Pair(-1, 0) -> Pair(0, -1)
+                    else -> throw IllegalArgumentException("Unknown direction")
                 }
-
-                positionX = newPositionX
-                positionY = newPositionY
-
-                positionsVisited.add(Pair(newPositionX, newPositionY))
+                direction = newDirection
+                visitedObstacles.add(Pair(newPositionX, newPositionY))
+                continue
             }
 
-            return positionsVisited.size
+            positionX = newPositionX
+            positionY = newPositionY
+
+            positionsVisited.add(Pair(newPositionX, newPositionY))
         }
+
+        return positionsVisited.size
     }
 
-    override fun getPartB() = object : Part<Input>(
-        this, Suffix.B
-    ) {
-        override fun solve(input: Input) = null
-    }
+    override fun getSolutionB(log: KLogger, input: Input) = null
 
 }

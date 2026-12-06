@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C05 : Challenge<List<String>>(2015, 5) {
 
@@ -45,20 +46,10 @@ object Y2015C05 : Challenge<List<String>>(2015, 5) {
         return false
     }
 
-    override fun getPartA() = object : Part<List<String>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<String>) =
-            input.count { containsThreeVowels(it) && containsOneLetterTwice(it) && !containsSpecifics(it) }
-    }
+    override fun getSolutionA(log: KLogger, input: List<String>) =
+        input.count { containsThreeVowels(it) && containsOneLetterTwice(it) && !containsSpecifics(it) }
 
-    override fun getPartB() = object : Part<List<String>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<String>) =
-            input.count { containsTwoLetterPair(it) && containsLetterTwiceWithSpace(it) }
-    }
+    override fun getSolutionB(log: KLogger, input: List<String>) =
+        input.count { containsTwoLetterPair(it) && containsLetterTwiceWithSpace(it) }
 
 }

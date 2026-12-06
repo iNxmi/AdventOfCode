@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import java.security.MessageDigest
 
 object Y2015C04 : Challenge<String>(2015, 4) {
@@ -28,18 +29,8 @@ object Y2015C04 : Challenge<String>(2015, 4) {
         return index
     }
 
-    override fun getPartA() = object : Part<String>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: String) = crack(input, "00000")
-    }
+    override fun getSolutionA(log: KLogger, input: String) = crack(input, "00000")
 
-    override fun getPartB() = object : Part<String>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: String) = crack(input, "000000")
-    }
+    override fun getSolutionB(log: KLogger, input: String) = crack(input, "000000")
 
 }

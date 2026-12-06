@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C08 : Challenge<List<String>>(2015, 8) {
 
@@ -32,26 +33,16 @@ object Y2015C08 : Challenge<List<String>>(2015, 8) {
         return result
     }
 
-    override fun getPartA() = object : Part<List<String>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<String>): Any {
-            val code = input.sumOf { it.length }
-            val memory = input.map { escape(it) }.sumOf { it.length }
-            return code - memory
-        }
+    override fun getSolutionA(log: KLogger, input: List<String>): Any {
+        val code = input.sumOf { it.length }
+        val memory = input.map { escape(it) }.sumOf { it.length }
+        return code - memory
     }
 
-    override fun getPartB() = object : Part<List<String>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<String>): Any {
-            val newlyEncoded = input.map { unescape(it) }.sumOf { it.length }
-            val original = input.sumOf { it.length }
-            return newlyEncoded - original
-        }
+    override fun getSolutionB(log: KLogger, input: List<String>): Any {
+        val newlyEncoded = input.map { unescape(it) }.sumOf { it.length }
+        val original = input.sumOf { it.length }
+        return newlyEncoded - original
     }
 
 }

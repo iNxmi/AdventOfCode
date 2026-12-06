@@ -1,31 +1,27 @@
 package com.memphis.aoc.solution.y2016
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2016C09 : Challenge<String>(2016, 9) {
 
     override fun getProcessedInput(raw: String) = raw.replace(Regex("\\s"), "")
 
-    override fun getPartA() = object : Part<String>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: String): Any {
-            var result = input
-            var cursor = 0
-            while (true) {
-                val match = Regex("\\((\\d+)x(\\d+)\\)").find(result, cursor) ?: return result.length
-                val length = match.groupValues[1].toInt()
-                val repetition = match.groupValues[2].toInt()
+    override fun getSolutionA(log: KLogger, input: String): Any {
+        var result = input
+        var cursor = 0
+        while (true) {
+            val match = Regex("\\((\\d+)x(\\d+)\\)").find(result, cursor) ?: return result.length
+            val length = match.groupValues[1].toInt()
+            val repetition = match.groupValues[2].toInt()
 
-                result = result.replaceRange(
-                    match.range.start,
-                    match.range.endInclusive + length + 1,
-                    result.substring(match.range.endInclusive + 1, match.range.endInclusive + 1 + length)
-                        .repeat(repetition)
-                )
-                cursor = match.range.start + length * repetition
-            }
+            result = result.replaceRange(
+                match.range.start,
+                match.range.endInclusive + length + 1,
+                result.substring(match.range.endInclusive + 1, match.range.endInclusive + 1 + length)
+                    .repeat(repetition)
+            )
+            cursor = match.range.start + length * repetition
         }
     }
 
@@ -56,10 +52,6 @@ object Y2016C09 : Challenge<String>(2016, 9) {
             }
      */
 
-    override fun getPartB() = object : Part<String>(
-        this, Suffix.B
-    ) {
-        override fun solve(input: String) = null
-    }
+    override fun getSolutionB(log: KLogger, input: String) = null
 
 }

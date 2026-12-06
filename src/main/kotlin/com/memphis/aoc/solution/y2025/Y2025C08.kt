@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2025
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector3i
 import java.text.NumberFormat
 
@@ -16,18 +17,14 @@ object Y2025C08 : Challenge<Set<Vector3i>>(2025, 8) {
         Vector3i(x, y, z)
     }.toSet()
 
-    override fun getPartA() = object : Part.A<Set<Vector3i>>(this) {
-        override fun solve(input: Set<Vector3i>): Long {
-            input.forEach {
-                log.debug { it.toString(NumberFormat.getNumberInstance()) }
-            }
-            log.debug { input.size }
-            return 0
+    override fun getSolutionA(log: KLogger, input: Set<Vector3i>): Long {
+        input.forEach {
+            log.debug { it.toString(NumberFormat.getNumberInstance()) }
         }
+        log.debug { input.size }
+        return 0
     }
 
-    override fun getPartB() = object : Part.B<Set<Vector3i>>(this) {
-        override fun solve(input: Set<Vector3i>) = null
-    }
+    override fun getSolutionB(log: KLogger, input: Set<Vector3i>) = null
 
 }

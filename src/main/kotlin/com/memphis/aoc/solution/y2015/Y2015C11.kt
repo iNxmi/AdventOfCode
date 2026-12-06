@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C11 : Challenge<String>(2015, 11) {
 
@@ -77,18 +78,8 @@ object Y2015C11 : Challenge<String>(2015, 11) {
         throw IllegalStateException("No password found")
     }
 
-    override fun getPartA() = object : Part<String>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: String) = find(input)
-    }
+    override fun getSolutionA(log: KLogger, input: String) = find(input)
 
-    override fun getPartB() = object : Part<String>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: String) = find(getPartA().solve(input).toString())
-    }
+    override fun getSolutionB(log: KLogger, input: String) = find(getSolutionA(log, input).toString())
 
 }

@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2016
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2016C07 : Challenge<List<Y2016C07.IPv7>>(2016, 7) {
 
@@ -48,18 +49,8 @@ object Y2016C07 : Challenge<List<Y2016C07.IPv7>>(2016, 7) {
         IPv7(supernet, hypernet)
     }
 
-    override fun getPartA() = object : Part<List<IPv7>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<IPv7>) = input.count { it.canTLS() }
-    }
+    override fun getSolutionA(log: KLogger, input: List<IPv7>) = input.count { it.canTLS() }
 
-    override fun getPartB() = object : Part<List<IPv7>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<IPv7>) = input.count { it.canSSL() }
-    }
+    override fun getSolutionB(log: KLogger, input: List<IPv7>) = input.count { it.canSSL() }
 
 }

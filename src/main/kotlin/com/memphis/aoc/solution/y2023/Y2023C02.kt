@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2023
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2023C02 : Challenge<Map<Int, List<Y2023C02.Draw>>>(2023, 2) {
 
@@ -52,36 +53,26 @@ object Y2023C02 : Challenge<Map<Int, List<Y2023C02.Draw>>>(2023, 2) {
         return result
     }
 
-    override fun getPartA() = object : Part<Map<Int, List<Draw>>>(
-        this, Suffix.A,
-        bonus = 2.0
-    ) {
-        override fun solve(input: Map<Int, List<Draw>>): Any {
-            val filtered = input.filter { (_, game) ->
-                game.maxOf { it.red } <= 12 &&
-                        game.maxOf { it.green } <= 13 &&
-                        game.maxOf { it.blue } <= 14
-            }
-
-            //because the list starts with index 0 but the puzzle input starts with index 1
-            return filtered.keys.sumOf { it + 1 }
+    override fun getSolutionA(log: KLogger, input: Map<Int, List<Draw>>): Any {
+        val filtered = input.filter { (_, game) ->
+            game.maxOf { it.red } <= 12 &&
+                    game.maxOf { it.green } <= 13 &&
+                    game.maxOf { it.blue } <= 14
         }
+
+        //because the list starts with index 0 but the puzzle input starts with index 1
+        return filtered.keys.sumOf { it + 1 }
     }
 
-    override fun getPartB() = object : Part<Map<Int, List<Draw>>>(
-        this, Suffix.B,
-        bonus = 3.0
-    ) {
-        override fun solve(input: Map<Int, List<Draw>>): Any {
-            val minimal = input.map { (_, game) ->
-                val red = game.maxOf { it.red }
-                val green = game.maxOf { it.green }
-                val blue = game.maxOf { it.blue }
-                Draw(red, green, blue)
-            }
-
-            return minimal.sumOf { it.red * it.green * it.blue }
+    override fun getSolutionB(log: KLogger, input: Map<Int, List<Draw>>): Any {
+        val minimal = input.map { (_, game) ->
+            val red = game.maxOf { it.red }
+            val green = game.maxOf { it.green }
+            val blue = game.maxOf { it.blue }
+            Draw(red, green, blue)
         }
+
+        return minimal.sumOf { it.red * it.green * it.blue }
     }
 
 }

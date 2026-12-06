@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.combinations
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C17 : Challenge<List<Int>>(2015, 17) {
 
@@ -9,28 +10,16 @@ object Y2015C17 : Challenge<List<Int>>(2015, 17) {
 
     private fun getCombinations(values: List<Int>, target: Int) = values.combinations().filter { it.sum() == target }
 
-    override fun getPartA() = object : Part<List<Int>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<Int>) = getCombinations(input, 150).size
-        override fun test(input: List<Int>) = getCombinations(input, 25).size
+    private fun getMinimalCombinations(values: List<Int>, target: Int): List<List<Int>> {
+        val combinations = getCombinations(values, target)
+        val sorted = combinations.sortedBy { it.size }
+        val min = sorted[0].size
+
+        return combinations.filter { it.size == min }
     }
 
-    override fun getPartB() = object : Part<List<Int>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        fun getMinimalCombinations(values: List<Int>, target: Int): List<List<Int>> {
-            val combinations = getCombinations(values, target)
-            val sorted = combinations.sortedBy { it.size }
-            val min = sorted[0].size
+    override fun getSolutionA(log: KLogger, input: List<Int>) = getCombinations(input, 150).size
 
-            return combinations.filter { it.size == min }
-        }
-
-        override fun solve(input: List<Int>) = getMinimalCombinations(input, 150).size
-        override fun test(input: List<Int>) = getMinimalCombinations(input, 25).size
-    }
+    override fun getSolutionB(log: KLogger, input: List<Int>) = getMinimalCombinations(input, 150).size
 
 }

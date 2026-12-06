@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2026
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2026C01 : Challenge<List<Int>>(2026, 1) {
 
@@ -13,19 +14,15 @@ object Y2026C01 : Challenge<List<Int>>(2026, 1) {
                 .thenByDescending { it.key }
         ).map { it.key }
 
-    override fun getPartA() = object : Part.A<List<Int>>(this) {
-        override fun solve(input: List<Int>): Int {
-            val sorted = getSorted(input)
-            return sorted[0] * sorted[1] * sorted[2]
-        }
+    override fun getSolutionA(log: KLogger, input: List<Int>): Int {
+        val sorted = getSorted(input)
+        return sorted[0] * sorted[1] * sorted[2]
     }
 
-    override fun getPartB() = object : Part.B<List<Int>>(this) {
-        override fun solve(input: List<Int>): Int {
-            val sorted = getSorted(input)
-            val size = sorted.size
-            return sorted[size - 1] * sorted[size - 2] * sorted[size - 3]
-        }
+    override fun getSolutionB(log: KLogger, input: List<Int>): Int {
+        val sorted = getSorted(input)
+        val size = sorted.size
+        return sorted[size - 1] * sorted[size - 2] * sorted[size - 3]
     }
 
 }

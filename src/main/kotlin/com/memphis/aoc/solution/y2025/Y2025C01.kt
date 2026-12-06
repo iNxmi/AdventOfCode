@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2025
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2025C01 : Challenge<List<Y2025C01.Rotation>>(2025, 1) {
 
@@ -29,28 +30,24 @@ object Y2025C01 : Challenge<List<Y2025C01.Rotation>>(2025, 1) {
         Rotation(direction, amount)
     }
 
-    override fun getPartA() = object : Part.A<List<Rotation>>(task = this, bonus = 5.0) {
-        override fun solve(input: List<Rotation>): Int {
-            var position = DIAL_START
-            val result = input.count {
-                position = (position + it.numeric).mod(DIAL_SIZE)
-                position == 0
-            }
-            return result
+    override fun getSolutionA(log: KLogger, input: List<Rotation>): Int {
+        var position = DIAL_START
+        val result = input.count {
+            position = (position + it.numeric).mod(DIAL_SIZE)
+            position == 0
         }
+        return result
     }
 
-    override fun getPartB() = object : Part.B<List<Rotation>>(task = this, bonus = 10.0) {
-        override fun solve(input: List<Rotation>): Int {
-            var position = DIAL_START
-            val result = input.sumOf { rotation ->
-                (0..<rotation.amount).count { _ ->
-                    position = (position + rotation.direction.sign).mod(DIAL_SIZE)
-                    position == 0
-                }
+    override fun getSolutionB(log: KLogger, input: List<Rotation>): Int {
+        var position = DIAL_START
+        val result = input.sumOf { rotation ->
+            (0..<rotation.amount).count { _ ->
+                position = (position + rotation.direction.sign).mod(DIAL_SIZE)
+                position == 0
             }
-            return result
         }
+        return result
     }
 
 }

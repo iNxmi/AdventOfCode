@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.combinations
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import kotlin.math.max
 
 
@@ -77,45 +78,35 @@ object Y2015C21 : Challenge<Y2015C21.Entity>(2015, 21) {
         return Entity(attributes[0], attributes[1], attributes[2])
     }
 
-    override fun getPartA() = object : Part<Entity>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Entity): Any {
-            val combinations = getCombinations()
+    override fun getSolutionA(log: KLogger, input: Entity): Any {
+        val combinations = getCombinations()
 
-            val simulations = combinations.filter { combination ->
-                val damage = combination.sumOf { item -> item.damage }
-                val armor = combination.sumOf { item -> item.armor }
-                val player = Entity(100, damage, armor)
-                val boss = Entity(input)
+        val simulations = combinations.filter { combination ->
+            val damage = combination.sumOf { item -> item.damage }
+            val armor = combination.sumOf { item -> item.armor }
+            val player = Entity(100, damage, armor)
+            val boss = Entity(input)
 
-                simulate(player, boss)
-            }
-
-            val cheapest = simulations.minBy { combination -> combination.sumOf { item -> item.cost } }
-            return cheapest.sumOf { item -> item.cost }
+            simulate(player, boss)
         }
+
+        val cheapest = simulations.minBy { combination -> combination.sumOf { item -> item.cost } }
+        return cheapest.sumOf { item -> item.cost }
     }
 
-    override fun getPartB() = object : Part<Entity>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: Entity): Any {
-            val combinations = getCombinations()
-            val simulations = combinations.filter { combination ->
-                val damage = combination.sumOf { item -> item.damage }
-                val armor = combination.sumOf { item -> item.armor }
-                val player = Entity(100, damage, armor)
-                val boss = Entity(input)
+    override fun getSolutionB(log: KLogger, input: Entity): Any {
+        val combinations = getCombinations()
+        val simulations = combinations.filter { combination ->
+            val damage = combination.sumOf { item -> item.damage }
+            val armor = combination.sumOf { item -> item.armor }
+            val player = Entity(100, damage, armor)
+            val boss = Entity(input)
 
-                !simulate(player, boss)
-            }
-
-            val expensive = simulations.maxBy { combination -> combination.sumOf { item -> item.cost } }
-            return expensive.sumOf { item -> item.cost }
+            !simulate(player, boss)
         }
+
+        val expensive = simulations.maxBy { combination -> combination.sumOf { item -> item.cost } }
+        return expensive.sumOf { item -> item.cost }
     }
 
 }

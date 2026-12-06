@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C14 : Challenge<Set<Y2015C14.Racer>>(2015, 14) {
 
@@ -65,20 +66,8 @@ object Y2015C14 : Challenge<Set<Y2015C14.Racer>>(2015, 14) {
         return result
     }
 
-    override fun getPartA() = object : Part<Set<Racer>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Set<Racer>) = race(input, 2503).maxOf { it.value.distance }
-        override fun test(input: Set<Racer>) = race(input, 1000).maxOf { it.value.distance }
-    }
+    override fun getSolutionA(log: KLogger, input: Set<Racer>) = race(input, 2503).maxOf { it.value.distance }
 
-    override fun getPartB() = object : Part<Set<Racer>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: Set<Racer>) = race(input, 2503).maxOf { it.value.points }
-        override fun test(input: Set<Racer>) = race(input, 1000).maxOf { it.value.points }
-    }
+    override fun getSolutionB(log: KLogger, input: Set<Racer>) = race(input, 2503).maxOf { it.value.points }
 
 }

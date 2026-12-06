@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2026
 
 import com.memphis.aoc.exception.AOCException
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import kotlin.math.max
 
 object Y2026C04 : Challenge<List<List<Y2026C04.Color>>>(2026, 4) {
@@ -64,26 +65,22 @@ object Y2026C04 : Challenge<List<List<Y2026C04.Color>>>(2026, 4) {
         return barcode
     }
 
-    override fun getPartA() = object : Part.A<List<List<Color>>>(this) {
-        override fun solve(input: List<List<Color>>): Int {
-            var result = 0
+    override fun getSolutionA(log: KLogger, input: List<List<Color>>): Int {
+        var result = 0
 
-            for (barcode in input) {
-                val pattern = getSmallestPattern(barcode)
-                result += max(1, pattern.size)
-            }
-
-            return result
+        for (barcode in input) {
+            val pattern = getSmallestPattern(barcode)
+            result += max(1, pattern.size)
         }
+
+        return result
     }
 
-    override fun getPartB() = object : Part.B<List<List<Color>>>(this) {
-        override fun solve(input: List<List<Color>>): Int {
-            val barcode = input.flatten()
-            val pattern = getSmallestPattern(barcode)
+    override fun getSolutionB(log: KLogger, input: List<List<Color>>): Int {
+        val barcode = input.flatten()
+        val pattern = getSmallestPattern(barcode)
 
-            return pattern.size
-        }
+        return pattern.size
     }
 
 }

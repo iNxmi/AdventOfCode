@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2016
 
 import com.memphis.aoc.challenge.Challenge
 import com.memphis.aoc.solution.common.Direction
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 import kotlin.math.absoluteValue
 
@@ -48,49 +49,39 @@ object Y2016C01 : Challenge<List<Y2016C01.Move>>(2016, 1) {
         return result
     }
 
-    override fun getPartA() = object : Part<List<Move>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<Move>): Any {
-            val position = Vector2i()
-            var direction = Vector2i(0, 1)
-            input.forEach { move ->
-                if (move.direction == Direction.LEFT)
-                    direction = rotateLeft(direction)
-                else if (move.direction == Direction.RIGHT)
-                    direction = rotateRight(direction)
+    override fun getSolutionA(log: KLogger, input: List<Move>): Any {
+        val position = Vector2i()
+        var direction = Vector2i(0, 1)
+        input.forEach { move ->
+            if (move.direction == Direction.LEFT)
+                direction = rotateLeft(direction)
+            else if (move.direction == Direction.RIGHT)
+                direction = rotateRight(direction)
 
-                position.add(Vector2i(direction).mul(move.distance))
-            }
-            return position.x.absoluteValue + position.y.absoluteValue
+            position.add(Vector2i(direction).mul(move.distance))
         }
+        return position.x.absoluteValue + position.y.absoluteValue
     }
 
-    override fun getPartB() = object : Part<List<Move>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<Move>): Any {
-            val visited = mutableSetOf<Vector2i>()
-            val position = Vector2i()
-            var direction = Vector2i(0, 1)
-            for (move in input) {
-                if (move.direction == Direction.LEFT)
-                    direction = rotateLeft(direction)
-                else if (move.direction == Direction.RIGHT)
-                    direction = rotateRight(direction)
+    override fun getSolutionB(log: KLogger, input: List<Move>): Any {
+        val visited = mutableSetOf<Vector2i>()
+        val position = Vector2i()
+        var direction = Vector2i(0, 1)
+        for (move in input) {
+            if (move.direction == Direction.LEFT)
+                direction = rotateLeft(direction)
+            else if (move.direction == Direction.RIGHT)
+                direction = rotateRight(direction)
 
-                for (i in 0..<move.distance) {
-                    position.add(Vector2i(direction))
-                    if (visited.contains(position))
-                        return position.x.absoluteValue + position.y.absoluteValue
+            for (i in 0..<move.distance) {
+                position.add(Vector2i(direction))
+                if (visited.contains(position))
+                    return position.x.absoluteValue + position.y.absoluteValue
 
-                    visited.add(Vector2i(position))
-                }
+                visited.add(Vector2i(position))
             }
-            return position.x.absoluteValue + position.y.absoluteValue
         }
+        return position.x.absoluteValue + position.y.absoluteValue
     }
 
 }

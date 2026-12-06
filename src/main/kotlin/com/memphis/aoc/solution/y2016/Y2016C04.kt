@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2016
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2016C04 : Challenge<List<Y2016C04.Room>>(2016, 4) {
 
@@ -44,22 +45,12 @@ object Y2016C04 : Challenge<List<Y2016C04.Room>>(2016, 4) {
         Room(name, id, checksum)
     }
 
-    override fun getPartA() = object : Part<List<Room>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<Room>) = input
-            .filter { it.isValid() }
-            .sumOf { it.id }
-    }
+    override fun getSolutionA(log: KLogger, input: List<Room>) = input
+        .filter { it.isValid() }
+        .sumOf { it.id }
 
-    override fun getPartB() = object : Part<List<Room>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<Room>) = input
-            .map { it.getDecrypted() }
-            .find { it.name.contains("north") }?.id
-    }
+    override fun getSolutionB(log: KLogger, input: List<Room>) = input
+        .map { it.getDecrypted() }
+        .find { it.name.contains("north") }?.id
 
 }

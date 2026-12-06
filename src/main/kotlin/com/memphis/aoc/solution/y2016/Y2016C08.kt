@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2016
 
 import com.memphis.aoc.challenge.Challenge
 import com.memphis.aoc.solution.common.ASCIILetter
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 
 
@@ -61,43 +62,31 @@ object Y2016C08 : Challenge<List<Y2016C08.Instruction>>(2016, 8) {
         }
     }
 
-    override fun getPartA() = object : Part<List<Instruction>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<Instruction>): Any {
-            val display = mutableSetOf<Vector2i>()
-            input.forEach { it.execute(display) }
-            return display.size
-        }
+    override fun getSolutionA(log: KLogger, input: List<Instruction>): Any {
+        val display = mutableSetOf<Vector2i>()
+        input.forEach { it.execute(display) }
+        return display.size
     }
 
-    override fun getPartB() = object : Part<List<Instruction>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<Instruction>): Any {
-            val display = mutableSetOf<Vector2i>()
-            input.forEach { it.execute(display) }
+    override fun getSolutionB(log: KLogger, input: List<Instruction>): Any {
+        val display = mutableSetOf<Vector2i>()
+        input.forEach { it.execute(display) }
 
-            val letters = mutableListOf<String>()
-            for (i in 0 until DISPLAY_SIZE.x / ASCIILetter.LETTER_SIZE.x) {
-                val sb = StringBuilder()
-                for (y in 0 until ASCIILetter.LETTER_SIZE.y) {
-                    for (xOffset in 0 until ASCIILetter.LETTER_SIZE.x) {
-                        val x = i * ASCIILetter.LETTER_SIZE.x + xOffset
-                        val char = if (display.contains(Vector2i(x, y))) '@' else '.'
-                        sb.append(char)
-                    }
-                    sb.appendLine()
+        val letters = mutableListOf<String>()
+        for (i in 0 until DISPLAY_SIZE.x / ASCIILetter.LETTER_SIZE.x) {
+            val sb = StringBuilder()
+            for (y in 0 until ASCIILetter.LETTER_SIZE.y) {
+                for (xOffset in 0 until ASCIILetter.LETTER_SIZE.x) {
+                    val x = i * ASCIILetter.LETTER_SIZE.x + xOffset
+                    val char = if (display.contains(Vector2i(x, y))) '@' else '.'
+                    sb.append(char)
                 }
-                letters.add(sb.toString().trimIndent())
+                sb.appendLine()
             }
-
-            return letters.joinToString("") { ASCIILetter.getCharacter(it).toString() }
+            letters.add(sb.toString().trimIndent())
         }
 
-        override fun test(input: List<Instruction>) = null
+        return letters.joinToString("") { ASCIILetter.getCharacter(it).toString() }
     }
 
 }

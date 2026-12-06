@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2026
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 import org.joml.minus
 
@@ -30,63 +31,59 @@ object Y2026C03 : Challenge<Y2026C03.Map>(2026, 3) {
         return Map(size, positions)
     }
 
-    override fun getPartA() = object : Part.A<Map>(this) {
-        override fun solve(input: Map): Int {
-            val horizontal = mutableMapOf<Int, MutableSet<Int>>()
-            val vertical = mutableMapOf<Int, MutableSet<Int>>()
-            input.positions.forEach { position ->
-                if (!horizontal.containsKey(position.y))
-                    horizontal[position.y] = mutableSetOf()
+    override fun getSolutionA(log: KLogger, input: Map): Int {
+        val horizontal = mutableMapOf<Int, MutableSet<Int>>()
+        val vertical = mutableMapOf<Int, MutableSet<Int>>()
+        input.positions.forEach { position ->
+            if (!horizontal.containsKey(position.y))
+                horizontal[position.y] = mutableSetOf()
 
-                horizontal[position.y]!!.add(position.x)
+            horizontal[position.y]!!.add(position.x)
 
-                if (!vertical.containsKey(position.x))
-                    vertical[position.x] = mutableSetOf()
+            if (!vertical.containsKey(position.x))
+                vertical[position.x] = mutableSetOf()
 
-                vertical[position.x]!!.add(position.y)
-            }
+            vertical[position.x]!!.add(position.y)
+        }
 
-            var result = 0
-            input.positions.forEach { position ->
-                horizontal[position.y]!!.filter { it > position.x }.forEach { x ->
-                    vertical[position.x]!!.filter { it > position.y }.forEach { y ->
-                        if (x - position.x == y - position.y) {
-                            val corner = Vector2i(x, y)
-                            if (input.positions.contains(corner))
-                                result++
-                        }
+        var result = 0
+        input.positions.forEach { position ->
+            horizontal[position.y]!!.filter { it > position.x }.forEach { x ->
+                vertical[position.x]!!.filter { it > position.y }.forEach { y ->
+                    if (x - position.x == y - position.y) {
+                        val corner = Vector2i(x, y)
+                        if (input.positions.contains(corner))
+                            result++
                     }
                 }
             }
-
-            return result
         }
+
+        return result
     }
 
-    override fun getPartB() = object : Part.B<Map>(this) {
-        override fun solve(input: Map): Int {
-            var result = 0
-            for (positionA in input.positions) {
-                for (positionB in input.positions) {
-                    if (positionA == positionB)
-                        continue
+    override fun getSolutionB(log: KLogger, input: Map): Int {
+        var result = 0
+        for (positionA in input.positions) {
+            for (positionB in input.positions) {
+                if (positionA == positionB)
+                    continue
 
-                    val delta = positionB - positionA
+                val delta = positionB - positionA
 
-                    val positionC = Vector2i(positionB.x - delta.y, positionB.y + delta.x)
-                    if (!input.positions.contains(positionC))
-                        continue
+                val positionC = Vector2i(positionB.x - delta.y, positionB.y + delta.x)
+                if (!input.positions.contains(positionC))
+                    continue
 
-                    val positionD = Vector2i(positionC.x - delta.x, positionC.y - delta.y)
-                    if (!input.positions.contains(positionD))
-                        continue
+                val positionD = Vector2i(positionC.x - delta.x, positionC.y - delta.y)
+                if (!input.positions.contains(positionD))
+                    continue
 
-                    result++
-                }
+                result++
             }
-
-            return result / 4
         }
+
+        return result / 4
     }
 
 }

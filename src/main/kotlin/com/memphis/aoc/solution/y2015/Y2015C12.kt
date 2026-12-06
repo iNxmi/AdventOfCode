@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import kotlinx.serialization.json.*
 
 object Y2015C12 : Challenge<Y2015C12.Input>(2015, 12) {
@@ -43,21 +44,11 @@ object Y2015C12 : Challenge<Y2015C12.Input>(2015, 12) {
         }
     }
 
-    override fun getPartA() = object : Part<Input>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Input) = sum(input.raw)
-    }
+    override fun getSolutionA(log: KLogger, input: Input) = sum(input.raw)
 
-    override fun getPartB() = object : Part<Input>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: Input): Any {
-            val filtered = filterObject(input.json, "red")
-            return sum(filtered.toString())
-        }
+    override fun getSolutionB(log: KLogger, input: Input): Any {
+        val filtered = filterObject(input.json, "red")
+        return sum(filtered.toString())
     }
 
 }

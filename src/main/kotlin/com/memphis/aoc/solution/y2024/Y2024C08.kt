@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2024
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 
 object Y2024C08 : Challenge<Y2024C08.Input>(2024, 8) {
@@ -69,48 +70,39 @@ object Y2024C08 : Challenge<Y2024C08.Input>(2024, 8) {
         return antinodes
     }
 
-    override fun getPartA() = object : Part<Input>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Input): Any {
-            val antinodes = mutableSetOf<Vector2i>()
-            for (key in input.nodes.keys) {
-                for (p1 in input.nodes[key]!!)
-                    for (p2 in input.nodes[key]!!) {
-                        if (p1 == p2)
-                            continue
+    override fun getSolutionA(log: KLogger, input: Input): Any {
+        val antinodes = mutableSetOf<Vector2i>()
+        for (key in input.nodes.keys) {
+            for (p1 in input.nodes[key]!!)
+                for (p2 in input.nodes[key]!!) {
+                    if (p1 == p2)
+                        continue
 
-                        val direction = Vector2i(p2).sub(p1)
+                    val direction = Vector2i(p2).sub(p1)
 
-                        val antinode1 = Vector2i(p2).add(direction)
-                        if (antinode1.x in 0..<input.size.x && antinode1.y in 0..<input.size.y)
-                            antinodes.add(antinode1)
+                    val antinode1 = Vector2i(p2).add(direction)
+                    if (antinode1.x in 0..<input.size.x && antinode1.y in 0..<input.size.y)
+                        antinodes.add(antinode1)
 
-                        val antinode2 = Vector2i(p1).sub(direction)
-                        if (antinode2.x in 0..<input.size.x && antinode2.y in 0..<input.size.y)
-                            antinodes.add(antinode2)
-                    }
-            }
-
-            return antinodes.size
+                    val antinode2 = Vector2i(p1).sub(direction)
+                    if (antinode2.x in 0..<input.size.x && antinode2.y in 0..<input.size.y)
+                        antinodes.add(antinode2)
+                }
         }
+
+        return antinodes.size
     }
 
-    override fun getPartB() = object : Part<Input>(
-        this, Suffix.B
-    ) {
-        override fun solve(input: Input): Any {
-            val antinodes = mutableSetOf<Vector2i>()
+    override fun getSolutionB(log: KLogger, input: Input): Any {
+        val antinodes = mutableSetOf<Vector2i>()
 
-            for (key in input.nodes.keys)
-                for (p1 in input.nodes[key]!!)
-                    for (p2 in input.nodes[key]!!)
-                        if (p1 != p2)
-                            antinodes.addAll(getAntinodes(p1, p2, input.size))
+        for (key in input.nodes.keys)
+            for (p1 in input.nodes[key]!!)
+                for (p2 in input.nodes[key]!!)
+                    if (p1 != p2)
+                        antinodes.addAll(getAntinodes(p1, p2, input.size))
 
-            return antinodes.size
-        }
+        return antinodes.size
     }
 
 }

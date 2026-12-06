@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 /*
     STARS AND BARS
@@ -59,100 +60,50 @@ object Y2015C15 : Challenge<Set<Y2015C15.Ingredient>>(2015, 15) {
         }.toSet()
     }
 
-    override fun getPartA() = object : Part<Set<Ingredient>>(
-        this, Suffix.A,
-        bonus = 5.0,
-        comment = "Needs Improvement (Stars and Bars)"
-    ) {
-        override fun solve(input: Set<Ingredient>): Int {
-            var recipe = Recipe(mapOf())
+    override fun getSolutionA(log: KLogger, input: Set<Ingredient>): Int {
+        var recipe = Recipe(mapOf())
 
-            for (x in 0..100)
-                for (y in 0..100 - x)
-                    for (z in 0..100 - x - y) {
-                        val w = 100 - x - y - z
+        for (x in 0..100)
+            for (y in 0..100 - x)
+                for (z in 0..100 - x - y) {
+                    val w = 100 - x - y - z
 
-                        val map = mutableMapOf<Ingredient, Int>()
-                        map[input.elementAt(0)] = x
-                        map[input.elementAt(1)] = y
-                        map[input.elementAt(2)] = z
-                        map[input.elementAt(3)] = w
+                    val map = mutableMapOf<Ingredient, Int>()
+                    map[input.elementAt(0)] = x
+                    map[input.elementAt(1)] = y
+                    map[input.elementAt(2)] = z
+                    map[input.elementAt(3)] = w
 
-                        val current = Recipe(map)
+                    val current = Recipe(map)
 
-                        if (current.score() > recipe.score())
-                            recipe = current
-                    }
+                    if (current.score() > recipe.score())
+                        recipe = current
+                }
 
-            return recipe.score()
-        }
-
-        override fun test(input: Set<Ingredient>): Int {
-            var recipe = Recipe(mapOf())
-
-            for (x in 0..100) {
-                val y = 100 - x
-
-                val map = mutableMapOf<Ingredient, Int>()
-                map[input.elementAt(0)] = x
-                map[input.elementAt(1)] = y
-
-                val current = Recipe(map)
-
-                if (current.score() > recipe.score())
-                    recipe = current
-            }
-
-            return recipe.score()
-        }
+        return recipe.score()
     }
 
-    override fun getPartB() = object : Part<Set<Ingredient>>(
-        this, Suffix.B,
-        bonus = 10.0,
-        comment = "Needs Improvement (Stars and Bars)"
-    ) {
-        override fun solve(input: Set<Ingredient>): Int {
-            var recipe = Recipe(mapOf())
+    override fun getSolutionB(log: KLogger, input: Set<Ingredient>): Int {
+        var recipe = Recipe(mapOf())
 
-            for (x in 0..100)
-                for (y in 0..100 - x)
-                    for (z in 0..100 - x - y) {
-                        val w = 100 - x - y - z
+        for (x in 0..100)
+            for (y in 0..100 - x)
+                for (z in 0..100 - x - y) {
+                    val w = 100 - x - y - z
 
-                        val map = mutableMapOf<Ingredient, Int>()
-                        map[input.elementAt(0)] = x
-                        map[input.elementAt(1)] = y
-                        map[input.elementAt(2)] = z
-                        map[input.elementAt(3)] = w
+                    val map = mutableMapOf<Ingredient, Int>()
+                    map[input.elementAt(0)] = x
+                    map[input.elementAt(1)] = y
+                    map[input.elementAt(2)] = z
+                    map[input.elementAt(3)] = w
 
-                        val current = Recipe(map)
+                    val current = Recipe(map)
 
-                        if (current.calories() == 500 && current.score() > recipe.score())
-                            recipe = current
-                    }
+                    if (current.calories() == 500 && current.score() > recipe.score())
+                        recipe = current
+                }
 
-            return recipe.score()
-        }
-
-        override fun test(input: Set<Ingredient>): Int {
-            var recipe = Recipe(mapOf())
-
-            for (x in 0..100) {
-                val y = 100 - x
-
-                val map = mutableMapOf<Ingredient, Int>()
-                map[input.elementAt(0)] = x
-                map[input.elementAt(1)] = y
-
-                val current = Recipe(map)
-
-                if (current.calories() == 500 && current.score() > recipe.score())
-                    recipe = current
-            }
-
-            return recipe.score()
-        }
+        return recipe.score()
     }
 
 }

@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2026
 
 import com.memphis.aoc.exception.AOCException
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2026C02 : Challenge<List<Y2026C02.Waypoint>>(2026, 2) {
 
@@ -43,16 +44,12 @@ object Y2026C02 : Challenge<List<Y2026C02.Waypoint>>(2026, 2) {
         return result
     }
 
-    override fun getPartA() = object : Part.A<List<Waypoint>>(task = this) {
-        override fun solve(input: List<Waypoint>) = getDistance(input)
-    }
+    override fun getSolutionA(log: KLogger, input: List<Waypoint>) = getDistance(input)
 
-    override fun getPartB() = object : Part.B<List<Waypoint>>(task = this) {
-        override fun solve(input: List<Waypoint>): Int {
-            val sorted =
-                input.sortedWith(compareByDescending<Waypoint> { it == Waypoint.RED }.thenByDescending { it.value })
-            return getDistance(sorted)
-        }
+    override fun getSolutionB(log: KLogger, input: List<Waypoint>): Int {
+        val sorted =
+            input.sortedWith(compareByDescending<Waypoint> { it == Waypoint.RED }.thenByDescending { it.value })
+        return getDistance(sorted)
     }
 
 }

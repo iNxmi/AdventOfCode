@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.permutations
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C09 : Challenge<Y2015C09.Input>(2015, 9) {
 
@@ -53,26 +54,16 @@ object Y2015C09 : Challenge<Y2015C09.Input>(2015, 9) {
         return result
     }
 
-    override fun getPartA() = object : Part<Input>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Input): Any? {
-            val distances = distances(input)
-            val result = distances.toSortedMap().firstEntry()
-            return result.key
-        }
+    override fun getSolutionA(log: KLogger, input: Input): Any? {
+        val distances = distances(input)
+        val result = distances.toSortedMap().firstEntry()
+        return result.key
     }
 
-    override fun getPartB() = object : Part<Input>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: Input): Any? {
-            val distances = distances(input)
-            val result = distances.toSortedMap().reversed().firstEntry()
-            return result.key
-        }
+    override fun getSolutionB(log: KLogger, input: Input): Any? {
+        val distances = distances(input)
+        val result = distances.toSortedMap().reversed().firstEntry()
+        return result.key
     }
 
 }

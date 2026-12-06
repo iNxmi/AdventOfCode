@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2025
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2025C03 : Challenge<Y2025C03.BankArray>(2025, 3) {
 
@@ -47,12 +48,8 @@ object Y2025C03 : Challenge<Y2025C03.BankArray>(2025, 3) {
         return sum
     }
 
-    override fun getPartA() = object : Part.A<BankArray>(task = this, bonus = 5.0) {
-        override fun solve(input: BankArray) = getJoltage(input, 2)
-    }
+    override fun getSolutionA(log: KLogger, input: BankArray) = getJoltage(input, 2)
 
-    override fun getPartB() = object : Part.B<BankArray>(task = this, bonus = 10.0) {
-        override fun solve(input: BankArray) = getJoltage(input, 12)
-    }
+    override fun getSolutionB(log: KLogger, input: BankArray) = getJoltage(input, 12)
 
 }

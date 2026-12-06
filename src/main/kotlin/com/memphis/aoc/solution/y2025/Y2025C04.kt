@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2025
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 
 object Y2025C04 : Challenge<Set<Vector2i>>(2025, 4) {
@@ -47,26 +48,22 @@ object Y2025C04 : Challenge<Set<Vector2i>>(2025, 4) {
         adjacent < MAX_ADJACENT_ROLLS
     }.toSet()
 
-    override fun getPartA() = object : Part.A<Set<Vector2i>>(task = this, bonus = 5.0) {
-        override fun solve(input: Set<Vector2i>) = getRemovable(input).size
-    }
+    override fun getSolutionA(log: KLogger, input: Set<Vector2i>) = getRemovable(input).size
 
-    override fun getPartB() = object : Part.B<Set<Vector2i>>(task = this, bonus = 10.0) {
-        override fun solve(input: Set<Vector2i>): Int {
-            val grid = input.toMutableSet()
+    override fun getSolutionB(log: KLogger, input: Set<Vector2i>): Int {
+        val grid = input.toMutableSet()
 
-            while (true) {
-                val previous = grid.toSet()
+        while (true) {
+            val previous = grid.toSet()
 
-                val removable = getRemovable(grid)
-                grid.removeAll(removable)
+            val removable = getRemovable(grid)
+            grid.removeAll(removable)
 
-                if (previous == grid)
-                    break
-            }
-
-            return input.size - grid.size
+            if (previous == grid)
+                break
         }
+
+        return input.size - grid.size
     }
 
 }

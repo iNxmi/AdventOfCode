@@ -1,59 +1,50 @@
 package com.memphis.aoc.solution.y2016
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import java.security.MessageDigest
 
 object Y2016C05 : Challenge<String>(2016, 5) {
 
     override fun getProcessedInput(raw: String) = raw
 
-    override fun getPartA() = object : Part<String>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: String): Any {
-            val password = mutableListOf<String>()
-            var i = 0
-            while (password.size < 8) {
-                val bytes = ("$input$i").toByteArray()
-                val hash = MessageDigest.getInstance("MD5").digest(bytes).toHexString()
+    override fun getSolutionA(log: KLogger, input: String): Any {
+        val password = mutableListOf<String>()
+        var i = 0
+        while (password.size < 8) {
+            val bytes = ("$input$i").toByteArray()
+            val hash = MessageDigest.getInstance("MD5").digest(bytes).toHexString()
 
-                if (hash.startsWith("00000"))
-                    password.add(hash.elementAt(5).toString())
+            if (hash.startsWith("00000"))
+                password.add(hash.elementAt(5).toString())
 
-                i++
-            }
-
-            return password.joinToString("")
+            i++
         }
+
+        return password.joinToString("")
     }
 
-    override fun getPartB() = object : Part<String>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: String): Any {
-            val password = mutableMapOf<Int, String>()
-            var i = 0
-            while (password.size < 8) {
-                val bytes = ("$input${i++}").toByteArray()
-                val hash = MessageDigest.getInstance("MD5").digest(bytes).toHexString()
+    override fun getSolutionB(log: KLogger, input: String): Any {
+        val password = mutableMapOf<Int, String>()
+        var i = 0
+        while (password.size < 8) {
+            val bytes = ("$input${i++}").toByteArray()
+            val hash = MessageDigest.getInstance("MD5").digest(bytes).toHexString()
 
-                if (hash.startsWith("00000")) {
-                    val position = hash.elementAt(5)
-                    if (!("01234567").toCharArray().contains(position))
-                        continue
+            if (hash.startsWith("00000")) {
+                val position = hash.elementAt(5)
+                if (!("01234567").toCharArray().contains(position))
+                    continue
 
-                    if (password.containsKey(position.digitToInt()))
-                        continue
+                if (password.containsKey(position.digitToInt()))
+                    continue
 
-                    val char = hash.elementAt(6).toString()
-                    password[position.digitToInt()] = char
-                }
+                val char = hash.elementAt(6).toString()
+                password[position.digitToInt()] = char
             }
-
-            return password.toSortedMap().map { it.value }.joinToString("")
         }
+
+        return password.toSortedMap().map { it.value }.joinToString("")
     }
 
 }

@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2024
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import kotlin.math.abs
 
 object Y2024C01 : Challenge<Y2024C01.Input>(2024, 1) {
@@ -19,33 +20,23 @@ object Y2024C01 : Challenge<Y2024C01.Input>(2024, 1) {
         return Input(left, right)
     }
 
-    override fun getPartA() = object : Part<Input>(
-        this, Suffix.A,
-        bonus = 3.0
-    ) {
-        override fun solve(input: Input): Any {
-            val distances = mutableListOf<Int>()
+    override fun getSolutionA(log: KLogger, input: Input): Any {
+        val distances = mutableListOf<Int>()
 
-            for (i in input.left.indices)
-                distances.add(abs(input.left[i] - input.right[i]))
+        for (i in input.left.indices)
+            distances.add(abs(input.left[i] - input.right[i]))
 
-            return distances.sum()
-        }
+        return distances.sum()
     }
 
-    override fun getPartB() = object : Part<Input>(
-        this, Suffix.B,
-        bonus = 7.0
-    ) {
-        override fun solve(input: Input): Any {
-            var value = 0
-            for (number in input.left) {
-                val count = input.right.count { it == number }
-                value += number * count
-            }
-
-            return value
+    override fun getSolutionB(log: KLogger, input: Input): Any {
+        var value = 0
+        for (number in input.left) {
+            val count = input.right.count { it == number }
+            value += number * count
         }
+
+        return value
     }
 
 }

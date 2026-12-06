@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2025
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 import kotlin.math.pow
 
@@ -59,12 +60,8 @@ object Y2025C07 : Challenge<Y2025C07.Diagram>(2025, 7) {
         return count
     }
 
-    override fun getPartA() = object : Part.A<Diagram>(this) {
-        override fun solve(input: Diagram) = getNumberSplits(input)
-    }
+    override fun getSolutionA(log: KLogger, input: Diagram) = getNumberSplits(input)
 
-    override fun getPartB() = object : Part.B<Diagram>(this) {
-        override fun solve(input: Diagram) = (2.0).pow(getNumberSplits(input).toDouble()).toLong()
-    }
+    override fun getSolutionB(log: KLogger, input: Diagram) = (2.0).pow(getNumberSplits(input).toDouble()).toLong()
 
 }

@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2024
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2024C11 : Challenge<Map<Long, Long>>(2024, 11) {
 
@@ -57,18 +58,8 @@ object Y2024C11 : Challenge<Map<Long, Long>>(2024, 11) {
         return map.values.sum()
     }
 
-    override fun getPartA() = object : Part<Map<Long, Long>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Map<Long, Long>) = solve(input, 25)
-    }
+    override fun getSolutionA(log: KLogger, input: Map<Long, Long>) = solve(input, 25)
 
-    override fun getPartB() = object : Part<Map<Long, Long>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: Map<Long, Long>) = solve(input, 75)
-    }
+    override fun getSolutionB(log: KLogger, input: Map<Long, Long>) = solve(input, 75)
 
 }

@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.exception.AOCException
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 
 object Y2015C06 : Challenge<List<Y2015C06.Operation>>(2015, 6) {
@@ -41,51 +42,41 @@ object Y2015C06 : Challenge<List<Y2015C06.Operation>>(2015, 6) {
 
     private val size = 1000
 
-    override fun getPartA() = object : Part<List<Operation>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<Operation>): Any {
-            val lights = BooleanArray(size * size) { false }
-            input.forEach { operation ->
-                for (y in operation.start.y..operation.end.y)
-                    for (x in operation.start.x..operation.end.x) {
-                        val index = x + y * size
+    override fun getSolutionA(log: KLogger, input: List<Operation>): Any {
+        val lights = BooleanArray(size * size) { false }
+        input.forEach { operation ->
+            for (y in operation.start.y..operation.end.y)
+                for (x in operation.start.x..operation.end.x) {
+                    val index = x + y * size
 
-                        lights[index] = when (operation.type) {
-                            Type.ON -> true
-                            Type.TOGGLE -> !lights[index]
-                            Type.OFF -> false
-                        }
+                    lights[index] = when (operation.type) {
+                        Type.ON -> true
+                        Type.TOGGLE -> !lights[index]
+                        Type.OFF -> false
                     }
-            }
-            return lights.count { it }
+                }
         }
+        return lights.count { it }
     }
 
-    override fun getPartB() = object : Part<List<Operation>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<Operation>): Any {
-            val lights = IntArray(size * size) { 0 }
-            input.forEach { operation ->
-                for (y in operation.start.y..operation.end.y)
-                    for (x in operation.start.x..operation.end.x) {
-                        val index = x + y * size
-                        val value = lights[index]
+    override fun getSolutionB(log: KLogger, input: List<Operation>): Any {
+        val lights = IntArray(size * size) { 0 }
+        input.forEach { operation ->
+            for (y in operation.start.y..operation.end.y)
+                for (x in operation.start.x..operation.end.x) {
+                    val index = x + y * size
+                    val value = lights[index]
 
-                        val result = when (operation.type) {
-                            Type.ON -> value + 1
-                            Type.TOGGLE -> value + 2
-                            Type.OFF -> value - 1
-                        }
-
-                        lights[index] = if (result >= 0) result else 0
+                    val result = when (operation.type) {
+                        Type.ON -> value + 1
+                        Type.TOGGLE -> value + 2
+                        Type.OFF -> value - 1
                     }
-            }
-            return lights.sum()
+
+                    lights[index] = if (result >= 0) result else 0
+                }
         }
+        return lights.sum()
     }
 
 }

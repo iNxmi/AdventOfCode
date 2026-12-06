@@ -2,6 +2,7 @@ package com.memphis.aoc.solution.y2025
 
 import com.memphis.aoc.challenge.Challenge
 import com.memphis.aoc.solution.y2025.Y2025C06.Problem
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2025C06 : Challenge<List<Problem>>(2025, 6) {
 
@@ -37,21 +38,17 @@ object Y2025C06 : Challenge<List<Problem>>(2025, 6) {
         return problems
     }
 
-    override fun getPartA() = object : Part.A<List<Problem>>(this) {
-        override fun solve(input: List<Problem>) = input.sumOf {
-            if (it.operation == Operation.MULTIPLICATION) {
-                var result = it.numbers[0]
-                for (i in 1 until it.numbers.size)
-                    result *= it.numbers[i]
-                result
-            } else {
-                it.numbers.sum()
-            }
+    override fun getSolutionA(log: KLogger, input: List<Problem>) = input.sumOf {
+        if (it.operation == Operation.MULTIPLICATION) {
+            var result = it.numbers[0]
+            for (i in 1 until it.numbers.size)
+                result *= it.numbers[i]
+            result
+        } else {
+            it.numbers.sum()
         }
     }
 
-    override fun getPartB() = object : Part.B<List<Problem>>(this) {
-        override fun solve(input: List<Problem>) = null
-    }
+    override fun getSolutionB(log: KLogger, input: List<Problem>) = null
 
 }

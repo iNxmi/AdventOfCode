@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2024
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import kotlin.math.abs
 
 object Y2024C02 : Challenge<List<String>>(2024, 2) {
@@ -69,42 +70,32 @@ object Y2024C02 : Challenge<List<String>>(2024, 2) {
         return true
     }
 
-    override fun getPartA() = object : Part<List<String>>(
-        this, Suffix.A,
-        bonus = 3.0
-    ) {
-        override fun solve(input: List<String>): Any {
-            val valid = mutableSetOf<List<Int>>()
-            val invalid = mutableSetOf<List<Int>>()
-            for (line in input) {
-                val split = line.split(" ").map { it.toInt() }
-                if (isAscending(split.toMutableList(), 0) || isDescending(split.toMutableList(), 0))
-                    valid.add(split)
-                else
-                    invalid.add(split)
-            }
-
-            return valid.size
+    override fun getSolutionA(log: KLogger, input: List<String>): Any {
+        val valid = mutableSetOf<List<Int>>()
+        val invalid = mutableSetOf<List<Int>>()
+        for (line in input) {
+            val split = line.split(" ").map { it.toInt() }
+            if (isAscending(split.toMutableList(), 0) || isDescending(split.toMutableList(), 0))
+                valid.add(split)
+            else
+                invalid.add(split)
         }
+
+        return valid.size
     }
 
-    override fun getPartB() = object : Part<List<String>>(
-        this, Suffix.B,
-        bonus = 7.0
-    ) {
-        override fun solve(input: List<String>): Any {
-            val valid = mutableSetOf<List<Int>>()
-            val invalid = mutableSetOf<List<Int>>()
-            for (line in input) {
-                val split = line.split(" ").map { it.toInt() }.toMutableList()
-                if (isAscending(split.toMutableList(), 1) || isDescending(split.toMutableList(), 1))
-                    valid.add(split)
-                else
-                    invalid.add(split)
-            }
-
-            return valid.size
+    override fun getSolutionB(log: KLogger, input: List<String>): Any {
+        val valid = mutableSetOf<List<Int>>()
+        val invalid = mutableSetOf<List<Int>>()
+        for (line in input) {
+            val split = line.split(" ").map { it.toInt() }.toMutableList()
+            if (isAscending(split.toMutableList(), 1) || isDescending(split.toMutableList(), 1))
+                valid.add(split)
+            else
+                invalid.add(split)
         }
+
+        return valid.size
     }
 
 }

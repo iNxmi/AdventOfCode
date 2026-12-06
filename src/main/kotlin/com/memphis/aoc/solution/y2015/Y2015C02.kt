@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector3i
 
 object Y2015C02 : Challenge<List<Vector3i>>(2015, 2) {
@@ -13,38 +14,28 @@ object Y2015C02 : Challenge<List<Vector3i>>(2015, 2) {
         Vector3i(array)
     }
 
-    override fun getPartA() = object : Part<List<Vector3i>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: List<Vector3i>) = input.sumOf { dimension ->
-            val length = dimension.x
-            val width = dimension.y
-            val height = dimension.z
+    override fun getSolutionA(log: KLogger, input: List<Vector3i>) = input.sumOf { dimension ->
+        val length = dimension.x
+        val width = dimension.y
+        val height = dimension.z
 
-            val x = length * width
-            val y = width * height
-            val z = height * length
+        val x = length * width
+        val y = width * height
+        val z = height * length
 
-            2 * (x + y + z) + minOf(x, y, z)
-        }
+        2 * (x + y + z) + minOf(x, y, z)
     }
 
-    override fun getPartB() = object : Part<List<Vector3i>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: List<Vector3i>) = input.sumOf { dimension ->
-            val length = dimension.x
-            val width = dimension.y
-            val height = dimension.z
+    override fun getSolutionB(log: KLogger, input: List<Vector3i>) = input.sumOf { dimension ->
+        val length = dimension.x
+        val width = dimension.y
+        val height = dimension.z
 
-            val sorted = listOf(length, width, height).sorted()
-            val a = sorted[0]
-            val b = sorted[1]
+        val sorted = listOf(length, width, height).sorted()
+        val a = sorted[0]
+        val b = sorted[1]
 
-            2 * (a + b) + length * width * height
-        }
+        2 * (a + b) + length * width * height
     }
 
 }

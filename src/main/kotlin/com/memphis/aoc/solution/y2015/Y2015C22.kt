@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C22 : Challenge<Y2015C22.Entity>(2015, 22) {
 
@@ -49,16 +50,8 @@ object Y2015C22 : Challenge<Y2015C22.Entity>(2015, 22) {
         return Entity(attributes[0], attributes[1])
     }
 
-    override fun getPartA() = object : Part<Entity>(
-        this, Suffix.A
-    ) {
-        override fun solve(input: Entity) = null
-    }
+    override fun getSolutionA(log: KLogger, input: Entity) = null
 
-    override fun getPartB() = object : Part<Entity>(
-        this, Suffix.B
-    ) {
-        override fun solve(input: Entity) = null
-    }
+    override fun getSolutionB(log: KLogger, input: Entity) = null
 
 }

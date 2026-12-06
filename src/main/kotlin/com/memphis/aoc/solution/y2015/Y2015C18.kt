@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 
 object Y2015C18 : Challenge<Y2015C18.World>(2015, 18) {
@@ -88,20 +89,8 @@ object Y2015C18 : Challenge<Y2015C18.World>(2015, 18) {
         return cells.size
     }
 
-    override fun getPartA() = object : Part<World>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: World) = simulateA(input, 100)
-        override fun test(input: World) = simulateA(input, 4)
-    }
+    override fun getSolutionA(log: KLogger, input: World) = simulateA(input, 100)
 
-    override fun getPartB() = object : Part<World>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: World) = simulateB(input, 100)
-        override fun test(input: World) = simulateB(input, 5)
-    }
+    override fun getSolutionB(log: KLogger, input: World) = simulateB(input, 100)
 
 }

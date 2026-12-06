@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2025
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import kotlin.math.max
 
 object Y2025C05 : Challenge<Y2025C05.Database>(2025, 5) {
@@ -44,12 +45,8 @@ object Y2025C05 : Challenge<Y2025C05.Database>(2025, 5) {
         return merged.toSet()
     }
 
-    override fun getPartA() = object : Part.A<Database>(task = this, bonus = 5.0) {
-        override fun solve(input: Database) = input.ids.count { id -> input.ranges.any { range -> range.contains(id) } }
-    }
+    override fun getSolutionA(log: KLogger, input: Database) = input.ids.count { id -> input.ranges.any { range -> range.contains(id) } }
 
-    override fun getPartB() = object : Part.B<Database>(task = this, bonus = 10.0) {
-        override fun solve(input: Database) = merge(input.ranges).sumOf { it.last - it.first + 1 }
-    }
+    override fun getSolutionB(log: KLogger, input: Database) = merge(input.ranges).sumOf { it.last - it.first + 1 }
 
 }

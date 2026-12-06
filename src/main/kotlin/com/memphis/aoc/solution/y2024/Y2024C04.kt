@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2024
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 import org.joml.Vector2i
 
 object Y2024C04 : Challenge<List<CharArray>>(2024, 4) {
@@ -46,40 +47,30 @@ object Y2024C04 : Challenge<List<CharArray>>(2024, 4) {
         return count >= 2
     }
 
-    override fun getPartA() = object : Part<List<CharArray>>(
-        this, Suffix.A,
-        bonus = 3.0
-    ) {
-        override fun solve(input: List<CharArray>): Any {
-            var count = 0
-            for (y in input.indices)
-                for (x in input[y].indices)
-                    for (yDirection in -1..1)
-                        for (xDirection in -1..1) {
-                            if (xDirection == 0 && yDirection == 0)
-                                continue
+    override fun getSolutionA(log: KLogger, input: List<CharArray>): Any {
+        var count = 0
+        for (y in input.indices)
+            for (x in input[y].indices)
+                for (yDirection in -1..1)
+                    for (xDirection in -1..1) {
+                        if (xDirection == 0 && yDirection == 0)
+                            continue
 
-                            if (findString("XMAS", Pair(x, y), Pair(xDirection, yDirection), input))
-                                count++
-                        }
+                        if (findString("XMAS", Pair(x, y), Pair(xDirection, yDirection), input))
+                            count++
+                    }
 
-            return count
-        }
+        return count
     }
 
-    override fun getPartB() = object : Part<List<CharArray>>(
-        this, Suffix.B,
-        bonus = 7.0
-    ) {
-        override fun solve(input: List<CharArray>): Any {
-            var count = 0
-            for (y in input.indices)
-                for (x in input[y].indices)
-                    if (findStringX("MAS", Vector2i(x, y), input))
-                        count++
+    override fun getSolutionB(log: KLogger, input: List<CharArray>): Any {
+        var count = 0
+        for (y in input.indices)
+            for (x in input[y].indices)
+                if (findStringX("MAS", Vector2i(x, y), input))
+                    count++
 
-            return count
-        }
+        return count
     }
 
 }

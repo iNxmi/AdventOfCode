@@ -1,6 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
 import com.memphis.aoc.challenge.Challenge
+import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C07 : Challenge<Map<String, String>>(2015, 7) {
 
@@ -70,23 +71,13 @@ object Y2015C07 : Challenge<Map<String, String>>(2015, 7) {
         return ""
     }
 
-    override fun getPartA() = object : Part<Map<String, String>>(
-        this, Suffix.A,
-        bonus = 5.0
-    ) {
-        override fun solve(input: Map<String, String>) = evaluate(mutableMapOf(), input, "a").toInt()
-    }
+    override fun getSolutionA(log: KLogger, input: Map<String, String>) = evaluate(mutableMapOf(), input, "a").toInt()
 
-    override fun getPartB() = object : Part<Map<String, String>>(
-        this, Suffix.B,
-        bonus = 10.0
-    ) {
-        override fun solve(input: Map<String, String>): Any {
-            val rewired = input.toMutableMap()
-            rewired["b"] = getPartA().solve(input).toString()
+    override fun getSolutionB(log: KLogger, input: Map<String, String>): Any {
+        val rewired = input.toMutableMap()
+        rewired["b"] = getSolutionA(log, input).toString()
 
-            return evaluate(mutableMapOf(), rewired, "a").toInt()
-        }
+        return evaluate(mutableMapOf(), rewired, "a").toInt()
     }
 
 }
