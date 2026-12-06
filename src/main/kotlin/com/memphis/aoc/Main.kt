@@ -4,6 +4,7 @@ import com.memphis.aoc.challenge.Remote
 import com.memphis.aoc.extension.runBenchmark
 import com.memphis.aoc.solution.y2026.Y2026C04
 import com.memphis.aoc.solution.y2026.Y2026C05
+import com.memphis.aoc.solution.y2026.Y2026C06
 import io.github.oshai.kotlinlogging.KotlinLogging
 
 object Main {
@@ -45,16 +46,29 @@ object Main {
 //    }
 
     fun run() {
-        val challenge = Y2026C04
-
+        val challenge = Y2026C06
         val raw = Remote.getInput(challenge)
+//        val raw = """
+//            7-8
+//            6-9,8
+//            1-4,6
+//            5-7,6,2
+//            9-2,4
+//            3-1
+//            8-3
+//        """.trimIndent()
         val input = challenge.getProcessedInput(raw)
+        val result = challenge.getSolutionA(input)
+        log.info{ result }
 
-        val benchmark = runBenchmark {
-            challenge.getSolutionA(input)
-        }
-
-        log.debug{benchmark}
+//        val raw = Remote.getInput(challenge)
+//        val input = challenge.getProcessedInput(raw)
+//
+//        val benchmark = runBenchmark {
+//            challenge.getSolutionA(input)
+//        }
+//
+//        log.debug{benchmark}
 
 //        val table = getResultTable(results)
 //        table.toString().trim().lines().forEach {

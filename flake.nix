@@ -13,20 +13,23 @@
     {
       devShells = forAllSystems (pkgs:
         let
-          jdk = pkgs.jdk25;
+          jdk = pkgs.jdk21;
           maven = pkgs.maven.override { jdk_headless = jdk; };
+          gradle = pkgs.gradle.override { java = jdk; };
         in
         {
           default = pkgs.mkShell {
             packages = [
               jdk
               maven
+              gradle
             ];
 
             JAVA_HOME = "${jdk}";
 
             shellHook = ''
-                echo "JAVA_HOME: $JAVA_HOME"
+                java --version
+                gradle -v
               '';
           };
         });
