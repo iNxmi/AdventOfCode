@@ -21,7 +21,7 @@ abstract class Task<InputClass : Any>(
                 .filter { it.packageName.startsWith("$PATH.y") }
 
             val tasks = classes.map {
-                it.loadClass().getField("INSTANCE").get(null) as Task<*>
+                it.loadClass().kotlin.objectInstance as Task<*>
             }.toSet()
 
             return tasks
