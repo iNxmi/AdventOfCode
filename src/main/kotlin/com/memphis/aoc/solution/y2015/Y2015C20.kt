@@ -1,8 +1,8 @@
 package com.memphis.aoc.solution.y2015
 
-import com.memphis.aoc.divisors
 import com.memphis.aoc.exception.AOCExceptionNoSolutionFound
 import com.memphis.aoc.challenge.Challenge
+import com.memphis.aoc.extension.divisors
 import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C20 : Challenge<Int>(2015, 20) {

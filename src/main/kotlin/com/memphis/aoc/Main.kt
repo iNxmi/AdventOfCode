@@ -3,6 +3,7 @@ package com.memphis.aoc
 import com.memphis.aoc.challenge.Remote
 import com.memphis.aoc.extension.runBenchmark
 import com.memphis.aoc.solution.y2026.Y2026C04
+import com.memphis.aoc.solution.y2026.Y2026C05
 import io.github.oshai.kotlinlogging.KotlinLogging
 
 object Main {
@@ -50,7 +51,7 @@ object Main {
         val input = challenge.getProcessedInput(raw)
 
         val benchmark = runBenchmark {
-            challenge.getSolutionB(input)
+            challenge.getSolutionA(input)
         }
 
         log.debug{benchmark}

@@ -1,7 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
-import com.memphis.aoc.combinations
 import com.memphis.aoc.challenge.Challenge
+import com.memphis.aoc.extension.combinations
 import io.github.oshai.kotlinlogging.KLogger
 import kotlin.math.max
 

@@ -1,7 +1,7 @@
 package com.memphis.aoc.solution.y2015
 
-import com.memphis.aoc.permutations
 import com.memphis.aoc.challenge.Challenge
+import com.memphis.aoc.extension.permutations
 import io.github.oshai.kotlinlogging.KLogger
 
 object Y2015C13 : Challenge<Y2015C13.Input>(2015, 13) {
