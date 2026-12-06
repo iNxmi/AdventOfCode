@@ -4,9 +4,8 @@ import com.memphis.aoc.CHALLENGE_RANGE
 import com.memphis.aoc.YEAR_RANGE
 import com.memphis.aoc.flatMapMultithreaded
 import com.memphis.aoc.length
-import com.memphis.aoc.task.Part
-import com.memphis.aoc.task.Task
-import com.memphis.aoc.task.Verification
+import com.memphis.aoc.challenge.Challenge
+import com.memphis.aoc.challenge.Verification
 import kotlinx.html.*
 import kotlinx.html.stream.createHTML
 import java.awt.Desktop
@@ -19,7 +18,7 @@ import kotlin.time.DurationUnit
 import kotlin.time.measureTimedValue
 
 private fun getVerifications(maxThreads: Int = 4, timeoutMs: Long = 25L): Set<Verification> {
-    val tasks = Task.getAll()
+    val challenges = Challenge.getAll()
     val verifications = tasks.flatMapMultithreaded(maxThreads, timeoutMs) { task ->
         task.getVerifications()
     }.toSet()

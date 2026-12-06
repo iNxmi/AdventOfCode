@@ -1,0 +1,43 @@
+package com.memphis.aoc.solution.y2015
+
+import com.memphis.aoc.divisors
+import com.memphis.aoc.exception.AOCExceptionNoSolutionFound
+import com.memphis.aoc.challenge.Challenge
+
+object Y2015C20 : Challenge<Int>(2015, 20) {
+
+    override fun getProcessedInput(raw: String) = raw.toInt()
+
+    override fun getPartA() = object : Part<Int>(
+        this, Suffix.A,
+        bonus = 5.0
+    ) {
+        override fun solve(input: Int): Any {
+            for (house in 1..input) {
+                val presents = house.divisors().sum() * 10
+                if (presents >= input)
+                    return house
+            }
+
+            throw AOCExceptionNoSolutionFound(log)
+        }
+    }
+
+    override fun getPartB() = object : Part<Int>(
+        this, Suffix.B,
+        bonus = 10.0
+    ) {
+        override fun solve(input: Int): Any {
+            for (house in 1..input) {
+                val presents = house.divisors()
+                    .filterNot { divisor -> divisor * 50 < house }
+                    .sum() * 11
+                if (presents >= input)
+                    return house
+            }
+
+            throw AOCExceptionNoSolutionFound(log)
+        }
+    }
+
+}

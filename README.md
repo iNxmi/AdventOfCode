@@ -4,7 +4,7 @@
 - Every solution can be run on its own, or you can run the exporters in [com.memphis.aoc.export](src/main/kotlin/com/memphis/aoc/export).
 
 # Locations
-- Solutions ([com.memphis.aoc.task.solution](src/main/kotlin/com/memphis/aoc/task/solution))
+- Solutions ([com.memphis.aoc.solution](src/main/kotlin/com/memphis/aoc/challenge/solution))
 - Export ([com.memphis.aoc.export](src/main/kotlin/com/memphis/aoc/export))
 - Results / Verification ([export](export))
 

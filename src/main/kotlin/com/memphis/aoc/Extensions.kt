@@ -1,7 +1,7 @@
 package com.memphis.aoc
 
-import com.memphis.aoc.task.Result
-import com.memphis.aoc.task.Verification
+import com.memphis.aoc.challenge.Result
+import com.memphis.aoc.challenge.Verification
 import net.steppschuh.markdowngenerator.table.Table
 import java.nio.file.Files
 import java.nio.file.Path

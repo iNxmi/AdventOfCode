@@ -2,11 +2,11 @@ package com.memphis.aoc.export
 
 import com.memphis.aoc.export
 import com.memphis.aoc.format
-import com.memphis.aoc.task.Task
+import com.memphis.aoc.challenge.Challenge
 import java.nio.file.Paths
 
 fun main() {
-    val tasks = Task.getAll()
+    val challenges = Challenge.getAll()
 
     tasks.flatMapIndexed { index, task ->
         println("${task.year}_${task.challenge.format("%02d")} (${index + 1}/${tasks.size})")
