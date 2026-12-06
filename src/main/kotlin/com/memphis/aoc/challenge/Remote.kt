@@ -45,6 +45,7 @@ object Remote {
         }
     }
 
+    fun getInput(challenge: Challenge<*>) = getInput(challenge.year, challenge.challenge)
     fun getInput(year: Int, challenge: Int): String {
         verify(year, challenge)
 
