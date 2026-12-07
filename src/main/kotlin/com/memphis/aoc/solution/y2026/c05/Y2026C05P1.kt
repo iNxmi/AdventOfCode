@@ -5,12 +5,12 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2026C05P1 : Y2026C05(PART_1) {
 
     override fun getSolution(input: Set<Instruction>): Int {
-        val stack = ArrayDeque<Int>()
-        stack.add(0)
+        val queue = ArrayDeque<Int>()
+        queue.add(0)
 
         val results = mutableSetOf<Int>()
-        while (stack.isNotEmpty()) {
-            val value = stack.removeLast()
+        while (queue.isNotEmpty()) {
+            val value = queue.removeLast()
             for (instruction in input) {
                 val result = instruction.convert(value)
                 if (result >= 10000)
@@ -19,7 +19,7 @@ object Y2026C05P1 : Y2026C05(PART_1) {
                 if (results.contains(result))
                     continue
 
-                stack.add(result)
+                queue.add(result)
                 results.add(result)
             }
         }
