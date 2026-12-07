@@ -1,5 +1,5 @@
 {
-  description = "Java 25 and Maven development environment";
+  description = "Java 25 and Gradle development environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -13,15 +13,13 @@
     {
       devShells = forAllSystems (pkgs:
         let
-          jdk = pkgs.jdk21;
-          maven = pkgs.maven.override { jdk_headless = jdk; };
-          gradle = pkgs.gradle.override { java = jdk; };
+          jdk = pkgs.jdk25;
+          gradle = pkgs.gradle_9.override { java = jdk; };
         in
         {
           default = pkgs.mkShell {
             packages = [
               jdk
-              maven
               gradle
             ];
 

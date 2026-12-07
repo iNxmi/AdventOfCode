@@ -1,16 +1,6 @@
 package com.memphis.aoc
 
-import com.memphis.aoc.extension.print
-import com.memphis.aoc.solution.y2026.c01.Y2026C01P0
-import com.memphis.aoc.solution.y2026.c01.Y2026C01P1
-import com.memphis.aoc.solution.y2026.c02.Y2026C02P0
-import com.memphis.aoc.solution.y2026.c02.Y2026C02P1
-import com.memphis.aoc.solution.y2026.c03.Y2026C03P0
-import com.memphis.aoc.solution.y2026.c03.Y2026C03P1
-import com.memphis.aoc.solution.y2026.c04.Y2026C04P0
 import com.memphis.aoc.solution.y2026.c05.Y2026C05P1
-import com.memphis.aoc.solution.y2026.c07.Y2026C07P0
-import com.memphis.aoc.solution.y2026.c07.Y2026C07P1
 import io.github.oshai.kotlinlogging.KotlinLogging
 
 object Main {
@@ -37,9 +27,13 @@ object Main {
 //        verifications.print(log)
 
         val solution = Y2026C05P1
+        val raw = ("""
+            [*6] [1->9] [9] [3] [0->4] [oct] [bksp] [/3] [*5]
+        """).trimIndent()
+//        val result = solution.getResult(raw)
 //        val result = solution.getTests()
-        val result = solution.getBenchmark()
-        println(result)
+        val result = solution.getBenchmark(raw)
+        log.info{result}
     }
 }
 
