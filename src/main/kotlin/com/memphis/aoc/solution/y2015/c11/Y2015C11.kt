@@ -1,0 +1,83 @@
+package com.memphis.aoc.solution.y2015.c11
+
+import com.memphis.aoc.challenge.Challenge.CHALLENGE_11
+import com.memphis.aoc.challenge.Part
+import com.memphis.aoc.challenge.Solution
+import com.memphis.aoc.challenge.Year.YEAR_2015
+
+abstract class Y2015C11(part: Part) : Solution<String>(YEAR_2015, CHALLENGE_11, part) {
+
+    private val segments = mutableSetOf<String>()
+    private val alphabet = "abcdefghijklmnopqrstuvwxyz"
+
+    init {
+        val alphabet = "abcdefghijklmnopqrstuvwxyz"
+        val length = 3
+        for (i in 0..<alphabet.length - length + 1)
+            segments.add(alphabet.substring(i, i + length))
+    }
+
+    override fun getProcessedInput(raw: String): String = raw
+
+    private fun numberToAlphabetString(number: Long): String {
+        val base = alphabet.length
+
+        var n = number
+        val result = StringBuilder()
+
+        do {
+            val remainder = (n % base).toInt()
+            result.append(alphabet[remainder])
+            n = n / base - 1
+        } while (n >= 0)
+
+        return result.reverse().toString()
+    }
+
+    private fun alphabetStringToNumber(s: String): Long {
+        val base = alphabet.length
+        var result = 0L
+
+        for (char in s) {
+            val digit = alphabet.indexOf(char)
+            require(digit >= 0) { "Invalid character '$char' in input" }
+            result = result * base + (digit + 1)
+        }
+
+        return result - 1
+    }
+
+    private fun containsStraightABC(value: String): Boolean = segments.any { value.contains(it) }
+    private fun containsIOL(value: String): Boolean = value.contains(("i|o|l").toRegex())
+    private fun contains2NonOverlapPairs(value: String): Boolean {
+        var count = 0
+        var i = 0
+        while (i in 0..<value.length - 1) {
+            val a = value[i]
+            val b = value[i + 1]
+            if (a == b) {
+                count++
+                i++
+
+                if (count >= 2)
+                    return true
+            }
+            i++
+        }
+
+        return false
+    }
+
+    protected fun find(password: String): String {
+        val max = alphabetStringToNumber(("z").repeat(8))
+        val start = alphabetStringToNumber(password) + 1
+        for (i in start..max) {
+            val value = numberToAlphabetString(i)
+            if (containsStraightABC(value) && !containsIOL(value) && contains2NonOverlapPairs(value))
+                return value
+        }
+
+        throw IllegalStateException("No password found")
+    }
+
+}

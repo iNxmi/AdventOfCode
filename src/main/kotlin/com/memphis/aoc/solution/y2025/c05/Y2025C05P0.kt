@@ -1,0 +1,9 @@
+package com.memphis.aoc.solution.y2025.c05
+
+import com.memphis.aoc.challenge.Part.PART_0
+
+object Y2025C05P0 : Y2025C05(PART_0) {
+
+    override fun getSolution(input: Database) = input.ids.count { id -> input.ranges.any { range -> range.contains(id) } }
+
+}

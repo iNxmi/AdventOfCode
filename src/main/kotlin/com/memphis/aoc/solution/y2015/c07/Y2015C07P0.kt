@@ -1,0 +1,9 @@
+package com.memphis.aoc.solution.y2015.c07
+
+import com.memphis.aoc.challenge.Part.PART_0
+
+object Y2015C07P0 : Y2015C07(PART_0) {
+
+    override fun getSolution(input: Map<String, String>) = evaluate(mutableMapOf(), input, "a").toInt()
+
+}

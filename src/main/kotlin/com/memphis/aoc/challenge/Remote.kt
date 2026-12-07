@@ -45,7 +45,6 @@ object Remote {
         }
     }
 
-    fun getInput(challenge: Challenge<*>) = getInput(challenge.year, challenge.challenge)
     fun getInput(year: Int, challenge: Int): String {
         verify(year, challenge)
 
@@ -62,7 +61,7 @@ object Remote {
         verify(year, challenge)
 
         val id = year * 100 + challenge
-        val cache = if(part == Part.FIRST) {
+        val cache = if(part == Part.PART_0) {
             CACHE_SOLUTION_A
         } else {
             CACHE_SOLUTION_B
