@@ -14,7 +14,7 @@ import java.util.*
 import kotlin.time.DurationUnit
 import kotlin.time.measureTimedValue
 
-object CommandExport : Command() {
+object CommandExport : Command("export") {
 
     private const val CSS = """
         html                            { font-family: "Source Code Pro", monospace; background: rgb(15, 15, 35); font-size: 24px; }

@@ -7,7 +7,7 @@ import com.memphis.aoc.challenge.Solution
 import io.github.classgraph.ClassGraph
 import java.lang.reflect.Modifier
 
-abstract class Command : CliktCommand() {
+abstract class Command(name: String) : CliktCommand(name = name) {
 
     val year by option("--year", "-y").int()
     val challenge by option("--challenge", "-c").int()

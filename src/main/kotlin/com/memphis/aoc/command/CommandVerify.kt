@@ -2,7 +2,7 @@ package com.memphis.aoc.command
 
 import com.memphis.aoc.extension.print
 
-object CommandVerify : Command() {
+object CommandVerify : Command("verify") {
 
     override fun run() {
         val solutions = getSolutions()
