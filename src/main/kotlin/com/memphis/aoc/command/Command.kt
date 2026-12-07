@@ -29,8 +29,6 @@ abstract class Command : CliktCommand() {
                     .sortedWith(compareBy({ it.year.value }, { it.challenge.value }, { it.part.value }))
             }
 
-        println(solutions.size)
-
         return solutions
             .filter { year == null || it.year.value == year }
             .filter { challenge == null || it.challenge.value == challenge }

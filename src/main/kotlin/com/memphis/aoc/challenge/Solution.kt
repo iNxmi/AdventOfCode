@@ -73,7 +73,7 @@ abstract class Solution<InputClass: Any>(
 
     fun getVerification(
         raw: String = getRawInput(),
-        expected: String = Remote.getSolution(year.value, challenge.value, part.value)!!
+        expected: String? = Remote.getSolution(year.value, challenge.value, part.value)
     ): Verification {
         val result = getResult(raw)
 
