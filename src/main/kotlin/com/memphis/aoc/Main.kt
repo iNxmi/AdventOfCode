@@ -1,10 +1,7 @@
 package com.memphis.aoc
 
 import com.memphis.aoc.challenge.Remote
-import com.memphis.aoc.solution.y2015.c01.Y2015C01P0
-import com.memphis.aoc.solution.y2015.c01.Y2015C01P1
 import com.memphis.aoc.solution.y2016.c01.Y2016C01P1
-import com.memphis.aoc.solution.y2026.c06.Y2026C06P0
 import io.github.oshai.kotlinlogging.KotlinLogging
 
 object Main {
@@ -47,33 +44,11 @@ object Main {
 
     fun run() {
         val solution = Y2016C01P1
-        val raw = Remote.getInput(solution.year.value, solution.challenge.value)
-//        val raw = """
-//            7-8
-//            6-9,8
-//            1-4,6
-//            5-7,6,2
-//            9-2,4
-//            3-1
-//            8-3
-//        """.trimIndent()
-        val input = solution.getProcessedInput(raw)
-        val result = solution.getSolution(input)
-        log.info{ result }
 
-//        val raw = Remote.getInput(challenge)
-//        val input = challenge.getProcessedInput(raw)
-//
-//        val benchmark = runBenchmark {
-//            challenge.getSolutionA(input)
-//        }
-//
-//        log.debug{benchmark}
-
-//        val table = getResultTable(results)
-//        table.toString().trim().lines().forEach {
-//            log.info{it}
-//        }
+        log.debug {solution.getTests()}
+        log.debug {solution.getResult()}
+        log.debug {solution.getVerification()}
+        log.debug {solution.getBenchmark()}
     }
 }
 

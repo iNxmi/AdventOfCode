@@ -57,11 +57,11 @@ object Remote {
         return CACHE_INPUT[id]!!
     }
 
-    fun getSolution(year: Int, challenge: Int, part: Part): String? {
+    fun getSolution(year: Int, challenge: Int, part: Int): String? {
         verify(year, challenge)
 
         val id = year * 100 + challenge
-        val cache = if(part == Part.PART_0) {
+        val cache = if(part == 0) {
             CACHE_SOLUTION_A
         } else {
             CACHE_SOLUTION_B
