@@ -7,7 +7,7 @@ import com.memphis.aoc.challenge.Verification
 import net.steppschuh.markdowngenerator.table.Table
 
 @JvmName("printResults")
-fun Collection<Pair<String, Result>>.print(log: KLogger) {
+fun Collection<Pair<String, Result>>.print(log: KLogger? = null) {
     val builder = Table.Builder()
         .withAlignment(Table.ALIGN_RIGHT)
         .addRow("#", "ID", "Result", "Time")
@@ -17,14 +17,17 @@ fun Collection<Pair<String, Result>>.print(log: KLogger) {
     }
 
     val string = builder.build().toString()
-
-    string.trim().lineSequence().forEach { line ->
-        log.info { line }
+    if(log != null) {
+        string.trim().lineSequence().forEach { line ->
+            log.info { line }
+        }
+    } else {
+        print(string)
     }
 }
 
 @JvmName("printVerifications")
-fun Collection<Pair<String, Verification>>.print(log: KLogger) {
+fun Collection<Pair<String, Verification>>.print(log: KLogger? = null) {
     val builder = Table.Builder()
         .withAlignment(Table.ALIGN_RIGHT)
         .addRow("#", "ID", "Status", "Expected", "Actual", "Time")
@@ -34,12 +37,16 @@ fun Collection<Pair<String, Verification>>.print(log: KLogger) {
     }
 
     val string = builder.build().toString()
-    string.trim().lineSequence().forEach { line ->
-        log.info { line }
+    if(log != null) {
+        string.trim().lineSequence().forEach { line ->
+            log.info { line }
+        }
+    } else {
+        println(string)
     }
 }
 
-fun Collection<Pair<String, Benchmark>>.print(log: KLogger) {
+fun Collection<Pair<String, Benchmark>>.print(log: KLogger? = null) {
     val builder = Table.Builder()
         .withAlignment(Table.ALIGN_RIGHT)
         .addRow("#", "ID", "P50", "P95", "P99", "Sink")
@@ -49,8 +56,11 @@ fun Collection<Pair<String, Benchmark>>.print(log: KLogger) {
     }
 
     val string = builder.build().toString()
-
-    string.trim().lineSequence().forEach { line ->
-        log.info { line }
+    if(log != null) {
+        string.trim().lineSequence().forEach { line ->
+            log.info { line }
+        }
+    } else {
+        print(string)
     }
 }

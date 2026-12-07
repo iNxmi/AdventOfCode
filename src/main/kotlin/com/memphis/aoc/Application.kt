@@ -1,5 +1,12 @@
 package com.memphis.aoc
 
+import com.github.ajalt.clikt.core.NoOpCliktCommand
+import com.github.ajalt.clikt.core.main
+import com.github.ajalt.clikt.core.subcommands
+import com.memphis.aoc.command.CommandBenchmark
+import com.memphis.aoc.command.CommandRun
+import com.memphis.aoc.command.CommandTest
+import com.memphis.aoc.command.CommandVerify
 import com.memphis.aoc.solution.y2026.c05.Y2026C05P1
 import io.github.oshai.kotlinlogging.KotlinLogging
 
@@ -37,7 +44,11 @@ object Main {
     }
 }
 
+object Application: NoOpCliktCommand()
 
-fun main() {
-    Main.run()
-}
+fun main(arguments: Array<String>)  = Application.subcommands(
+    CommandRun,
+    CommandBenchmark,
+    CommandVerify,
+    CommandTest
+).main(arguments)

@@ -48,7 +48,7 @@ kotlin {
 }
 
 application {
-    mainClass = "com.memphis.aoc.MainKt"
+    mainClass = "com.memphis.aoc.ApplicationKt"
 }
 
 tasks.shadowJar {

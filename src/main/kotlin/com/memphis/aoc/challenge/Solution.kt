@@ -63,11 +63,12 @@ abstract class Solution<InputClass: Any>(
         return Benchmark(p50, p95, p99, sink)
     }
 
-    fun getResult(raw: String = getRawInput()) : TimedValue<Any?> {
+    fun getResult(raw: String = getRawInput()) : Result {
         val input = getProcessedInput(raw)
-        return measureTimedValue {
+        val (value, duration) = measureTimedValue {
             getSolution(input)
         }
+        return Result(value, duration)
     }
 
     fun getVerification(
