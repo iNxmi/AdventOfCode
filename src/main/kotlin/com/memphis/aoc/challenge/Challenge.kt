@@ -1,26 +1,29 @@
 package com.memphis.aoc.challenge
 
-import io.github.oshai.kotlinlogging.KLogger
-import io.github.oshai.kotlinlogging.KotlinLogging
-import kotlin.time.TimedValue
-import kotlin.time.measureTimedValue
-
-abstract class Challenge<InputClass : Any>(
-    val year: Int,
-    val challenge: Int,
-    val id: String = ("%04d_%02d").format(year, challenge)
-) {
-
-    protected val log = KotlinLogging.logger(id)
-
-    abstract fun getProcessedInput(raw: String): InputClass
-
-    private val logA = KotlinLogging.logger("${id}_A")
-    fun getSolutionA(input: InputClass) =  getSolutionA(logA, input)
-    protected abstract fun getSolutionA(log: KLogger, input: InputClass): Any?
-
-    private val logB = KotlinLogging.logger("${id}_B")
-    fun getSolutionB(input: InputClass) =  getSolutionB(logB, input)
-    protected abstract fun getSolutionB(log: KLogger, input: InputClass): Any?
-
+enum class Challenge(val value: Int) {
+    CHALLENGE_01(1),
+    CHALLENGE_02(2),
+    CHALLENGE_03(3),
+    CHALLENGE_04(4),
+    CHALLENGE_05(5),
+    CHALLENGE_06(6),
+    CHALLENGE_07(7),
+    CHALLENGE_08(8),
+    CHALLENGE_09(9),
+    CHALLENGE_10(10),
+    CHALLENGE_11(11),
+    CHALLENGE_12(12),
+    CHALLENGE_13(13),
+    CHALLENGE_14(14),
+    CHALLENGE_15(15),
+    CHALLENGE_16(16),
+    CHALLENGE_17(17),
+    CHALLENGE_18(18),
+    CHALLENGE_19(19),
+    CHALLENGE_20(20),
+    CHALLENGE_21(21),
+    CHALLENGE_22(22),
+    CHALLENGE_23(23),
+    CHALLENGE_24(24),
+    CHALLENGE_25(25),
 }
