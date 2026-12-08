@@ -70,7 +70,6 @@ abstract class Y2026C06(part: Part) : Solution<Map<Int, Collection<Int>>>(YEAR_2
         val inside = connections.filter{ it.value.size == 4 }.keys.toMutableSet()
 
         val queue = ArrayDeque<Vector2i>()
-//        val lights = mutableMapOf<Vector2i, Int>()
 
         val position = Vector2i(0, 0)
         matrix[position.x, position.y] = corners.first()
@@ -106,9 +105,11 @@ abstract class Y2026C06(part: Part) : Solution<Map<Int, Collection<Int>>>(YEAR_2
 
                 if(matrix[neighborPosition.x, neighborPosition.y] != 0) {
                     neighborLights.add(matrix[neighborPosition.x, neighborPosition.y])
-                } else if(!queue.contains(neighborPosition)) {
-                    queue.add(neighborPosition)
+                    continue
                 }
+
+                if(!queue.contains(neighborPosition))
+                    queue.add(neighborPosition)
             }
 
             val possible = con.filter{ connections[it]!!.containsAll(neighborLights) }

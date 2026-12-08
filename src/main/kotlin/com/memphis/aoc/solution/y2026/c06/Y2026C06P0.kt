@@ -2,7 +2,6 @@ package com.memphis.aoc.solution.y2026.c06
 
 import com.memphis.aoc.challenge.Part.PART_0
 import org.jetbrains.kotlinx.multik.ndarray.data.get
-import org.joml.Vector2i
 import kotlin.math.sqrt
 
 object Y2026C06P0 : Y2026C06(PART_0) {
