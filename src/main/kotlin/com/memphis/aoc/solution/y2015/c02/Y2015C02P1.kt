@@ -6,6 +6,7 @@ import org.joml.Vector3i
 object Y2015C02P1 : Y2015C02() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: List<Vector3i>) = input.sumOf { dimension ->
         val length = dimension.x

@@ -65,8 +65,8 @@ object CommandExport : Command("export") {
 
             val string = if (verification.status == Status.FAILED) {
                 "red"
-//            } else if (verification.status == Status.SOLVED && verification.result.part.bonus == null) {
-//                "yellow"
+            } else if (verification.status == Status.SOLVED && solution.bonus == null) {
+                "yellow"
             } else if (verification.status == Status.SOLVED) {
                 "green"
             } else continue

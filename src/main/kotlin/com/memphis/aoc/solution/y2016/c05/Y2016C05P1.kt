@@ -6,6 +6,7 @@ import java.security.MessageDigest
 object Y2016C05P1 : Y2016C05() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: String): Any {
         val password = mutableMapOf<Int, String>()

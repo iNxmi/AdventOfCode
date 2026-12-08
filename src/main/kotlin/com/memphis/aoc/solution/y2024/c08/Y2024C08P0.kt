@@ -6,6 +6,7 @@ import org.joml.Vector2i
 object Y2024C08P0 : Y2024C08() {
 
     override val part = PART_0
+    override val bonus = 5.0
 
     override fun getSolution(input: Input): Any {
         val antinodes = mutableSetOf<Vector2i>()

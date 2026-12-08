@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2023C04P1 : Y2023C04() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: List<Card>): Any {
         val cards = input.associate { it.id to 1 }.toMutableMap()

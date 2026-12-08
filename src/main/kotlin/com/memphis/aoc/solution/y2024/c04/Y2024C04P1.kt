@@ -6,6 +6,7 @@ import org.joml.Vector2i
 object Y2024C04P1 : Y2024C04() {
 
     override val part = PART_1
+    override val bonus = 7.0
 
     private fun findStringX(string: String, position: Vector2i, list: List<CharArray>): Boolean {
         var count = 0

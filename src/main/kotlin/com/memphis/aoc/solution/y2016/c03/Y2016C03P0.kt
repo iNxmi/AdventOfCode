@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_0
 object Y2016C03P0 : Y2016C03() {
 
     override val part = PART_0
+    override val bonus = 5.0
 
     override fun getSolution(input: List<Int>): Any {
         var count = 0

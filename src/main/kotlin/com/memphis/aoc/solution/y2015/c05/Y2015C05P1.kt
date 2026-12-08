@@ -5,8 +5,9 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2015C05P1 : Y2015C05() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
-    private fun containsTwoLetterPair(string: String): Boolean {
+        private fun containsTwoLetterPair(string: String): Boolean {
         for (x in 1..<string.length) {
             val x0 = x - 1
             val sequenceA = string.subSequence(x0..x)

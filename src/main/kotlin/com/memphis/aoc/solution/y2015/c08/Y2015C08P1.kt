@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2015C08P1 : Y2015C08() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     private fun unescape(string: String): String {
         var result = string

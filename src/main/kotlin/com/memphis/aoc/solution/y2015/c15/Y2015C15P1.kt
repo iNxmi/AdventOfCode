@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2015C15P1 : Y2015C15() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: Set<Ingredient>): Int {
         var recipe = Recipe(mapOf())

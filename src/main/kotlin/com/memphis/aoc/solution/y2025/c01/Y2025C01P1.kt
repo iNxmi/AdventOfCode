@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2025C01P1 : Y2025C01() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: List<Rotation>): Int {
         var position = DIAL_START

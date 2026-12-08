@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2024C03P1 : Y2024C03() {
 
     override val part = PART_1
+    override val bonus = 7.0
 
     override fun getSolution(input: String): Any {
         val regex = ("mul\\(\\d+,\\d+\\)|do\\(\\)|don't\\(\\)").toRegex()

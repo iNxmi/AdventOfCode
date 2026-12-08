@@ -6,6 +6,7 @@ import com.memphis.aoc.extension.permutations
 object Y2015C13P0 : Y2015C13() {
 
     override val part = PART_0
+    override val bonus = 5.0
 
     override fun getSolution(input: Input): Any {
         val permutations = input.people.toList().permutations()

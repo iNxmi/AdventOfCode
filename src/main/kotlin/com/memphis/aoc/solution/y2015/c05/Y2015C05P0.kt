@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_0
 object Y2015C05P0 : Y2015C05() {
 
     override val part = PART_0
+    override val bonus = 5.0
 
     private val vowels = setOf('a', 'e', 'i', 'o', 'u')
     private fun containsThreeVowels(string: String) = vowels.sumOf { vowel -> string.count { it == vowel } } >= 3

@@ -6,6 +6,7 @@ import kotlin.math.max
 object Y2025C05P1 : Y2025C05() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     private fun merge(ranges: Set<LongRange>): Set<LongRange> {
         val sorted = ranges.sortedBy { it.first }

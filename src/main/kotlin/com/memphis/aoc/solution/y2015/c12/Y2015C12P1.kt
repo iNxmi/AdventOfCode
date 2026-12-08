@@ -6,6 +6,7 @@ import kotlinx.serialization.json.*
 object Y2015C12P1 : Y2015C12() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     private fun filterArray(json: JsonArray, predicate: String): JsonArray = buildJsonArray {
         json.forEach { value ->

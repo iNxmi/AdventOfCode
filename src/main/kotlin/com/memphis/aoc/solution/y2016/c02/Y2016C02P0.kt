@@ -7,6 +7,7 @@ import org.joml.Vector2i
 object Y2016C02P0 : Y2016C02() {
 
     override val part = PART_0
+    override val bonus = 5.0
 
     override fun getSolution(input: List<List<Direction>>): Any {
         val keypad = mapOf(

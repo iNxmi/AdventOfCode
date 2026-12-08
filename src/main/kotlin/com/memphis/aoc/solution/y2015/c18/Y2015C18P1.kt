@@ -6,6 +6,7 @@ import org.joml.Vector2i
 object Y2015C18P1 : Y2015C18() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     private fun simulateB(world: World, iterations: Int): Int {
         val cells = world.cells.toMutableSet()

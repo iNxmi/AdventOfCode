@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2024C02P1 : Y2024C02() {
 
     override val part = PART_1
+    override val bonus = 7.0
 
     override fun getSolution(input: List<String>): Any {
         val valid = mutableSetOf<List<Int>>()

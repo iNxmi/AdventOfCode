@@ -6,6 +6,7 @@ import kotlin.math.pow
 object Y2023C04P0 : Y2023C04() {
 
     override val part = PART_0
+    override val bonus = 2.0
 
     override fun getSolution(input: List<Card>) = input.sumOf { card ->
         val count = card.getMatchingCount()

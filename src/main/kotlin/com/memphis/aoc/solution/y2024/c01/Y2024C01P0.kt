@@ -6,6 +6,7 @@ import kotlin.math.abs
 object Y2024C01P0 : Y2024C01() {
 
     override val part = PART_0
+    override val bonus = 3.0
 
     override fun getSolution(input: Input): Any {
         val distances = mutableListOf<Int>()

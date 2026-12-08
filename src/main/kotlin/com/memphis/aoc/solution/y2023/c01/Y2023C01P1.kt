@@ -6,6 +6,7 @@ import java.util.*
 object Y2023C01P1 : Y2023C01() {
 
     override val part = PART_1
+    override val bonus = 3.0
 
     private fun digitToWord(digit: Int): String {
         val array = arrayOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")

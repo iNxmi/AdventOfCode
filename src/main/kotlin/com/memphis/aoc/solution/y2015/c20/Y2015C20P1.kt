@@ -7,6 +7,7 @@ import com.memphis.aoc.extension.divisors
 object Y2015C20P1 : Y2015C20() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: Int): Any {
         for (house in 1..input) {

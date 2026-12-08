@@ -8,6 +8,7 @@ import kotlin.math.absoluteValue
 object Y2016C02P1 : Y2016C02() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: List<List<Direction>>): Any {
         val keypad = mapOf(

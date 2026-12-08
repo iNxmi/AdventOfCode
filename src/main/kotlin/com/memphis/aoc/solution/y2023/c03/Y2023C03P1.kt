@@ -6,6 +6,7 @@ import org.joml.Vector2i
 object Y2023C03P1 : Y2023C03() {
 
     override val part = PART_1
+    override val bonus = 3.0
 
     override fun getSolution(input: Input): Any {
         val map = mutableMapOf<Vector2i, MutableList<Int>>()

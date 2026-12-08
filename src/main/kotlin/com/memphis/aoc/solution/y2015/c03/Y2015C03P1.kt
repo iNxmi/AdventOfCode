@@ -7,6 +7,7 @@ import org.joml.Vector2i
 object Y2015C03P1 : Y2015C03() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: List<Direction>): Any {
         val santa = Vector2i()

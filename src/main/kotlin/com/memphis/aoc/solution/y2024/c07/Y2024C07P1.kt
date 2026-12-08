@@ -6,6 +6,7 @@ import kotlin.math.pow
 object Y2024C07P1 : Y2024C07() {
 
     override val part = PART_1
+    override val bonus = 7.0
 
     private fun convertIntToBase(i: Int, base: Int): String {
         val chars: CharArray = ("012").toCharArray()

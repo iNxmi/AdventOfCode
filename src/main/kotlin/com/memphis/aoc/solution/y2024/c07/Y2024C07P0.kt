@@ -6,6 +6,7 @@ import kotlin.math.pow
 object Y2024C07P0 : Y2024C07() {
 
     override val part = PART_0
+    override val bonus = 3.0
 
     override fun getSolution(input: List<Equation>): Any {
         //0 = +

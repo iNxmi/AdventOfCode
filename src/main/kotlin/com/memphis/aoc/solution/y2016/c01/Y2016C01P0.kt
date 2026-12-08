@@ -8,6 +8,7 @@ import kotlin.math.absoluteValue
 object Y2016C01P0 : Y2016C01() {
 
     override val part = PART_0
+    override val bonus = 5.0
 
     override fun getSolution(input: List<Move>): Any {
         val position = Vector2i()

@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2016C06P1 : Y2016C06() {
 
     override val part = PART_1
+    override val bonus = 10.0
 
     override fun getSolution(input: List<String>): Any {
         val length = input[0].length

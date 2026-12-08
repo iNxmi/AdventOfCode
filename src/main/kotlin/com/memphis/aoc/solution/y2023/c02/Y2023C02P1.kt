@@ -5,6 +5,7 @@ import com.memphis.aoc.challenge.Part.PART_1
 object Y2023C02P1 : Y2023C02() {
 
     override val part = PART_1
+    override val bonus = 3.0
 
     override fun getSolution(input: Map<Int, List<Draw>>): Any {
         val minimal = input.map { (_, game) ->
