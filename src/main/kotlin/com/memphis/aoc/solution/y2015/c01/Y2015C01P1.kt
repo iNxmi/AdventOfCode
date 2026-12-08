@@ -4,7 +4,9 @@ import com.memphis.aoc.challenge.Part.PART_1
 import com.memphis.aoc.exception.AOCException
 import com.memphis.aoc.exception.AOCExceptionNoSolutionFound
 
-object Y2015C01P1 : Y2015C01(PART_1) {
+object Y2015C01P1 : Y2015C01() {
+
+    override val part = PART_1
 
     override fun getSolution(input: String): Any {
         var floor = 0

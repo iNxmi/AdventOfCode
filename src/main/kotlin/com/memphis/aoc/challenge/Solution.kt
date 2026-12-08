@@ -1,23 +1,24 @@
 package com.memphis.aoc.challenge
 
-import com.memphis.aoc.exception.AOCException
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
 import java.nio.file.Files
 import java.nio.file.Paths
 import kotlin.time.Duration
-import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
 
-abstract class Solution<InputClass: Any>(
-    val year: Year,
-    val challenge: Challenge,
-    val part: Part
-) {
+abstract class Solution<InputClass: Any> {
+
+    abstract val year: Year
+    abstract val challenge: Challenge
+    abstract val part: Part
 
     val id: String = ("%04d_%02d_%01d").format(year.value, challenge.value, part.value)
+
     protected val log = KotlinLogging.logger(id)
+
+    open val bonus: Double? = null
+    open val comment: String? = null
 
     fun getRawInput() = Remote.getInput(year.value, challenge.value)
     abstract fun getProcessedInput(raw: String): InputClass
