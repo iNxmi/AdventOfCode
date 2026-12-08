@@ -21,8 +21,9 @@ dependencies {
     implementation("io.github.oshai:kotlin-logging-jvm:7.0.3")
     implementation("ch.qos.logback:logback-classic:1.5.18")
 
-    // JOML
+    // Math
     implementation("org.joml:joml:1.10.8")
+    implementation("org.jetbrains.kotlinx:multik-default:0.3.1")
 
     // dotenv
     implementation("io.github.cdimascio:dotenv-kotlin:6.4.1")

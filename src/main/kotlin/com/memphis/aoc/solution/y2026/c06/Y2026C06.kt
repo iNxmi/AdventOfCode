@@ -4,11 +4,22 @@ import com.memphis.aoc.challenge.Challenge.CHALLENGE_06
 import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2026
+import org.jetbrains.kotlinx.multik.api.Multik
+import org.jetbrains.kotlinx.multik.api.zeros
+import org.jetbrains.kotlinx.multik.ndarray.data.D2Array
+import org.jetbrains.kotlinx.multik.ndarray.data.get
+import org.jetbrains.kotlinx.multik.ndarray.data.set
 import org.joml.Vector2i
 import org.joml.plus
 import kotlin.math.sqrt
 
 abstract class Y2026C06(part: Part) : Solution<Map<Int, Collection<Int>>>(YEAR_2026, CHALLENGE_06, part) {
+
+    private val regex = Regex("""\d+""")
+    override fun getProcessedInput(raw: String) = raw.trim().lineSequence().associate { line ->
+        val numbers = regex.findAll(line).map { it.value.toInt() }.toList()
+        numbers.first() to numbers.subList(1, numbers.size)
+    }
 
     protected fun getConnections(input: Map<Int, Collection<Int>>): Map<Int, Collection<Int>> {
         val connections = mutableMapOf<Int, MutableList<Int>>()
@@ -50,18 +61,19 @@ abstract class Y2026C06(part: Part) : Solution<Map<Int, Collection<Int>>>(YEAR_2
         return Aggregate.SIDE
     }
 
-    protected fun getGrid(connections: Map<Int, Collection<Int>>): Map<Vector2i, Int> {
+    protected fun getGrid(connections: Map<Int, Collection<Int>>): D2Array<Int> {
         val size = sqrt(connections.keys.size.toDouble()).toInt()
+        val matrix = Multik.zeros<Int>(size, size)
 
-        val corners = connections.filter{ it.value.size == 2 }.keys
-        val sides = connections.filter{ it.value.size == 3 }.keys
-        val inside = connections.filter{ it.value.size == 4 }.keys
+        val corners = connections.filter{ it.value.size == 2 }.keys.toMutableSet()
+        val sides = connections.filter{ it.value.size == 3 }.keys.toMutableSet()
+        val inside = connections.filter{ it.value.size == 4 }.keys.toMutableSet()
 
         val queue = ArrayDeque<Vector2i>()
-        val lights = mutableMapOf<Vector2i, Int>()
+//        val lights = mutableMapOf<Vector2i, Int>()
 
         val position = Vector2i(0, 0)
-        lights[position] = corners.first()
+        matrix[position.x, position.y] = corners.first()
         for(offset in offsets) {
             val neighbor = position + offset
 
@@ -78,6 +90,12 @@ abstract class Y2026C06(part: Part) : Solution<Map<Int, Collection<Int>>>(YEAR_2
 
             val neighborLights = mutableSetOf<Int>()
 
+            val con = when(getAggregate(size, position)) {
+                Aggregate.CORNER -> corners
+                Aggregate.SIDE -> sides
+                Aggregate.INSIDE -> inside
+            }
+
             for(offset in offsets) {
                 val neighborPosition = position + offset
 
@@ -86,32 +104,20 @@ abstract class Y2026C06(part: Part) : Solution<Map<Int, Collection<Int>>>(YEAR_2
                 if(neighborPosition.y < 0 || neighborPosition.y >= size)
                     continue
 
-                if(lights.containsKey(neighborPosition)) {
-                    neighborLights.add(lights[neighborPosition]!!)
-                } else {
-                    if(!queue.contains(neighborPosition) && !lights.keys.contains(neighborPosition))
-                        queue.add(neighborPosition)
+                if(matrix[neighborPosition.x, neighborPosition.y] != 0) {
+                    neighborLights.add(matrix[neighborPosition.x, neighborPosition.y])
+                } else if(!queue.contains(neighborPosition)) {
+                    queue.add(neighborPosition)
                 }
             }
 
-            val con = when(getAggregate(size, position)) {
-                Aggregate.CORNER -> corners
-                Aggregate.SIDE -> sides
-                Aggregate.INSIDE -> inside
-            }
-
-            val possible = con.filter{it !in lights.values}.filter{ connections[it]!!.containsAll(neighborLights) }
+            val possible = con.filter{ connections[it]!!.containsAll(neighborLights) }
             val light = possible.first()
-            lights[position] = light
+            matrix[position.x, position.y] = light
+            con.remove(light)
         }
 
-        return lights
-    }
-
-    private val regex = Regex("""\d+""")
-    override fun getProcessedInput(raw: String) = raw.trim().lineSequence().associate { line ->
-        val numbers = regex.findAll(line).map { it.value.toInt() }.toList()
-        numbers.first() to numbers.subList(1, numbers.size)
+        return matrix
     }
 
 }
