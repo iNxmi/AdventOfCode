@@ -4,7 +4,9 @@ import com.memphis.aoc.challenge.Part.PART_0
 import com.memphis.aoc.solution.common.Direction
 import org.joml.Vector2i
 
-object Y2016C02P0 : Y2016C02(PART_0) {
+object Y2016C02P0 : Y2016C02() {
+
+    override val part = PART_0
 
     override fun getSolution(input: List<List<Direction>>): Any {
         val keypad = mapOf(

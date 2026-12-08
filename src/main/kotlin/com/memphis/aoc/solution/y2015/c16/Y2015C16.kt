@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2015.c16
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_16
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 
-abstract class Y2015C16(part: Part) : Solution<Set<Y2015C16.Aunt>>(YEAR_2015, CHALLENGE_16, part) {
+abstract class Y2015C16 : Solution<Set<Y2015C16.Aunt>>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_16
 
     data class Aunt(
         val id: Int,

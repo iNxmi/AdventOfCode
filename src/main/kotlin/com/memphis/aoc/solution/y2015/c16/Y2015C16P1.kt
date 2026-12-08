@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2015.c16
 
 import com.memphis.aoc.challenge.Part.PART_1
 
-object Y2015C16P1 : Y2015C16(PART_1) {
+object Y2015C16P1 : Y2015C16() {
+
+    override val part = PART_1
 
     override fun getSolution(input: Set<Aunt>): Any {
         val aunts = input.asSequence()

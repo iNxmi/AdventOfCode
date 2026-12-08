@@ -13,9 +13,13 @@ abstract class Solution<InputClass: Any> {
     abstract val challenge: Challenge
     abstract val part: Part
 
-    val id: String = ("%04d_%02d_%01d").format(year.value, challenge.value, part.value)
+    val id: String by lazy {
+        ("%04d_%02d_%01d").format(year.value, challenge.value, part.value)
+    }
 
-    protected val log = KotlinLogging.logger(id)
+    protected val log by lazy {
+        KotlinLogging.logger(id)
+    }
 
     open val bonus: Double? = null
     open val comment: String? = null

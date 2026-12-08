@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2015.c18
 import com.memphis.aoc.challenge.Part.PART_1
 import org.joml.Vector2i
 
-object Y2015C18P1 : Y2015C18(PART_1) {
+object Y2015C18P1 : Y2015C18() {
+
+    override val part = PART_1
 
     private fun simulateB(world: World, iterations: Int): Int {
         val cells = world.cells.toMutableSet()

@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2023.c01
 import com.memphis.aoc.challenge.Part.PART_1
 import java.util.*
 
-object Y2023C01P1 : Y2023C01(PART_1) {
+object Y2023C01P1 : Y2023C01() {
+
+    override val part = PART_1
 
     private fun digitToWord(digit: Int): String {
         val array = arrayOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")

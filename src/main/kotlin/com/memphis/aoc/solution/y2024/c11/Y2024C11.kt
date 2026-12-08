@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2024.c11
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_11
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2024
 
-abstract class Y2024C11(part: Part) : Solution<Map<Long, Long>>(YEAR_2024, CHALLENGE_11, part) {
+abstract class Y2024C11 : Solution<Map<Long, Long>>() {
+
+    override val year = YEAR_2024
+    override val challenge = CHALLENGE_11
 
     override fun getProcessedInput(raw: String): Map<Long, Long> {
         val map = mutableMapOf<Long, Long>()

@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2024.c03
 
 import com.memphis.aoc.challenge.Part.PART_0
 
-object Y2024C03P0 : Y2024C03(PART_0) {
+object Y2024C03P0 : Y2024C03() {
+
+    override val part = PART_0
 
     // needs cleanup
     override fun getSolution(input: String): Any {

@@ -1,13 +1,15 @@
 package com.memphis.aoc.solution.y2015.c06
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_06
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 import com.memphis.aoc.exception.AOCException
 import org.joml.Vector2i
 
-abstract class Y2015C06(part: Part) : Solution<List<Y2015C06.Operation>>(YEAR_2015, CHALLENGE_06, part) {
+abstract class Y2015C06 : Solution<List<Y2015C06.Operation>>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_06
 
     enum class Type { ON, TOGGLE, OFF }
     data class Operation(val type: Type, val start: Vector2i, val end: Vector2i)

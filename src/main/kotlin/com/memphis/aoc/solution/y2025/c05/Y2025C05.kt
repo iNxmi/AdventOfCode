@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2025.c05
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_05
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2025
 
-abstract class Y2025C05(part: Part) : Solution<Y2025C05.Database>(YEAR_2025, CHALLENGE_05, part) {
+abstract class Y2025C05 : Solution<Y2025C05.Database>() {
+
+    override val year = YEAR_2025
+    override val challenge = CHALLENGE_05
 
     data class Database(
         val ranges: Set<LongRange>,

@@ -4,7 +4,9 @@ import com.memphis.aoc.challenge.Part.PART_1
 import com.memphis.aoc.solution.common.ASCIILetter
 import org.joml.Vector2i
 
-object Y2016C08P1 : Y2016C08(PART_1) {
+object Y2016C08P1 : Y2016C08() {
+
+    override val part = PART_1
 
     override fun getSolution(input: List<Instruction>): Any {
         val display = mutableSetOf<Vector2i>()

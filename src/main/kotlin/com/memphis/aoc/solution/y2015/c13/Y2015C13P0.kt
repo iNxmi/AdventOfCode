@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2015.c13
 import com.memphis.aoc.challenge.Part.PART_0
 import com.memphis.aoc.extension.permutations
 
-object Y2015C13P0 : Y2015C13(PART_0) {
+object Y2015C13P0 : Y2015C13() {
+
+    override val part = PART_0
 
     override fun getSolution(input: Input): Any {
         val permutations = input.people.toList().permutations()

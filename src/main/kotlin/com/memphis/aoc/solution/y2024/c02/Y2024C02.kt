@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2024.c02
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_02
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2024
 import kotlin.math.abs
 
-abstract class Y2024C02(part: Part) : Solution<List<String>>(YEAR_2024, CHALLENGE_02, part) {
+abstract class Y2024C02 : Solution<List<String>>() {
+
+    override val year = YEAR_2024
+    override val challenge = CHALLENGE_02
 
     override fun getProcessedInput(raw: String) = raw.lines()
 

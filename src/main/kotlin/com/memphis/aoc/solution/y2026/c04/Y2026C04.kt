@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2026.c04
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_04
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2026
 import com.memphis.aoc.exception.AOCException
 
-abstract class Y2026C04(part: Part) : Solution<List<List<Y2026C04.Color>>>(YEAR_2026, CHALLENGE_04, part) {
+abstract class Y2026C04 : Solution<List<List<Y2026C04.Color>>>() {
+
+    override val year = YEAR_2026
+    override val challenge = CHALLENGE_04
 
     enum class Color {
         RED,

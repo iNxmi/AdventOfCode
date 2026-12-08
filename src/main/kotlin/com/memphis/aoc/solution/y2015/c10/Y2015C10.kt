@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2015.c10
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_10
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 
-abstract class Y2015C10(part: Part) : Solution<String>(YEAR_2015, CHALLENGE_10, part) {
+abstract class Y2015C10 : Solution<String>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_10
 
     override fun getProcessedInput(raw: String): String = raw
 

@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2025.c04
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_04
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2025
 import org.joml.Vector2i
 
-abstract class Y2025C04(part: Part) : Solution<Set<Vector2i>>(YEAR_2025, CHALLENGE_04, part) {
+abstract class Y2025C04 : Solution<Set<Vector2i>>() {
+
+    override val year = YEAR_2025
+    override val challenge = CHALLENGE_04
 
     companion object {
         private const val MAX_ADJACENT_ROLLS = 4

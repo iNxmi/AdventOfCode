@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2015.c08
 
 import com.memphis.aoc.challenge.Part.PART_1
 
-object Y2015C08P1 : Y2015C08(PART_1) {
+object Y2015C08P1 : Y2015C08() {
+
+    override val part = PART_1
 
     private fun unescape(string: String): String {
         var result = string

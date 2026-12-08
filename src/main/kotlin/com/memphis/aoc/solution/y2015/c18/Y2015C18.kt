@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2015.c18
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_18
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 import org.joml.Vector2i
 
-abstract class Y2015C18(part: Part) : Solution<Y2015C18.World>(YEAR_2015, CHALLENGE_18, part) {
+abstract class Y2015C18 : Solution<Y2015C18.World>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_18
 
     data class World(
         val size: Vector2i,

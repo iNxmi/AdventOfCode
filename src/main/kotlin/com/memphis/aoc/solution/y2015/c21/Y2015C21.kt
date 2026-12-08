@@ -1,13 +1,15 @@
 package com.memphis.aoc.solution.y2015.c21
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_21
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 import com.memphis.aoc.extension.combinations
 import kotlin.math.max
 
-abstract class Y2015C21(part: Part) : Solution<Y2015C21.Entity>(YEAR_2015, CHALLENGE_21, part) {
+abstract class Y2015C21 : Solution<Y2015C21.Entity>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_21
 
     data class Entity(var health: Int, val damage: Int, val armor: Int) {
         constructor(entity: Entity) : this(entity.health, entity.damage, entity.armor)

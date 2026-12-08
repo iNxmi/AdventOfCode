@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2015.c17
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_17
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 import com.memphis.aoc.extension.combinations
 
-abstract class Y2015C17(part: Part) : Solution<List<Int>>(YEAR_2015, CHALLENGE_17, part) {
+abstract class Y2015C17 : Solution<List<Int>>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_17
 
     override fun getProcessedInput(raw: String) = raw.lines().map { it.toInt() }
 

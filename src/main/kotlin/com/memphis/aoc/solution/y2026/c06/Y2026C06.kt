@@ -1,7 +1,6 @@
 package com.memphis.aoc.solution.y2026.c06
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_06
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2026
 import org.jetbrains.kotlinx.multik.api.Multik
@@ -13,7 +12,10 @@ import org.joml.Vector2i
 import org.joml.plus
 import kotlin.math.sqrt
 
-abstract class Y2026C06(part: Part) : Solution<Map<Int, Collection<Int>>>(YEAR_2026, CHALLENGE_06, part) {
+abstract class Y2026C06 : Solution<Map<Int, Collection<Int>>>() {
+
+    override val year = YEAR_2026
+    override val challenge = CHALLENGE_06
 
     private val regex = Regex("""\d+""")
     override fun getProcessedInput(raw: String) = raw.trim().lineSequence().associate { line ->

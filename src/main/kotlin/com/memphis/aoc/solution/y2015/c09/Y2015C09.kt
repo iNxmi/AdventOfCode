@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2015.c09
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_09
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 import com.memphis.aoc.extension.permutations
 
-abstract class Y2015C09(part: Part) : Solution<Y2015C09.Input>(YEAR_2015, CHALLENGE_09, part) {
+abstract class Y2015C09 : Solution<Y2015C09.Input>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_09
 
     data class Node(val name: String)
     data class Input(val nodes: Set<Node>, val connections: Map<Pair<Node, Node>, Int>)

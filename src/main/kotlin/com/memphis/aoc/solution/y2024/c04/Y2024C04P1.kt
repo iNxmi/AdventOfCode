@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2024.c04
 import com.memphis.aoc.challenge.Part.PART_1
 import org.joml.Vector2i
 
-object Y2024C04P1 : Y2024C04(PART_1) {
+object Y2024C04P1 : Y2024C04() {
+
+    override val part = PART_1
 
     private fun findStringX(string: String, position: Vector2i, list: List<CharArray>): Boolean {
         var count = 0

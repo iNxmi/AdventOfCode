@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2025.c01
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_01
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2025
 
-abstract class Y2025C01(part: Part) : Solution<List<Y2025C01.Rotation>>(YEAR_2025, CHALLENGE_01, part) {
+abstract class Y2025C01 : Solution<List<Y2025C01.Rotation>>() {
+
+    override val year = YEAR_2025
+    override val challenge = CHALLENGE_01
 
     companion object {
         const val DIAL_START = 50

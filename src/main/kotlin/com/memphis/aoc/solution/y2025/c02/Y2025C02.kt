@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2025.c02
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_02
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2025
 
-abstract class Y2025C02(part: Part) : Solution<Set<LongRange>>(YEAR_2025, CHALLENGE_02, part) {
+abstract class Y2025C02 : Solution<Set<LongRange>>() {
+
+    override val year = YEAR_2025
+    override val challenge = CHALLENGE_02
 
     override fun getProcessedInput(raw: String) = raw.split(",").map { range ->
         val split = range.split("-")

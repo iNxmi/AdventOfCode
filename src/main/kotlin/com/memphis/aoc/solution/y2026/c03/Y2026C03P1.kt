@@ -4,7 +4,9 @@ import com.memphis.aoc.challenge.Part.PART_1
 import org.joml.Vector2i
 import org.joml.minus
 
-object Y2026C03P1 : Y2026C03(PART_1) {
+object Y2026C03P1 : Y2026C03() {
+
+    override val part = PART_1
 
     override fun getSolution(input: Map): Int {
         var result = 0

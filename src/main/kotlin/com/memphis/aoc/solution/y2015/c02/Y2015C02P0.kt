@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2015.c02
 import com.memphis.aoc.challenge.Part.PART_0
 import org.joml.Vector3i
 
-object Y2015C02P0 : Y2015C02(PART_0) {
+object Y2015C02P0 : Y2015C02() {
+
+    override val part = PART_0
 
     override fun getSolution(input: List<Vector3i>) = input.sumOf { dimension ->
         val length = dimension.x

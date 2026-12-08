@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2015.c12
 import com.memphis.aoc.challenge.Part.PART_1
 import kotlinx.serialization.json.*
 
-object Y2015C12P1 : Y2015C12(PART_1) {
+object Y2015C12P1 : Y2015C12() {
+
+    override val part = PART_1
 
     private fun filterArray(json: JsonArray, predicate: String): JsonArray = buildJsonArray {
         json.forEach { value ->

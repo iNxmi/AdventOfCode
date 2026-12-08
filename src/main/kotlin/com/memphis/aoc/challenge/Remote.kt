@@ -100,7 +100,7 @@ object Remote {
         return string
     }
 
-    val REGEX_SOLUTIONS = Regex("""<p>Your puzzle answer was <code>(\d+)</code>.</p>""")
+    val REGEX_SOLUTIONS = Regex("""<p>Your puzzle answer was <code>(.+)</code>\.</p>""")
     private fun fetchSolutions(year: Int, challenge: Int): Pair<String?, String?> {
         val url = "https://adventofcode.com/$year/day/$challenge"
         log.info { ("Fetching %04d_%02d Solutions (%s)").format(year, challenge, url) }

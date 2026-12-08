@@ -1,7 +1,6 @@
 package com.memphis.aoc.solution.y2015.c15
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_15
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 
@@ -10,7 +9,10 @@ import com.memphis.aoc.challenge.Year.YEAR_2015
     TODO i am not very satisfied with the current solution so i want to rewrite it more universally
  */
 
-abstract class Y2015C15(part: Part) : Solution<Set<Y2015C15.Ingredient>>(YEAR_2015, CHALLENGE_15, part) {
+abstract class Y2015C15 : Solution<Set<Y2015C15.Ingredient>>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_15
 
     data class Recipe(val ingredients: Map<Ingredient, Int>) {
         fun score(): Int {

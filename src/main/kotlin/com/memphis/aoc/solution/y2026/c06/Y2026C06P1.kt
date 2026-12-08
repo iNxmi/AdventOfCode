@@ -7,7 +7,9 @@ import org.jetbrains.kotlinx.multik.ndarray.data.set
 import org.jetbrains.kotlinx.multik.ndarray.operations.forEachMultiIndexed
 import org.joml.Vector2i
 
-object Y2026C06P1 : Y2026C06(PART_1) {
+object Y2026C06P1 : Y2026C06() {
+
+    override val part = PART_1
 
     private val TARGET_1 = Vector2i(47, 30)
     private val TARGET_2 = Vector2i(29, 59)

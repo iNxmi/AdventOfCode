@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2015.c05
 
 import com.memphis.aoc.challenge.Part.PART_1
 
-object Y2015C05P1 : Y2015C05(PART_1) {
+object Y2015C05P1 : Y2015C05() {
+
+    override val part = PART_1
 
     private fun containsTwoLetterPair(string: String): Boolean {
         for (x in 1..<string.length) {

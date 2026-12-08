@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2026.c03
 import com.memphis.aoc.challenge.Part.PART_0
 import org.joml.Vector2i
 
-object Y2026C03P0 : Y2026C03(PART_0) {
+object Y2026C03P0 : Y2026C03() {
+
+    override val part = PART_0
 
     override fun getSolution(input: Map): Int {
         val horizontal = mutableMapOf<Int, MutableSet<Int>>()

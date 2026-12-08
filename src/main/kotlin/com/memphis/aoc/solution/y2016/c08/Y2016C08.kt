@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2016.c08
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_08
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2016
 import org.joml.Vector2i
 
-abstract class Y2016C08(part: Part) : Solution<List<Y2016C08.Instruction>>(YEAR_2016, CHALLENGE_08, part) {
+abstract class Y2016C08 : Solution<List<Y2016C08.Instruction>>() {
+
+    override val year = YEAR_2016
+    override val challenge = CHALLENGE_08
 
     companion object {
         val DISPLAY_SIZE = Vector2i(50, 6)

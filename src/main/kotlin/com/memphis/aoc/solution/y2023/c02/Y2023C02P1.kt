@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2023.c02
 
 import com.memphis.aoc.challenge.Part.PART_1
 
-object Y2023C02P1 : Y2023C02(PART_1) {
+object Y2023C02P1 : Y2023C02() {
+
+    override val part = PART_1
 
     override fun getSolution(input: Map<Int, List<Draw>>): Any {
         val minimal = input.map { (_, game) ->

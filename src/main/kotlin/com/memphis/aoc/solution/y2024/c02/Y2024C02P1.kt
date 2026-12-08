@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2024.c02
 
 import com.memphis.aoc.challenge.Part.PART_1
 
-object Y2024C02P1 : Y2024C02(PART_1) {
+object Y2024C02P1 : Y2024C02() {
+
+    override val part = PART_1
 
     override fun getSolution(input: List<String>): Any {
         val valid = mutableSetOf<List<Int>>()

@@ -4,7 +4,9 @@ import com.memphis.aoc.challenge.Part.PART_1
 import com.memphis.aoc.exception.AOCExceptionNoSolutionFound
 import com.memphis.aoc.extension.divisors
 
-object Y2015C20P1 : Y2015C20(PART_1) {
+object Y2015C20P1 : Y2015C20() {
+
+    override val part = PART_1
 
     override fun getSolution(input: Int): Any {
         for (house in 1..input) {

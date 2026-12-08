@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2024.c08
 import com.memphis.aoc.challenge.Part.PART_1
 import org.joml.Vector2i
 
-object Y2024C08P1 : Y2024C08(PART_1) {
+object Y2024C08P1 : Y2024C08() {
+
+    override val part = PART_1
 
     private fun getAntinodes(positionA: Vector2i, positionB: Vector2i, worldSize: Vector2i): Set<Vector2i> {
         val direction = Vector2i(positionB).sub(positionA)

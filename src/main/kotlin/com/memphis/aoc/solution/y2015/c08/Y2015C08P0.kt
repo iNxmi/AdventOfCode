@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2015.c08
 
 import com.memphis.aoc.challenge.Part.PART_0
 
-object Y2015C08P0 : Y2015C08(PART_0) {
+object Y2015C08P0 : Y2015C08() {
+
+    override val part = PART_0
 
     private fun escape(string: String): String {
         var result = string

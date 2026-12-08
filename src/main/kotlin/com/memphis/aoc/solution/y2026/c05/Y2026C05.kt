@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2026.c05
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_05
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2026
 import com.memphis.aoc.exception.AOCException
 
-abstract class Y2026C05(part: Part) : Solution<Set<Y2026C05.Instruction>>(YEAR_2026, CHALLENGE_05, part) {
+abstract class Y2026C05 : Solution<Set<Y2026C05.Instruction>>() {
+
+    override val year = YEAR_2026
+    override val challenge = CHALLENGE_05
 
     sealed class Instruction(val convert: (Int) -> Int) {
         data class Set(val number: Int) : Instruction({

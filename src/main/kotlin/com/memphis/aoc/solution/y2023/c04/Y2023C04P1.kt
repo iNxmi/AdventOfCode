@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2023.c04
 
 import com.memphis.aoc.challenge.Part.PART_1
 
-object Y2023C04P1 : Y2023C04(PART_1) {
+object Y2023C04P1 : Y2023C04() {
+
+    override val part = PART_1
 
     override fun getSolution(input: List<Card>): Any {
         val cards = input.associate { it.id to 1 }.toMutableMap()

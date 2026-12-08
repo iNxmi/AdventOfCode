@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2024.c08
 import com.memphis.aoc.challenge.Part.PART_0
 import org.joml.Vector2i
 
-object Y2024C08P0 : Y2024C08(PART_0) {
+object Y2024C08P0 : Y2024C08() {
+
+    override val part = PART_0
 
     override fun getSolution(input: Input): Any {
         val antinodes = mutableSetOf<Vector2i>()

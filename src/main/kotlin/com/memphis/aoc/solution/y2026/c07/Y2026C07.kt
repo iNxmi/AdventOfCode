@@ -1,13 +1,15 @@
 package com.memphis.aoc.solution.y2026.c07
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_07
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2026
 import org.joml.Vector2i
 import org.joml.plus
 
-abstract class Y2026C07(part: Part) : Solution<Collection<Y2026C07.Instruction>>(YEAR_2026, CHALLENGE_07, part) {
+abstract class Y2026C07 : Solution<Collection<Y2026C07.Instruction>>() {
+
+    override val year = YEAR_2026
+    override val challenge = CHALLENGE_07
 
     sealed class Instruction(
         val name: String,

@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2026.c07
 import com.memphis.aoc.challenge.Part.PART_0
 import org.joml.Vector2i
 
-object Y2026C07P0 : Y2026C07(PART_0) {
+object Y2026C07P0 : Y2026C07() {
+
+    override val part = PART_0
 
     override fun getSolution(input: Collection<Instruction>): String {
         val instructions = input.associateBy{ it.name }

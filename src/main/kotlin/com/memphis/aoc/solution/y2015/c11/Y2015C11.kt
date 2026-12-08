@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2015.c11
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_11
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2015
 
-abstract class Y2015C11(part: Part) : Solution<String>(YEAR_2015, CHALLENGE_11, part) {
+abstract class Y2015C11 : Solution<String>() {
+
+    override val year = YEAR_2015
+    override val challenge = CHALLENGE_11
 
     private val segments = mutableSetOf<String>()
     private val alphabet = "abcdefghijklmnopqrstuvwxyz"

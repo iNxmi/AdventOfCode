@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2016.c06
 
 import com.memphis.aoc.challenge.Part.PART_0
 
-object Y2016C06P0 : Y2016C06(PART_0) {
+object Y2016C06P0 : Y2016C06() {
+
+    override val part = PART_0
 
     override fun getSolution(input: List<String>): Any {
         val length = input[0].length

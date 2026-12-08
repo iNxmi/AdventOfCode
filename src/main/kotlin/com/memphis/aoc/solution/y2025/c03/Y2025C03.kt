@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2025.c03
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_03
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2025
 
-abstract class Y2025C03(part: Part) : Solution<Y2025C03.BankArray>(YEAR_2025, CHALLENGE_03, part) {
+abstract class Y2025C03 : Solution<Y2025C03.BankArray>() {
+
+    override val year = YEAR_2025
+    override val challenge = CHALLENGE_03
 
     data class BankArray(
         val banks: List<Bank>

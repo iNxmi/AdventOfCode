@@ -1,12 +1,14 @@
 package com.memphis.aoc.solution.y2026.c03
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_03
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2026
 import org.joml.Vector2i
 
-abstract class Y2026C03(part: Part) : Solution<Y2026C03.Map>(YEAR_2026, CHALLENGE_03, part) {
+abstract class Y2026C03 : Solution<Y2026C03.Map>() {
+
+    override val year = YEAR_2026
+    override val challenge = CHALLENGE_03
 
     data class Map(
         val size: Vector2i,

@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2025.c06
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_06
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2025
 
-abstract class Y2025C06(part: Part) : Solution<List<Y2025C06.Problem>>(YEAR_2025, CHALLENGE_06, part) {
+abstract class Y2025C06 : Solution<List<Y2025C06.Problem>>() {
+
+    override val year = YEAR_2025
+    override val challenge = CHALLENGE_06
 
     enum class Operation {
         MULTIPLICATION, ADDITION

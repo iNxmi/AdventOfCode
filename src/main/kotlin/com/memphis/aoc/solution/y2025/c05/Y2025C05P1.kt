@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2025.c05
 import com.memphis.aoc.challenge.Part.PART_1
 import kotlin.math.max
 
-object Y2025C05P1 : Y2025C05(PART_1) {
+object Y2025C05P1 : Y2025C05() {
+
+    override val part = PART_1
 
     private fun merge(ranges: Set<LongRange>): Set<LongRange> {
         val sorted = ranges.sortedBy { it.first }

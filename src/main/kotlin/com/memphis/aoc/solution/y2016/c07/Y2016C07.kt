@@ -1,11 +1,13 @@
 package com.memphis.aoc.solution.y2016.c07
 
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_07
-import com.memphis.aoc.challenge.Part
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2016
 
-abstract class Y2016C07(part: Part) : Solution<List<Y2016C07.IPv7>>(YEAR_2016, CHALLENGE_07, part) {
+abstract class Y2016C07 : Solution<List<Y2016C07.IPv7>>() {
+
+    override val year = YEAR_2016
+    override val challenge = CHALLENGE_07
 
     data class IPv7(val supernet: List<String>, val hypernet: List<String>) {
 

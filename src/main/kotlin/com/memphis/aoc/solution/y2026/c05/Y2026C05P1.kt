@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2026.c05
 
 import com.memphis.aoc.challenge.Part.PART_1
 
-object Y2026C05P1 : Y2026C05(PART_1) {
+object Y2026C05P1 : Y2026C05() {
+
+    override val part = PART_1
 
     override fun getSolution(input: Set<Instruction>): Int {
         val queue = ArrayDeque<Int>()

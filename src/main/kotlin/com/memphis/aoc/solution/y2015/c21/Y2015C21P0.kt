@@ -2,7 +2,9 @@ package com.memphis.aoc.solution.y2015.c21
 
 import com.memphis.aoc.challenge.Part.PART_0
 
-object Y2015C21P0 : Y2015C21(PART_0) {
+object Y2015C21P0 : Y2015C21() {
+
+    override val part = PART_0
 
     override fun getSolution(input: Entity): Any {
         val combinations = getCombinations()

@@ -3,7 +3,9 @@ package com.memphis.aoc.solution.y2024.c07
 import com.memphis.aoc.challenge.Part.PART_0
 import kotlin.math.pow
 
-object Y2024C07P0 : Y2024C07(PART_0) {
+object Y2024C07P0 : Y2024C07() {
+
+    override val part = PART_0
 
     override fun getSolution(input: List<Equation>): Any {
         //0 = +
