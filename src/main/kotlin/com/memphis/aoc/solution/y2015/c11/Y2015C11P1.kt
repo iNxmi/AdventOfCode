@@ -4,6 +4,6 @@ import com.memphis.aoc.challenge.Part.PART_1
 
 object Y2015C11P1 : Y2015C11(PART_1) {
 
-    override fun getSolution(input: String) = find(Y2015C11P0.getSolution(input).toString())
+    override fun getSolution(input: String) = find(Y2015C11P0.getSolution(input))
 
 }

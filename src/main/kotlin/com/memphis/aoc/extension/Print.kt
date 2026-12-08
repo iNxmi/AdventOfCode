@@ -33,7 +33,7 @@ fun Collection<Pair<String, Verification>>.print(log: KLogger? = null) {
         .addRow("#", "ID", "Status", "Expected", "Actual", "Time")
 
     this.forEachIndexed { index, (id, verification) ->
-        builder.addRow(index, id, "",verification.expected, verification.value, verification.duration)
+        builder.addRow(index, id, verification.status, verification.expected, verification.value, verification.duration)
     }
 
     val string = builder.build().toString()

@@ -1,7 +1,11 @@
 .gradle/
+.idea/
+.kotlin/
+
 build/
+cache/
+target/
+
 !gradle/wrapper/gradle-wrapper.jar
 
-.idea
 .env
-cache
