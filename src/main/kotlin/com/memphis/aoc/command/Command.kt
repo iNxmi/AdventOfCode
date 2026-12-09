@@ -20,8 +20,8 @@ abstract class Command(name: String) : CliktCommand(name = name) {
                 scan.getSubclasses(Solution::class.java.name)
                     .filter { !it.isAbstract && !it.isInterface }
                     .mapNotNull { info ->
-                        val cls = info.loadClass(Solution::class.java)
-                        val instanceField = cls.fields.firstOrNull {
+                        val clazz = info.loadClass(Solution::class.java)
+                        val instanceField = clazz.fields.firstOrNull {
                             it.name == "INSTANCE" && Modifier.isStatic(it.modifiers)
                         } ?: return@mapNotNull null
                         instanceField.get(null) as? Solution<*>

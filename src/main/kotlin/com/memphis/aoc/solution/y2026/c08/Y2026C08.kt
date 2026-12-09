@@ -59,7 +59,6 @@ abstract class Y2026C08 : Solution<Y2026C08.Parameters>() {
     }
 
     protected fun getGauss(number: Double) = (number * (number + 1.0)) / 2.0
-
     protected fun getGaussInverse(number: Double) = (-1.0 + sqrt(1.0 + 8.0 * number)) / 2.0
 
     override fun getProcessedInput(raw: String) : Parameters {

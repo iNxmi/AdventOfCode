@@ -3,13 +3,12 @@ package com.memphis.aoc.solution.y2026.c06
 import com.memphis.aoc.challenge.Challenge.CHALLENGE_06
 import com.memphis.aoc.challenge.Solution
 import com.memphis.aoc.challenge.Year.YEAR_2026
-import org.jetbrains.kotlinx.multik.api.Multik
-import org.jetbrains.kotlinx.multik.api.zeros
-import org.jetbrains.kotlinx.multik.ndarray.data.D2Array
-import org.jetbrains.kotlinx.multik.ndarray.data.get
-import org.jetbrains.kotlinx.multik.ndarray.data.set
 import org.joml.Vector2i
 import org.joml.plus
+import space.kscience.kmath.nd.Floa64FieldOpsND.Companion.mutableStructureND
+import space.kscience.kmath.nd.ShapeND
+import space.kscience.kmath.nd.Structure2D
+import space.kscience.kmath.nd.as2D
 import kotlin.math.sqrt
 
 abstract class Y2026C06 : Solution<Map<Int, Collection<Int>>>() {
@@ -63,9 +62,9 @@ abstract class Y2026C06 : Solution<Map<Int, Collection<Int>>>() {
         return Aggregate.SIDE
     }
 
-    protected fun getGrid(connections: Map<Int, Collection<Int>>): D2Array<Int> {
+    protected fun getMatrix(connections: Map<Int, Collection<Int>>): Structure2D<Double> {
         val size = sqrt(connections.keys.size.toDouble()).toInt()
-        val matrix = Multik.zeros<Int>(size, size)
+        val matrix = mutableStructureND(ShapeND(size,size)) { 0.0 }.as2D()
 
         val corners = connections.filter{ it.value.size == 2 }.keys.toMutableSet()
         val sides = connections.filter{ it.value.size == 3 }.keys.toMutableSet()
@@ -74,7 +73,7 @@ abstract class Y2026C06 : Solution<Map<Int, Collection<Int>>>() {
         val queue = ArrayDeque<Vector2i>()
 
         val position = Vector2i(0, 0)
-        matrix[position.x, position.y] = corners.first()
+        matrix[position.x, position.y] = corners.first().toDouble()
         for(offset in offsets) {
             val neighbor = position + offset
 
@@ -105,8 +104,8 @@ abstract class Y2026C06 : Solution<Map<Int, Collection<Int>>>() {
                 if(neighborPosition.y < 0 || neighborPosition.y >= size)
                     continue
 
-                if(matrix[neighborPosition.x, neighborPosition.y] != 0) {
-                    neighborLights.add(matrix[neighborPosition.x, neighborPosition.y])
+                if(matrix[neighborPosition.x, neighborPosition.y] != 0.0) {
+                    neighborLights.add(matrix[neighborPosition.x, neighborPosition.y].toInt())
                     continue
                 }
 
@@ -116,7 +115,7 @@ abstract class Y2026C06 : Solution<Map<Int, Collection<Int>>>() {
 
             val possible = con.filter{ connections[it]!!.containsAll(neighborLights) }
             val light = possible.first()
-            matrix[position.x, position.y] = light
+            matrix[position.x, position.y] = light.toDouble()
             con.remove(light)
         }
 

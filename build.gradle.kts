@@ -23,7 +23,8 @@ dependencies {
 
     // Math
     implementation("org.joml:joml:1.10.8")
-    implementation("org.jetbrains.kotlinx:multik-default:0.3.1")
+//    implementation("org.jetbrains.kotlinx:multik-default:0.3.1")
+    implementation("space.kscience:kmath-core:0.6.0")
 
     // dotenv
     implementation("io.github.cdimascio:dotenv-kotlin:6.4.1")
