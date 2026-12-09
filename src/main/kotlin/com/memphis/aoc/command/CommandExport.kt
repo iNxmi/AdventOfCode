@@ -3,6 +3,7 @@ package com.memphis.aoc.command
 import com.memphis.aoc.CHALLENGE_RANGE
 import com.memphis.aoc.YEAR_RANGE
 import com.memphis.aoc.challenge.Status
+import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.html.*
 import kotlinx.html.stream.createHTML
 import java.awt.Desktop
@@ -42,10 +43,12 @@ object CommandExport : Command("export") {
         .footer                         { display: flex; color: #009900; justify-content: center; gap: 1em; }
     """
 
+    private val log = KotlinLogging.logger { this.javaClass.name }
+
     private fun getHTML(threads: Int): String {
         val (verifications, duration) = measureTimedValue {
             getSolutions().associateWith { solution ->
-                println(solution.id)
+                log.info {solution.id}
                 solution.getVerification()
             }
         }
