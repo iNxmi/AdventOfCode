@@ -78,21 +78,21 @@ object Y2026C09P0 : Y2026C09() {
                 components[position] = component
                 running = true
 
-                for(y in 0 until broken.size.y) {
-                    for (x in 0 until broken.size.x) {
-                        val position = Vector2i(x, y)
-                        val component = components[position]
-                        print("${component!!.character} ")
-                    }
-                    println()
-                }
+//                for(y in 0 until broken.size.y) {
+//                    for (x in 0 until broken.size.x) {
+//                        val position = Vector2i(x, y)
+//                        val component = components[position]
+//                        print("${component!!.character}")
+//                    }
+//                    println()
+//                }
             }
         }
 
         return Motherboard(broken.size, components)
     }
 
-    private fun getPositionFactor(x: Int, y: Int): Double = (1000.0 * x + y)
+    private fun getPositionFactor(x: Int, y: Int): Double = 1000.0 * x + y + 1
 
     override fun getSolution(input: Motherboard): Long {
         val motherboard = getRepairedMotherboard(input)
